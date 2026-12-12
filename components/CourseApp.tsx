@@ -1,0 +1,327 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
+import Header from "@/components/Header";
+import { api, sb } from "@/lib/client";
+import type { PublicModule } from "@/lib/types";
+
+type Results = Record<number, { best: number; passed: boolean }>;
+type Progress = { done: Record<string, true>; ans: Record<string, number>; cur: string };
+type CourseRes = { course: PublicModule[]; enrolled: boolean; admin: boolean; results: Results; certificate: { id: string } | null };
+type Graded = { score: number; right: number; total: number; passed: boolean; correct: number[]; certificateId: string | null };
+
+const TW = 3; // a unit test counts as 3 pages toward the progress meter
+
+// Stable shuffle so options don't always appear in the same order.
+function order(n: number, seed: number) {
+  const a = [...Array(n).keys()];
+  let s = seed;
+  for (let i = n - 1; i > 0; i--) {
+    s = (s * 9301 + 49297) % 233280;
+    const j = Math.floor((s / 233280) * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+const hash = (str: string) => [...str].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+
+export default function CourseApp() {
+  const router = useRouter();
+  const [data, setData] = useState<CourseRes | null>(null);
+  const [prog, setProg] = useState<Progress>({ done: {}, ans: {}, cur: "m0c0p0" });
+  const [error, setError] = useState("");
+  const [navOpen, setNavOpen] = useState(false);
+  const [testAns, setTestAns] = useState<Record<number, number>>({});
+  const [graded, setGraded] = useState<Graded | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState("");
+  const loadedProg = useRef(false);
+  const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const load = useCallback(async () => {
+    try {
+      setData(await api<CourseRes>("/api/course"));
+    } catch (e) {
+      setError((e as Error).message);
+    }
+  }, []);
+
+  // Require login, then load the course and saved progress.
+  useEffect(() => {
+    const client = sb();
+    if (!client) return setError("The site isn't connected to Supabase yet. Add the keys from .env.example.");
+    (async () => {
+      const { data: s } = await client.auth.getSession();
+      if (!s.session) return router.replace("/login");
+      await load();
+      const { data: row } = await client.from("progress").select("data").maybeSingle();
+      if (row?.data) setProg((p) => ({ ...p, ...(row.data as Progress) }));
+      loadedProg.current = true;
+      // Back from Stripe: the webhook can take a few seconds to unlock the course.
+      if (new URLSearchParams(window.location.search).get("enrolled")) {
+        for (let i = 0; i < 6; i++) {
+          await new Promise((r) => setTimeout(r, 2500));
+          const fresh = await api<CourseRes>("/api/course").catch(() => null);
+          if (fresh?.enrolled) { setData(fresh); break; }
+        }
+      }
+    })();
+  }, [load, router]);
+
+  // Save progress (debounced) after the first load.
+  useEffect(() => {
+    if (!loadedProg.current) return;
+    if (saveTimer.current) clearTimeout(saveTimer.current);
+    saveTimer.current = setTimeout(async () => {
+      const client = sb();
+      const { data: s } = (await client?.auth.getSession()) ?? { data: { session: null } };
+      if (client && s.session) await client.from("progress").upsert({ user_id: s.session.user.id, data: prog, updated_at: new Date().toISOString() });
+    }, 700);
+  }, [prog]);
+
+  const pages = useMemo(() => {
+    const out: { id: string; mi: number; ci: number; pi: number }[] = [];
+    data?.course.forEach((m, mi) => m.ch.forEach((c, ci) => c.pg.forEach((_, pi) => out.push({ id: `m${mi}c${ci}p${pi}`, mi, ci, pi }))));
+    return out;
+  }, [data]);
+
+  if (error) return (<><Header /><div className="notice"><h2>Something needs attention</h2><p>{error}</p></div></>);
+  if (!data) return (<><Header /><p style={{ padding: 40, color: "var(--mute)" }}>Loading your course…</p></>);
+
+  const C = data.course;
+  const R = data.results;
+  const passed = (i: number) => !!R[i]?.passed;
+  const unlocked = (i: number) => i === 0 || (!C[i].locked && (data.admin || passed(i - 1)));
+  const modDone = (i: number) => pages.filter((p) => p.mi === i).every((p) => prog.done[p.id]);
+  const doneCount = pages.filter((p) => prog.done[p.id]).length;
+  const testCount = C.filter((_, i) => passed(i)).length;
+  const pct = Math.round(((doneCount + testCount * TW) / (pages.length + C.length * TW)) * 100);
+  const complete = C.every((_, i) => passed(i));
+
+  const go = (id: string) => {
+    setMsg("");
+    setProg((p) => ({ ...p, cur: id }));
+    setTestAns({});
+    setGraded(null);
+    setNavOpen(false);
+    window.scrollTo({ top: 0 });
+  };
+
+  async function enroll() {
+    setBusy(true);
+    try {
+      const { url } = await api<{ url: string }>("/api/checkout", {});
+      window.location.href = url;
+    } catch (e) {
+      setMsg((e as Error).message);
+      setBusy(false);
+    }
+  }
+
+  async function submitTest(mi: number) {
+    setBusy(true);
+    try {
+      const g = await api<Graded>("/api/test", { module: mi, answers: testAns });
+      setGraded(g);
+      await load();
+      window.scrollTo({ top: 0 });
+    } catch (e) {
+      setMsg((e as Error).message);
+    }
+    setBusy(false);
+  }
+
+  // ---------- main area ----------
+  let main: React.ReactNode;
+  const cur = prog.cur;
+  if (cur.startsWith("t")) {
+    const mi = Number(cur.slice(1));
+    const m = C[mi];
+    if (!unlocked(mi) || (!modDone(mi) && !data.admin)) {
+      main = <p>Finish every page in Module {mi} to unlock its unit test.</p>;
+    } else if (graded) {
+      const next = mi + 1 < C.length;
+      main = (
+        <>
+          <div className="crumbs">Module {mi} · {m.t}</div>
+          <h1 style={{ fontSize: "clamp(28px,4vw,42px)" }}>Module {mi} unit test</h1>
+          <div className={`banner ${graded.passed ? "pass" : "fail"}`}>
+            <div className="res">{graded.score}%</div>
+            <strong>{graded.passed ? "Passed." : "Not yet."}</strong> {graded.right} of {graded.total} correct.{" "}
+            {graded.passed ? (next ? `Module ${mi + 1} is unlocked.` : "You have completed every module.") : "You need 75% to unlock the next module. Review the pages and try again."}
+          </div>
+          {m.x.map((q, i) => {
+            const good = testAns[i] === graded.correct[i];
+            return (
+              <div className="tq" key={i}>
+                <h3>{i + 1}. {q.q}</h3>
+                <div className="small" style={{ color: good ? "var(--ok)" : "var(--redink)" }}>
+                  {good ? "Correct" : `Your answer: ${q.o[testAns[i]] ?? "—"}`} · Answer: {q.o[graded.correct[i]]}
+                </div>
+              </div>
+            );
+          })}
+          <div className="pager">
+            <button className="btn ghost" onClick={() => { setGraded(null); setTestAns({}); window.scrollTo({ top: 0 }); }}>Retake test</button>
+            {graded.passed
+              ? next
+                ? <button className="btn red" onClick={() => go(`m${mi + 1}c0p0`)}>Start Module {mi + 1}</button>
+                : <Link className="btn red" href="/certificate">Get your certificate</Link>
+              : <button className="btn" onClick={() => go(`m${mi}c0p0`)}>Review Module {mi}</button>}
+          </div>
+        </>
+      );
+    } else {
+      const n = Object.keys(testAns).length;
+      main = (
+        <>
+          <div className="crumbs">Module {mi} · {m.t}</div>
+          <h1 style={{ fontSize: "clamp(28px,4vw,42px)" }}>Module {mi} unit test</h1>
+          <p style={{ color: "var(--mute)" }}>{m.x.length} questions · pass mark 75% · retakes allowed</p>
+          {m.x.map((q, qi) => (
+            <div className="tq" key={qi}>
+              <h3>{qi + 1}. {q.q}</h3>
+              {order(q.o.length, hash(cur + qi + (R[mi]?.best ?? 0))).map((o) => (
+                <button key={o} className={`opt ${testAns[qi] === o ? "sel" : ""}`} onClick={() => setTestAns((a) => ({ ...a, [qi]: o }))}>{q.o[o]}</button>
+              ))}
+            </div>
+          ))}
+          <div className="pager">
+            <span className="small">{n} of {m.x.length} answered</span>
+            <button className="btn red" disabled={n < m.x.length || busy} onClick={() => submitTest(mi)}>{busy ? "Grading…" : "Submit test"}</button>
+          </div>
+        </>
+      );
+    }
+  } else {
+    const k = Math.max(0, pages.findIndex((p) => p.id === cur));
+    const P = pages[k];
+    const m = C[P.mi];
+    if (m.locked) {
+      main = (
+        <div className="lockcard">
+          <h2>Unlock the full academy</h2>
+          <p style={{ color: "var(--mute)" }}>You&apos;ve got Module 0 free. Enroll once to unlock Modules 1–10, every project, the unit tests and your certificate.</p>
+          <ul>
+            <li>44 lessons with step-by-step screenshots</li>
+            <li>5 real projects with starter and finished code</li>
+            <li>Server-graded unit tests and a verifiable certificate</li>
+            <li>Lifetime access, including future updates</li>
+          </ul>
+          <button className="btn red" disabled={busy} onClick={enroll}>{busy ? "Opening checkout…" : "Enroll now"}</button>
+        </div>
+      );
+    } else if (!unlocked(P.mi)) {
+      main = <div className="lockcard"><h2>Module {P.mi} is locked</h2><p>Pass the Module {P.mi - 1} unit test with 75% or higher to unlock it.</p><button className="btn" onClick={() => go(`t${P.mi - 1}`)}>Go to the Module {P.mi - 1} test</button></div>;
+    } else {
+      const c = m.ch[P.ci];
+      const p = c.pg[P.pi];
+      const ans = prog.ans[P.id];
+      const next = pages[k + 1];
+      const last = !next || next.mi !== P.mi;
+      main = (
+        <>
+          <div className="crumbs">Module {P.mi} · {m.t} · Chapter {P.ci + 1}: {c.t}</div>
+          <h1 style={{ fontSize: "clamp(28px,4vw,42px)" }}>{p.t}</h1>
+          <div className="body" dangerouslySetInnerHTML={{ __html: p.b.replace(/<table>/g, '<div class="tw"><table>').replace(/<\/table>/g, "</table></div>") }} />
+          <div className="check">
+            <h3>Knowledge check</h3>
+            <div style={{ fontWeight: 600 }}>{p.q.q}</div>
+            {order(p.q.o.length, hash(P.id)).map((i) => {
+              const cls = ans === undefined ? "" : i === p.q.a ? "right" : i === ans ? "wrong" : "";
+              return (
+                <button key={i} className={`opt ${cls}`} disabled={ans !== undefined}
+                  onClick={() => setProg((s) => ({ ...s, ans: { ...s.ans, [P.id]: i }, done: { ...s.done, [P.id]: true } }))}>
+                  {p.q.o[i]}
+                </button>
+              );
+            })}
+            {ans !== undefined && <div className="why"><strong>{ans === p.q.a ? "Correct." : "Not quite."}</strong> {p.q.w}</div>}
+          </div>
+          <div className="pager">
+            {k > 0 ? <button className="btn ghost" onClick={() => go(pages[k - 1].id)}>Previous</button> : <span />}
+            {last
+              ? <button className="btn red" disabled={ans === undefined} onClick={() => go(`t${P.mi}`)}>Take the Module {P.mi} unit test</button>
+              : <button className="btn" disabled={ans === undefined} onClick={() => go(next.id)}>Next page</button>}
+          </div>
+          {ans === undefined && <p className="small">Answer the knowledge check to continue.</p>}
+        </>
+      );
+    }
+  }
+
+  return (
+    <>
+      <Header pct={pct} />
+      <div className="learn">
+        <aside className={`nav ${navOpen ? "open" : ""}`} aria-label="Course modules">
+          {C.map((m, i) => {
+            const open = cur.startsWith(`m${i}c`) || cur === `t${i}`;
+            return (
+              <details key={i} open={open}>
+                <summary>
+                  <span className={`st ${passed(i) ? "done" : open ? "cur" : ""}`}>{passed(i) ? "✓" : i}</span>
+                  <span>{m.t}</span>
+                  {!unlocked(i) && <span className="lock">{m.locked ? "Enroll" : "Locked"}</span>}
+                </summary>
+                {m.ch.map((c, ci) => (
+                  <div key={ci}>
+                    <div className="chap">Chapter {ci + 1}: {c.t}</div>
+                    {c.pg.map((p, pi) => {
+                      const id = `m${i}c${ci}p${pi}`;
+                      return (
+                        <button key={id} className="pg" aria-current={cur === id} disabled={!unlocked(i) && !m.locked} onClick={() => go(id)}>
+                          <span className={`d ${prog.done[id] ? "on" : ""}`} />{p.t}
+                        </button>
+                      );
+                    })}
+                  </div>
+                ))}
+                <button className="pg" aria-current={cur === `t${i}`} disabled={!unlocked(i) || (!modDone(i) && !data.admin)} onClick={() => go(`t${i}`)}>
+                  <span className={`d ${passed(i) ? "on" : ""}`} /><strong>Unit test</strong>
+                  {R[i] && <span className="lock">Best {R[i].best}%</span>}
+                </button>
+              </details>
+            );
+          })}
+        </aside>
+        <main className="main">
+          <button className="btn ghost navtoggle" onClick={() => setNavOpen(!navOpen)}>Course menu</button>
+          {msg && <p className="err" role="alert">{msg}</p>}
+          {main}
+        </main>
+        <aside className="panel" aria-label="Course progress">
+          <div className="sticky">
+            <svg className="ring" viewBox="0 0 150 150" role="img" aria-label={`${pct}% complete`}>
+              <circle cx="75" cy="75" r="62" fill="none" stroke="var(--line)" strokeWidth="14" />
+              <circle cx="75" cy="75" r="62" fill="none" stroke="var(--red)" strokeWidth="14" strokeLinecap="round" strokeDasharray="389.6" strokeDashoffset={(389.6 * (1 - pct / 100)).toFixed(1)} transform="rotate(-90 75 75)" style={{ transition: "stroke-dashoffset .5s" }} />
+              <text x="75" y="82" textAnchor="middle" fontFamily="Inter Tight" fontWeight="700" fontSize="30" fill="var(--ink)">{pct}%</text>
+            </svg>
+            <div>
+              <div className="lbl">{complete ? "Course complete" : `${pct}% of the course complete`}</div>
+              <div className="small">Lesson pages</div><div className="meter"><i style={{ width: `${(doneCount / pages.length) * 100}%` }} /></div>
+              <div className="small">Unit tests passed</div><div className="meter"><i style={{ width: `${(testCount / C.length) * 100}%` }} /></div>
+              <div className="mstat">
+                <div><span>Pages</span><b>{doneCount} of {pages.length}</b></div>
+                <div><span>Unit tests</span><b>{testCount} of {C.length}</b></div>
+                {C.map((_, i) => (
+                  <div key={i}><span>Module {i}</span>
+                    {passed(i) ? <b className="p">Passed {R[i].best}%</b> : unlocked(i) ? <b>{R[i] ? `Best ${R[i].best}%` : "In progress"}</b> : <b className="l">{C[i].locked ? "Enroll" : "Locked"}</b>}
+                  </div>
+                ))}
+              </div>
+              {complete ? <Link className="btn red" href="/certificate" style={{ width: "100%" }}>View your certificate</Link>
+                : !data.enrolled ? <button className="btn red" style={{ width: "100%" }} disabled={busy} onClick={enroll}>Enroll to unlock everything</button>
+                : <div className="small">Pass all {C.length} unit tests to earn your certificate.</div>}
+              <div style={{ marginTop: 14 }}>
+                <button className="linkbtn" onClick={async () => { await sb()?.auth.signOut(); router.push("/"); }}>Log out</button>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </>
+  );
+}

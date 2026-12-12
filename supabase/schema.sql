@@ -1,0 +1,47 @@
+-- AI Builder Academy database. Run once in Supabase: SQL Editor > New query > paste > Run.
+
+-- Who has paid. Written only by the server (Stripe webhook) using the service role key.
+create table if not exists public.enrollments (
+  user_id uuid primary key references auth.users (id) on delete cascade,
+  paid boolean not null default false,
+  stripe_session_id text,
+  created_at timestamptz not null default now()
+);
+alter table public.enrollments enable row level security;
+create policy "Read own enrollment" on public.enrollments for select using (auth.uid() = user_id);
+-- No insert/update policies: students cannot mark themselves as paid.
+
+-- Lesson progress (pages read, knowledge-check answers). Students write their own.
+create table if not exists public.progress (
+  user_id uuid primary key references auth.users (id) on delete cascade default auth.uid(),
+  data jsonb not null default '{}'::jsonb,
+  updated_at timestamptz not null default now()
+);
+alter table public.progress enable row level security;
+create policy "Read own progress" on public.progress for select using (auth.uid() = user_id);
+create policy "Insert own progress" on public.progress for insert with check (auth.uid() = user_id);
+create policy "Update own progress" on public.progress for update using (auth.uid() = user_id) with check (auth.uid() = user_id);
+
+-- Unit test results. Graded and written only by the server.
+create table if not exists public.test_results (
+  user_id uuid not null references auth.users (id) on delete cascade,
+  module int not null,
+  best int not null default 0,
+  passed boolean not null default false,
+  attempts int not null default 0,
+  updated_at timestamptz not null default now(),
+  primary key (user_id, module)
+);
+alter table public.test_results enable row level security;
+create policy "Read own results" on public.test_results for select using (auth.uid() = user_id);
+
+-- Certificates. Issued only by the server once every unit test is passed.
+create table if not exists public.certificates (
+  id text primary key,
+  user_id uuid not null unique references auth.users (id) on delete cascade,
+  name text not null,
+  issued_on date not null default current_date
+);
+alter table public.certificates enable row level security;
+create policy "Read own certificate" on public.certificates for select using (auth.uid() = user_id);
+-- Public verification goes through the server (/verify/[id]), not direct table access.
