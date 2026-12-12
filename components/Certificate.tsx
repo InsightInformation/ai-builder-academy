@@ -13,6 +13,7 @@ export default function Certificate({ name, date, id }: { name: string; date?: s
         By our standards, you have been certified in software development with AI from AI Builder Academy, having completed all 11
         modules and passed every unit test with a score of 75% or higher.
       </p>
+      <div className="certfine">Issued by AI Builder Academy, an independent course provider. Not an accredited degree or license.</div>
       <div className="meta">
         <span>Issued {d}</span>
         <span>Certificate ID {id}</span>

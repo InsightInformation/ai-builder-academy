@@ -16,7 +16,7 @@ export default function Footer() {
         <p><strong style={{ color: "var(--ink)" }}>{SITE.name}</strong> · Self-paced course in AI-assisted software development · {SITE.contactEmail}</p>
         <p>
           The academy certificate is a certificate of completion issued by the academy. It is not an accredited degree or a license.
-          Results depend on your effort; no income or job outcome is promised.
+          Results depend on your effort; no income or job outcome is promised. {SITE.name} is independent and is not affiliated with, endorsed by or sponsored by any university, accrediting body, or the companies whose tools are taught (including Anthropic, OpenAI, Google, Microsoft, Vercel, Supabase or Stripe). All trademarks belong to their owners.
         </p>
       </div>
     </footer>

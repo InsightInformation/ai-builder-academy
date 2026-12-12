@@ -225,6 +225,16 @@ export default function CourseApp() {
         <>
           <div className="crumbs">Module {P.mi} · {m.t} · Chapter {P.ci + 1}: {c.t}</div>
           <h1 style={{ fontSize: "clamp(28px,4vw,42px)" }}>{p.t}</h1>
+          <div className="lessonmeta">
+            <span>Lesson {m.ch.slice(0, P.ci).reduce((n, c) => n + c.pg.length, 0) + P.pi + 1} of {m.ch.reduce((n, c) => n + c.pg.length, 0)}</span>
+            <span>About {Math.max(3, Math.round(p.b.replace(/<[^>]+>/g, " ").split(/\s+/).length / 200))} min read</span>
+          </div>
+          {P.ci === 0 && P.pi === 0 && (
+            <div className="modintro">
+              <h3>In this module</h3>
+              <ol>{m.ch.flatMap((c) => c.pg.map((pg) => <li key={pg.t}>{pg.t}</li>))}<li>Unit test (75% to pass)</li></ol>
+            </div>
+          )}
           <div className="body" dangerouslySetInnerHTML={{ __html: p.b.replace(/<table>/g, '<div class="tw"><table>').replace(/<\/table>/g, "</table></div>") }} />
           <div className="check">
             <h3>Knowledge check</h3>
@@ -287,7 +297,7 @@ export default function CourseApp() {
             );
           })}
         </aside>
-        <main className="main">
+        <main className={`main ${data.admin ? "admin" : ""}`}>
           <button className="btn ghost navtoggle" onClick={() => setNavOpen(!navOpen)}>Course menu</button>
           {msg && <p className="err" role="alert">{msg}</p>}
           {main}

@@ -221,3 +221,35 @@ p code,li code,td code{background:var(--soft);padding:1px 5px;border-radius:4px}
 .restable th{width:32%;font-weight:600}
 .restable .linkbtn{margin-left:8px}
 @media print{.top,.tabs,.linkbtn{display:none}}
+/* ---------- lesson design ---------- */
+.body{font-size:17px;line-height:1.72}
+.body p{margin:0 0 16px}
+.body .lead{font-size:20px;line-height:1.55;color:var(--ink);margin-bottom:22px}
+.body h2{font-size:23px;margin:34px 0 12px;padding-top:6px}
+.body ul{padding-left:22px;margin:0 0 16px}.body li{margin:6px 0}
+.body ol.steps{list-style:none;counter-reset:s;padding:0;margin:8px 0 22px;display:grid;gap:12px}
+.body ol.steps>li{counter-increment:s;position:relative;padding:14px 16px 14px 58px;background:var(--soft);border-radius:12px;margin:0}
+.body ol.steps>li::before{content:counter(s);position:absolute;left:14px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 15px/30px "Inter Tight",sans-serif;text-align:center}
+.callout{margin:22px 0;padding:16px 18px;border-radius:12px;border-left:5px solid;font-size:16px;line-height:1.6}
+.callout>strong{display:block;font-family:"Inter Tight",sans-serif;font-size:15px;margin-bottom:4px}
+.callout ul{margin:6px 0 0;padding-left:20px}
+.callout.tip{background:color-mix(in srgb,var(--ok) 9%,var(--bg));border-color:var(--ok)}
+.callout.warn{background:color-mix(in srgb,var(--red) 8%,var(--bg));border-color:var(--red)}
+.callout.note{background:var(--soft);border-color:var(--mute)}
+.callout.example{background:color-mix(in srgb,#2e6f8e 10%,var(--bg));border-color:#2e6f8e}
+.callout.mistakes{background:var(--soft);border-color:var(--ink)}
+.takeaways{margin:30px 0 8px;padding:20px 22px;border-radius:14px;background:var(--ink);color:var(--bg)}
+.takeaways strong{font-family:"Inter Tight",sans-serif;font-size:17px}
+.takeaways ul{margin:8px 0 0;padding-left:20px}
+.codeblock{margin:16px 0 20px}
+.codelabel{font-size:13px;font-weight:600;color:var(--mute);margin-bottom:4px}
+.codeblock pre{margin:0;line-height:1.55}
+.shot{margin:18px 0}.shot .ph{display:none}
+.admin .shot .ph{display:block;border:2px dashed var(--red);border-radius:10px;padding:22px;text-align:center;color:var(--redink);font-weight:600;font-size:14px;background:color-mix(in srgb,var(--red) 5%,var(--bg))}
+.video{margin:18px 0 24px;border-radius:12px;overflow:hidden}.video iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+.lessonmeta{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:-4px 0 22px}
+.modintro{background:var(--soft);border-radius:14px;padding:18px 20px;margin:0 0 26px}
+.modintro h3{font-size:16px;margin:0 0 8px}
+.modintro ol{margin:0;padding-left:20px;font-size:15px}
+.main{max-width:860px}
+.certfine{font-size:12px;color:#4a5560;margin-top:14px}

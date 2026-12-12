@@ -1,6 +1,18 @@
+"use client";
+
 import Link from "next/link";
+import { useEffect, useState } from "react";
+import { sb } from "@/lib/client";
 
 export default function Header({ pct }: { pct?: number }) {
+  const [signedIn, setSignedIn] = useState(false);
+  useEffect(() => {
+    const client = sb();
+    if (!client) return;
+    client.auth.getSession().then(({ data }) => setSignedIn(!!data.session));
+    const { data } = client.auth.onAuthStateChange((_e, s) => setSignedIn(!!s));
+    return () => data.subscription.unsubscribe();
+  }, []);
   return (
     <header className="top">
       <div className="wrap">
@@ -16,7 +28,8 @@ export default function Header({ pct }: { pct?: number }) {
         <nav>
           {pct !== undefined && <span className="pill">{pct}% complete</span>}
           <Link className="btn ghost hide-s" href="/#curriculum">Curriculum</Link>
-          <Link className="btn red" href="/learn">{pct !== undefined ? "Continue" : "Start free"}</Link>
+          {!signedIn && pct === undefined && <Link className="btn ghost hide-s" href="/login?mode=login">Log in</Link>}
+          <Link className="btn red" href="/learn">{signedIn ? "Continue learning" : "Start free"}</Link>
         </nav>
       </div>
     </header>

@@ -1,0 +1,37 @@
+// Small helpers for writing lessons as clean, consistent HTML.
+// Lesson HTML is written by us (never by users), so it is trusted.
+
+const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+export const lead = (x: string) => `<p class="lead">${x}</p>`;
+export const p = (...xs: string[]) => xs.map((x) => `<p>${x}</p>`).join("");
+export const h = (x: string) => `<h2>${x}</h2>`;
+export const ul = (items: string[]) => `<ul>${items.map((i) => `<li>${i}</li>`).join("")}</ul>`;
+export const steps = (items: string[]) => `<ol class="steps">${items.map((i) => `<li>${i}</li>`).join("")}</ol>`;
+export const code = (s: string, label?: string) =>
+  `<div class="codeblock">${label ? `<div class="codelabel">${esc(label)}</div>` : ""}<pre><code>${esc(s)}</code></pre></div>`;
+export const tip = (x: string, title = "Tip") => `<aside class="callout tip"><strong>${title}</strong><div>${x}</div></aside>`;
+export const warn = (x: string, title = "Watch out") => `<aside class="callout warn"><strong>${title}</strong><div>${x}</div></aside>`;
+export const note = (x: string, title = "Good to know") => `<aside class="callout note"><strong>${title}</strong><div>${x}</div></aside>`;
+export const example = (x: string, title = "Example") => `<aside class="callout example"><strong>${title}</strong><div>${x}</div></aside>`;
+export const table = (head: string[], rows: string[][]) =>
+  `<table><thead><tr>${head.map((c) => `<th>${c}</th>`).join("")}</tr></thead><tbody>${rows
+    .map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`)
+    .join("")}</tbody></table>`;
+export const mistakes = (pairs: [string, string][]) =>
+  `<aside class="callout mistakes"><strong>Common mistakes</strong><ul>${pairs
+    .map(([m, fix]) => `<li><b>${m}</b> ${fix}</li>`)
+    .join("")}</ul></aside>`;
+export const takeaways = (items: string[]) =>
+  `<aside class="takeaways"><strong>Key takeaways</strong><ul>${items.map((i) => `<li>${i}</li>`).join("")}</ul></aside>`;
+
+// Screenshot slot: shows a dashed placeholder to admins only until an image is added.
+export const shot = (caption: string) => `<figure class="shot"><div class="ph">Screenshot needed: ${caption}</div></figure>`;
+// Real screenshot: put the file in public/lessons/ and swap shot("…") for img("file.png", "…").
+export const img = (file: string, caption: string) =>
+  `<figure><img src="/lessons/${file}" alt="${caption.replace(/"/g, "&quot;")}" loading="lazy"><figcaption>${caption}</figcaption></figure>`;
+// Video: paste the YouTube or Vimeo embed URL.
+export const video = (src: string, title: string) =>
+  `<div class="video"><iframe src="${src}" title="${title.replace(/"/g, "&quot;")}" allowfullscreen loading="lazy"></iframe></div>`;
+
+export const join = (...parts: string[]) => parts.join("");

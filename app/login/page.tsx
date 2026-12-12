@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Header from "@/components/Header";
 import { sb } from "@/lib/client";
@@ -13,6 +13,11 @@ export default function Login() {
   const [password, setPassword] = useState("");
   const [msg, setMsg] = useState<{ ok?: boolean; text: string } | null>(null);
   const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("mode") === "login") setMode("login");
+    sb()?.auth.getSession().then(({ data }) => { if (data.session) router.replace("/learn"); });
+  }, [router]);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();

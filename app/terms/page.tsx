@@ -23,6 +23,9 @@ export default function Terms() {
       <h2>5. Certificates</h2>
       <p>Certificates are issued when every unit test is passed at 75% or higher. A certificate confirms completion of this course. It is not an accredited degree, license or professional credential. We may revoke a certificate obtained by cheating or account sharing.</p>
 
+      <h2>5a. Independent academy</h2>
+      <p>{SITE.name} is an independent course. It is not affiliated with, endorsed by or sponsored by any university, school, accrediting body, government agency, or any company whose products are mentioned or taught, including Anthropic, OpenAI, Google, Microsoft, Vercel, Supabase and Stripe. Product names are used only to describe the tools taught and remain the trademarks of their owners.</p>
+
       <h2>6. No guaranteed results</h2>
       <p>The course teaches skills. Any income, business or career result depends on your own effort, choices and circumstances. We do not promise any specific outcome.</p>
 
