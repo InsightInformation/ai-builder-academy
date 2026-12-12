@@ -1,7 +1,7 @@
 // Edit these in one place. Keep the price in sync with your Stripe price.
 export const SITE = {
   name: "AI Builder Academy",
-  contactEmail: "hello@aibuilderacademy.com", // TODO: replace with your real email
+  contactEmail: "hello@aibuilderacademy.app", // forwards privately to the owner
   foundingPrice: "$97",
   regularPrice: "$297",
   foundingSeats: 50,
