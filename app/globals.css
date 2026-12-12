@@ -305,3 +305,19 @@ p code,li code,td code{background:var(--soft);padding:1px 5px;border-radius:4px}
 .nav .homebtn{padding-left:12px;font-weight:600;margin-bottom:6px}
 
 @media(max-width:560px){.brand small{display:none!important}.top .wrap{gap:10px}.top .btn{padding:0 14px}}
+.certactions{display:flex;gap:10px;flex-wrap:wrap;margin:-4px 0 18px}
+@media print{
+  @page{size:landscape;margin:10mm}
+  body:has(.printcert) *{visibility:hidden}
+  body:has(.printcert) .printcert,body:has(.printcert) .printcert *{visibility:visible}
+  body:has(.printcert) .printcert{position:absolute;inset:0}
+  body:has(.printcert) .cert{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+.dlgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px;margin:12px 0 10px}
+.dlcard{background:var(--soft);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.dlcard h3{margin:0;font-size:17px}.dlcard p{margin:0 0 8px;color:var(--mute);font-size:14px;flex:1}
+.dlcard .btn{align-self:flex-start}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:12px;margin-top:16px}
+.kpis div{background:var(--soft);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+.kpis span{font-size:13px;color:var(--mute)}.kpis b{font:700 30px "Inter Tight",sans-serif}
+.restable thead th{font-size:13px;color:var(--mute);font-weight:600;width:auto}

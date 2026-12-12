@@ -403,6 +403,7 @@ export default function CourseApp() {
                 : <div className="small">Pass all {C.length} unit tests to earn your certificate.</div>}
               <div style={{ marginTop: 14 }}>
                 {data.enrolled && <><Link className="linkbtn" href="/resources">Resource packs</Link><br /></>}
+                {data.admin && <><Link className="linkbtn" href="/admin">Admin dashboard</Link><br /></>}
                 <button className="linkbtn" onClick={async () => { await sb()?.auth.signOut(); router.push("/"); }}>Log out</button>
               </div>
             </div>

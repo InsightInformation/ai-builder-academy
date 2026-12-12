@@ -9,6 +9,21 @@ import { api, sb } from "@/lib/client";
 
 type Cert = { id: string; name: string; issued_on: string };
 
+// Opens LinkedIn's "Add licence or certification" form, pre-filled.
+function linkedIn(c: Cert) {
+  const [y, m] = c.issued_on.split("-");
+  const q = new URLSearchParams({
+    startTask: "CERTIFICATION_NAME",
+    name: "AI Software Development (Certificate of Completion)",
+    organizationName: "AI Builder Academy",
+    issueYear: y,
+    issueMonth: String(Number(m)),
+    certUrl: `${typeof window !== "undefined" ? window.location.origin : ""}/verify/${c.id}`,
+    certId: c.id,
+  });
+  return `https://www.linkedin.com/profile/add?${q.toString()}`;
+}
+
 export default function CertificatePage() {
   const router = useRouter();
   const [cert, setCert] = useState<Cert | null | undefined>(undefined);
@@ -68,8 +83,12 @@ export default function CertificatePage() {
               <button className="btn" onClick={saveName}>Update name</button>
               <button className="btn ghost" onClick={copyLink}>Copy verification link</button>
             </div>
-            <Certificate name={cert.name} date={cert.issued_on} id={cert.id} />
-            <p className="small" style={{ marginTop: 10 }}>{note || "Share your verification link on LinkedIn or a résumé. Take a screenshot to post the certificate."}</p>
+            <div className="certactions">
+              <button className="btn red" onClick={() => window.print()}>Download PDF</button>
+              <a className="btn ghost" target="_blank" rel="noopener noreferrer" href={linkedIn(cert)}>Add to LinkedIn</a>
+            </div>
+            <div className="printcert"><Certificate name={cert.name} date={cert.issued_on} id={cert.id} /></div>
+            <p className="small" style={{ marginTop: 10 }}>{note || "Download it as a PDF (choose \"Save as PDF\" in the print window), add it to LinkedIn, or share the verification link on your résumé."}</p>
           </>
         )}
       </div></div>
