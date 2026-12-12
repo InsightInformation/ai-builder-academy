@@ -3,6 +3,8 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Certificate from "@/components/Certificate";
 import M from "@/lib/content";
+import Footer from "@/components/Footer";
+import { SITE } from "@/lib/config";
 
 const DOUBTS = [
   ["“I'm not a tech person.”", "You don't need to be. Lesson one explains software in plain English, and you publish a real web page in your first hour."],
@@ -59,6 +61,29 @@ export default function Home() {
         <div className="mlist">{M.map((m, i) => <div key={m.t}><small>Module {i}{i === 0 ? " · Free" : ""}</small><h3 style={{ margin: "4px 0 0" }}>{m.t}</h3><p>{m.s}</p></div>)}</div>
       </div></div>
 
+      <div className="band pricing" id="pricing"><div className="wrap">
+        <div className="pcard">
+          <div>
+            <div className="kicker2">Founding member price · first {SITE.foundingSeats} students</div>
+            <h2>Everything, one payment</h2>
+            <div className="price"><span className="was">{SITE.regularPrice}</span> <strong>{SITE.foundingPrice}</strong> <span className="once">one time</span></div>
+            <p style={{ color: "var(--mute)" }}>Start Module 0 free. Upgrade inside the course when you&apos;re ready.</p>
+            <div className="ctas"><Link className="btn red" href="/learn">Start free, then enroll</Link></div>
+            <p className="small" style={{ marginTop: 12 }}>{SITE.refundDays}-day money-back guarantee. <Link href="/refunds">Refund policy</Link></p>
+          </div>
+          <ul className="incl">
+            <li>All 11 modules and 44 lessons</li>
+            <li>Step-by-step screenshots on every lesson</li>
+            <li>Walkthrough video in every module</li>
+            <li>5 projects with starter and finished code</li>
+            <li>Knowledge checks and server-graded unit tests</li>
+            <li>Verifiable certificate of completion</li>
+            <li>Prompt templates, checklists and cheat sheets</li>
+            <li>Lifetime access, including future updates</li>
+          </ul>
+        </div>
+      </div></div>
+
       <div className="band certband"><div className="wrap">
         <div>
           <h2>Finish with a certificate you can show</h2>
@@ -71,10 +96,7 @@ export default function Home() {
         </div>
       </div></div>
 
-      <footer className="band foot"><div className="wrap">
-        <p><strong style={{ color: "var(--ink)" }}>AI Builder Academy</strong> · Self-paced course in AI-assisted software development.</p>
-        <p>The academy certificate is a certificate of completion issued by the academy. It is not an accredited degree or a license. Results depend on your effort; no income is promised.</p>
-      </div></footer>
+      <Footer />
     </>
   );
 }

@@ -1,0 +1,24 @@
+import Link from "next/link";
+import { SITE } from "@/lib/config";
+
+export default function Footer() {
+  return (
+    <footer className="band foot">
+      <div className="wrap">
+        <nav className="footnav" aria-label="Footer">
+          <Link href="/#curriculum">Curriculum</Link>
+          <Link href="/#pricing">Pricing</Link>
+          <Link href="/contact">Contact</Link>
+          <Link href="/refunds">Refund policy</Link>
+          <Link href="/terms">Terms</Link>
+          <Link href="/privacy">Privacy</Link>
+        </nav>
+        <p><strong style={{ color: "var(--ink)" }}>{SITE.name}</strong> · Self-paced course in AI-assisted software development · {SITE.contactEmail}</p>
+        <p>
+          The academy certificate is a certificate of completion issued by the academy. It is not an accredited degree or a license.
+          Results depend on your effort; no income or job outcome is promised.
+        </p>
+      </div>
+    </footer>
+  );
+}

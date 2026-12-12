@@ -196,3 +196,28 @@ p code,li code,td code{background:var(--soft);padding:1px 5px;border-radius:4px}
 .body figure{margin:18px 0}.body img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
 .body figcaption{font-size:14px;color:var(--mute);margin-top:6px}
 .body iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px}
+/* pricing + legal */
+.pricing{background:var(--panel)}
+.pcard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;background:var(--bg);border-radius:18px;padding:clamp(22px,4vw,44px);box-shadow:0 30px 70px -35px rgba(232,37,26,.45)}
+@media(max-width:760px){.pcard{grid-template-columns:minmax(0,1fr)}}
+.kicker2{font-weight:600;font-size:14px;color:var(--redink);margin-bottom:8px}
+.price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:6px 0 10px}
+.price strong{font:700 clamp(44px,6vw,64px) "Inter Tight",sans-serif;line-height:1}
+.price .was{font-size:22px;color:var(--mute);text-decoration:line-through}
+.price .once{color:var(--mute)}
+.incl{list-style:none;padding:0;margin:0;display:grid;gap:10px;align-content:center}
+.incl li{padding-left:30px;position:relative}
+.incl li::before{content:"";position:absolute;left:0;top:3px;width:20px;height:20px;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5 5 9l5-6' stroke='white' stroke-width='2' fill='none'/%3E%3C/svg%3E") center/12px no-repeat}
+.footnav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-bottom:10px}
+.footnav a{color:var(--ink);text-decoration:none;font-weight:500}
+.footnav a:hover{text-decoration:underline}
+.legal .wrap{max-width:760px}
+.legal h2{font-size:22px;margin-top:28px}
+.legal ul{padding-left:20px}
+.contactmail{font:700 clamp(20px,3vw,28px) "Inter Tight",sans-serif}
+.respack h2{font-size:22px;margin-top:26px}
+.restable{border-collapse:collapse;width:100%}
+.restable th,.restable td{text-align:left;vertical-align:top;padding:10px 8px;border-bottom:1px solid var(--line)}
+.restable th{width:32%;font-weight:600}
+.restable .linkbtn{margin-left:8px}
+@media print{.top,.tabs,.linkbtn{display:none}}
