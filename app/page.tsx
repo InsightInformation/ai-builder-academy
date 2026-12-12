@@ -67,8 +67,8 @@ export default function Home() {
             <div className="kicker2">Founding member price · first {SITE.foundingSeats} students</div>
             <h2>Everything, one payment</h2>
             <div className="price"><span className="was">{SITE.regularPrice}</span> <strong>{SITE.foundingPrice}</strong> <span className="once">one time</span></div>
-            <p style={{ color: "var(--mute)" }}>Start Module 0 free. Upgrade inside the course when you&apos;re ready.</p>
-            <div className="ctas"><Link className="btn red" href="/learn">Start free, then enroll</Link></div>
+            <p style={{ color: "var(--mute)" }}>Sign in with Google or Apple, pay securely with Stripe, and start in under a minute. Or try Module 0 free first.</p>
+            <div className="ctas"><Link className="btn red" href="/learn?enroll=1">Enroll now for {SITE.foundingPrice}</Link><Link className="btn ghost" href="/learn">Try Module 0 free</Link></div>
             <p className="small" style={{ marginTop: 12 }}>{SITE.refundDays}-day money-back guarantee. <Link href="/refunds">Refund policy</Link></p>
           </div>
           <ul className="incl">

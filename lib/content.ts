@@ -5,6 +5,8 @@ import m02 from "./lessons/m02";
 import m03 from "./lessons/m03";
 import m04 from "./lessons/m04";
 import m05 from "./lessons/m05";
+import m06 from "./lessons/m06";
+import m07 from "./lessons/m07";
 const M: Module[] = [];
 M.push({
   t: "Start here: ship in 60 minutes",
@@ -332,5 +334,7 @@ M[2] = m02;
 M[3] = m03;
 M[4] = m04;
 M[5] = m05;
+M[6] = m06;
+M[7] = m07;
 
 export default M;

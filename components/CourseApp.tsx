@@ -54,8 +54,17 @@ export default function CourseApp() {
     if (!client) return setError("The site isn't connected to Supabase yet. Add the keys from .env.example.");
     (async () => {
       const { data: s } = await client.auth.getSession();
-      if (!s.session) return router.replace("/login");
-      await load();
+      if (!s.session) return router.replace(new URLSearchParams(window.location.search).get("enroll") === "1" ? "/login?next=enroll" : "/login");
+      const first = await api<CourseRes>("/api/course").catch((e) => { setError((e as Error).message); return null; });
+      if (first) setData(first);
+      const q = new URLSearchParams(window.location.search);
+      if (first && !first.enrolled && q.get("enroll") === "1") {
+        try {
+          const { url } = await api<{ url: string }>("/api/checkout", {});
+          window.location.href = url;
+          return;
+        } catch (e) { setMsg((e as Error).message); }
+      }
       const { data: row } = await client.from("progress").select("data").maybeSingle();
       if (row?.data) setProg((p) => ({ ...p, ...(row.data as Progress) }));
       loadedProg.current = true;
@@ -68,7 +77,7 @@ export default function CourseApp() {
         }
       }
     })();
-  }, [load, router]);
+  }, [router]);
 
   // Save progress (debounced) after the first load.
   useEffect(() => {
