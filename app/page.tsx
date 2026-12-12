@@ -51,7 +51,7 @@ export default function Home() {
       <div className="band"><div className="wrap">
         <h2>How you earn the certificate</h2>
         <p style={{ color: "var(--mute)", maxWidth: "40em" }}>Every module mixes short reading pages with knowledge checks. A unit test closes each module: score 75% or higher to unlock the next.</p>
-        <div className="steps">
+        <div className="statgrid">
           <div><b>44</b>Lesson pages with screenshot guides</div>
           <div><b>44</b>Knowledge checks as you read</div>
           <div><b>11</b>Unit tests, 75% to advance</div>

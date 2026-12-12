@@ -30,7 +30,8 @@ const hash = (str: string) => [...str].reduce((h, c) => (h * 31 + c.charCodeAt(0
 export default function CourseApp() {
   const router = useRouter();
   const [data, setData] = useState<CourseRes | null>(null);
-  const [prog, setProg] = useState<Progress>({ done: {}, ans: {}, cur: "m0c0p0" });
+  const [prog, setProg] = useState<Progress>({ done: {}, ans: {}, cur: "home" });
+  const [firstName, setFirstName] = useState("");
   const [error, setError] = useState("");
   const [navOpen, setNavOpen] = useState(false);
   const [testAns, setTestAns] = useState<Record<number, number>>({});
@@ -53,6 +54,14 @@ export default function CourseApp() {
     const client = sb();
     if (!client) return setError("The site isn't connected to Supabase yet. Add the keys from .env.example.");
     (async () => {
+      // Local design preview only (never set on the live site).
+      if (process.env.NEXT_PUBLIC_DEMO === "1") {
+        const demo = await api<CourseRes>("/api/course");
+        setData({ ...demo, enrolled: true, admin: true, results: { 0: { best: 100, passed: true }, 1: { best: 88, passed: true } } });
+        setProg({ done: { m0c0p0: true, m0c0p1: true, m0c1p0: true, m0c1p1: true, m1c0p0: true, m1c0p1: true, m1c1p0: true, m1c1p1: true, m2c0p0: true }, ans: { m2c0p0: 1 }, cur: "home" });
+        setFirstName("Jordan");
+        return;
+      }
       const { data: s } = await client.auth.getSession();
       if (!s.session) return router.replace(new URLSearchParams(window.location.search).get("enroll") === "1" ? "/login?next=enroll" : "/login");
       const first = await api<CourseRes>("/api/course").catch((e) => { setError((e as Error).message); return null; });
@@ -66,7 +75,9 @@ export default function CourseApp() {
         } catch (e) { setMsg((e as Error).message); }
       }
       const { data: row } = await client.from("progress").select("data").maybeSingle();
-      if (row?.data) setProg((p) => ({ ...p, ...(row.data as Progress) }));
+      if (row?.data) setProg((p) => ({ ...p, ...(row.data as Progress), cur: "home" }));
+      const meta = s.session.user.user_metadata || {};
+      setFirstName(String(meta.full_name || meta.name || "").split(" ")[0]);
       loadedProg.current = true;
       // Back from Stripe: the webhook can take a few seconds to unlock the course.
       if (new URLSearchParams(window.location.search).get("enrolled")) {
@@ -145,7 +156,62 @@ export default function CourseApp() {
   // ---------- main area ----------
   let main: React.ReactNode;
   const cur = prog.cur;
-  if (cur.startsWith("t")) {
+  // Where "Continue" goes: first unfinished page or test in an open module.
+  const nextStep = (() => {
+    for (let i = 0; i < C.length; i++) {
+      if (!unlocked(i)) return C[i].locked ? `m${i}c0p0` : `t${i - 1}`;
+      const pg = pages.find((p) => p.mi === i && !prog.done[p.id]);
+      if (pg) return pg.id;
+      if (!passed(i)) return `t${i}`;
+    }
+    return "done";
+  })();
+  const stepLabel = (id: string) => {
+    if (id === "done") return "Course complete";
+    if (id.startsWith("t")) return `Module ${id.slice(1)} unit test`;
+    const p = pages.find((x) => x.id === id)!;
+    return `Module ${p.mi} · ${C[p.mi].ch[p.ci].pg[p.pi].t}`;
+  };
+  if (cur === "home") {
+    const started = doneCount > 0;
+    main = (
+      <div className="dash">
+        <h1 style={{ fontSize: "clamp(28px,4vw,42px)" }}>{started ? `Welcome back${firstName ? `, ${firstName}` : ""}.` : `Welcome${firstName ? `, ${firstName}` : ""}. Let's build.`}</h1>
+        <p style={{ color: "var(--mute)", marginTop: 0 }}>{complete ? "You've completed every module. Your certificate is ready." : started ? "Pick up right where you left off." : "Start with Module 0 and you'll publish a real web page in under an hour."}</p>
+        <div className="continue">
+          <div>
+            <div className="small">{complete ? "Finished" : started ? "Continue" : "Start here"}</div>
+            <strong>{stepLabel(nextStep)}</strong>
+          </div>
+          {complete ? <Link className="btn red" href="/certificate">View certificate</Link>
+            : <button className="btn red" onClick={() => go(nextStep === "done" ? "m0c0p0" : nextStep)}>{started ? "Continue" : "Start Module 0"}</button>}
+        </div>
+        {!data.enrolled && (
+          <div className="upsell">
+            <div><strong>Unlock the full academy</strong><div className="small">Modules 1–10, all projects, unit tests and your certificate. 14-day money-back guarantee.</div></div>
+            <button className="btn" disabled={busy} onClick={enroll}>{busy ? "Opening checkout…" : "Enroll now"}</button>
+          </div>
+        )}
+        <div className="mgrid">
+          {C.map((m, i) => {
+            const mp = pages.filter((p) => p.mi === i);
+            const d = mp.filter((p) => prog.done[p.id]).length;
+            const pct2 = Math.round(((d + (passed(i) ? 1 : 0)) / (mp.length + 1)) * 100);
+            const state = passed(i) ? "Passed" : !unlocked(i) ? (m.locked ? "Enroll to unlock" : "Locked") : d > 0 ? "In progress" : "Not started";
+            return (
+              <button key={i} className={`mcard ${!unlocked(i) && !m.locked ? "off" : ""}`} disabled={!unlocked(i) && !m.locked} onClick={() => go(`m${i}c0p0`)}>
+                <div className="mtop"><span className="small">Module {i}</span><span className={`chip ${passed(i) ? "ok" : ""}`}>{state}{passed(i) && R[i] ? ` · ${R[i].best}%` : ""}</span></div>
+                <h3>{m.t}</h3>
+                <p>{m.s}</p>
+                <div className="meter"><i style={{ width: `${pct2}%` }} /></div>
+              </button>
+            );
+          })}
+        </div>
+        {data.enrolled && <p className="small" style={{ marginTop: 18 }}>Need the starter code, checklists or prompt templates? <Link href="/resources">Open resources</Link></p>}
+      </div>
+    );
+  } else if (cur.startsWith("t")) {
     const mi = Number(cur.slice(1));
     const m = C[mi];
     if (!unlocked(mi) || (!modDone(mi) && !data.admin)) {
@@ -276,6 +342,7 @@ export default function CourseApp() {
       <Header pct={pct} />
       <div className="learn">
         <aside className={`nav ${navOpen ? "open" : ""}`} aria-label="Course modules">
+          <button className="pg homebtn" aria-current={cur === "home"} onClick={() => go("home")}>Course home</button>
           {C.map((m, i) => {
             const open = cur.startsWith(`m${i}c`) || cur === `t${i}`;
             return (
@@ -316,7 +383,7 @@ export default function CourseApp() {
             <svg className="ring" viewBox="0 0 150 150" role="img" aria-label={`${pct}% complete`}>
               <circle cx="75" cy="75" r="62" fill="none" stroke="var(--line)" strokeWidth="14" />
               <circle cx="75" cy="75" r="62" fill="none" stroke="var(--red)" strokeWidth="14" strokeLinecap="round" strokeDasharray="389.6" strokeDashoffset={(389.6 * (1 - pct / 100)).toFixed(1)} transform="rotate(-90 75 75)" style={{ transition: "stroke-dashoffset .5s" }} />
-              <text x="75" y="82" textAnchor="middle" fontFamily="Inter Tight" fontWeight="700" fontSize="30" fill="var(--ink)">{pct}%</text>
+              <text x="75" y="82" textAnchor="middle" fontFamily="Inter Tight, Inter, system-ui, sans-serif" fontWeight="700" fontSize="30" fill="var(--ink)">{pct}%</text>
             </svg>
             <div>
               <div className="lbl">{complete ? "Course complete" : `${pct}% of the course complete`}</div>
@@ -327,7 +394,7 @@ export default function CourseApp() {
                 <div><span>Unit tests</span><b>{testCount} of {C.length}</b></div>
                 {C.map((_, i) => (
                   <div key={i}><span>Module {i}</span>
-                    {passed(i) ? <b className="p">Passed {R[i].best}%</b> : unlocked(i) ? <b>{R[i] ? `Best ${R[i].best}%` : "In progress"}</b> : <b className="l">{C[i].locked ? "Enroll" : "Locked"}</b>}
+                    {passed(i) ? <b className="p">Passed {R[i].best}%</b> : unlocked(i) ? <b>{R[i] ? `Best ${R[i].best}%` : pages.some((p) => p.mi === i && prog.done[p.id]) ? "In progress" : "Not started"}</b> : <b className="l">{C[i].locked ? "Enroll" : "Locked"}</b>}
                   </div>
                 ))}
               </div>

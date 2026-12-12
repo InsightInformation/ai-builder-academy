@@ -26,10 +26,18 @@ export default function Header({ pct }: { pct?: number }) {
           </span>
         </Link>
         <nav>
-          {pct !== undefined && <span className="pill">{pct}% complete</span>}
-          <Link className="btn ghost hide-s" href="/#curriculum">Curriculum</Link>
-          {!signedIn && pct === undefined && <Link className="btn ghost hide-s" href="/login?mode=login">Log in</Link>}
-          <Link className="btn red" href="/learn">{signedIn ? "Continue learning" : "Start free"}</Link>
+          {pct !== undefined ? (
+            <>
+              <span className="pill">{pct}% complete</span>
+              <Link className="btn ghost hide-s" href="/resources">Resources</Link>
+            </>
+          ) : (
+            <>
+              <Link className="btn ghost hide-s" href="/#curriculum">Curriculum</Link>
+              {!signedIn && <Link className="btn ghost hide-s" href="/login?mode=login">Log in</Link>}
+              <Link className="btn red" href="/learn">{signedIn ? "Continue learning" : "Start free"}</Link>
+            </>
+          )}
         </nav>
       </div>
     </header>

@@ -67,7 +67,7 @@ export default function Hero() {
               <svg viewBox="0 0 120 120" width="100%" style={{ maxWidth: 120, display: "block", margin: "auto" }}>
                 <circle cx="60" cy="60" r="50" fill="none" stroke="var(--line)" strokeWidth="12" />
                 <circle cx="60" cy="60" r="50" fill="none" stroke="var(--red)" strokeWidth="12" strokeLinecap="round" strokeDasharray="314" strokeDashoffset="182" transform="rotate(-90 60 60)" />
-                <text x="60" y="66" textAnchor="middle" fontFamily="Inter Tight" fontWeight="700" fontSize="24" fill="var(--ink)">42%</text>
+                <text x="60" y="66" textAnchor="middle" fontFamily="Inter Tight, Inter, system-ui, sans-serif" fontWeight="700" fontSize="24" fill="var(--ink)">42%</text>
               </svg>
               <div className="mods"><span>Module 3 <b>Passed 88%</b></span><span>Module 4 <b>Passed 100%</b></span><span>Module 5 <em>In progress</em></span><span style={{ color: "var(--mute)" }}>Module 6 Locked</span></div>
             </div>
