@@ -1,4 +1,7 @@
 import type { Module } from "./types";
+import m00 from "./lessons/m00";
+import m01 from "./lessons/m01";
+import m02 from "./lessons/m02";
 const M: Module[] = [];
 M.push({
   t: "Start here: ship in 60 minutes",
@@ -319,4 +322,9 @@ M.push({
     { q: "What comes before taking the final unit test?", o: ["Capstone live with real signups and submitted for review", "Buying ads", "Hiring staff", "Nothing"], a: 0 }
   ]
 });
+// In-depth rewrites replace the original short lessons.
+M[0] = m00;
+M[1] = m01;
+M[2] = m02;
+
 export default M;

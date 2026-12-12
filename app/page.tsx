@@ -10,7 +10,7 @@ const DOUBTS = [
   ["“I'm not a tech person.”", "You don't need to be. Lesson one explains software in plain English, and you publish a real web page in your first hour."],
   ["“I've never written code.”", "Good. You'll learn to describe what you want and let AI write the code, then test and fix it. That's the skill employers and customers pay for now."],
   ["“I don't have much time.”", "Lessons are 10 to 15 minutes. About 5 hours a week gets you through in six weeks, at your own pace."],
-  ["“I can't afford expensive tools.”", "Every project starts on free plans. You only pay for tools when your own app starts making money."],
+  ["“I can't afford expensive tools.”", "Hosting, database and payments all start on free plans. The one tool you pay for is an AI coding assistant, about the cost of a streaming subscription."],
   ["“I'm too old, or too young.”", "If you can use a browser and type, you have what you need. No math beyond basic arithmetic."],
   ["“What if I get stuck?”", "Every lesson has step-by-step screenshots and starter files, and each module has a short walkthrough video. You can retake every test."],
 ];
