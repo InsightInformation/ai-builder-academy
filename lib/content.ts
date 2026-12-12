@@ -2,6 +2,9 @@ import type { Module } from "./types";
 import m00 from "./lessons/m00";
 import m01 from "./lessons/m01";
 import m02 from "./lessons/m02";
+import m03 from "./lessons/m03";
+import m04 from "./lessons/m04";
+import m05 from "./lessons/m05";
 const M: Module[] = [];
 M.push({
   t: "Start here: ship in 60 minutes",
@@ -326,5 +329,8 @@ M.push({
 M[0] = m00;
 M[1] = m01;
 M[2] = m02;
+M[3] = m03;
+M[4] = m04;
+M[5] = m05;
 
 export default M;
