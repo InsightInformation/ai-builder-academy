@@ -4,6 +4,9 @@ import Hero from "@/components/Hero";
 import Certificate from "@/components/Certificate";
 import M from "@/lib/content";
 import Footer from "@/components/Footer";
+import Faq from "@/components/Faq";
+import Projects from "@/components/Projects";
+import StickyCta from "@/components/StickyCta";
 import { SITE } from "@/lib/config";
 
 const DOUBTS = [
@@ -21,7 +24,7 @@ export default function Home() {
       <Header />
       <Hero />
 
-      <div className="band why"><div className="wrap">
+      <div className="band whynow"><div className="wrap">
         <p className="lead">AI is changing who gets to build software. Learn it now and you&apos;ll be <em>ahead of almost everyone you know.</em></p>
         <div className="three">
           <div><b>The tools just got good</b><p>Until recently you needed years of training to build an app. Now you describe what you want and AI writes the code. Most people haven&apos;t caught on yet.</p></div>
@@ -56,9 +59,14 @@ export default function Home() {
         </div>
       </div></div>
 
+      <Projects />
+
       <div className="band curr" id="curriculum"><div className="wrap">
         <h2>Eleven modules, idea to income</h2>
-        <div className="mlist">{M.map((m, i) => <div key={m.t}><small>Module {i}{i === 0 ? " · Free" : ""}</small><h3 style={{ margin: "4px 0 0" }}>{m.t}</h3><p>{m.s}</p></div>)}</div>
+        <div className="mlist">
+          {M.map((m, i) => <div key={m.t}><small>Module {i}{i === 0 ? " · Free" : ""}</small><h3 style={{ margin: "4px 0 0" }}>{m.t}</h3><p>{m.s}</p></div>)}
+          <div className="mcert"><small>Finish</small><h3 style={{ margin: "4px 0 0" }}>Your certificate</h3><p>Pass all 11 unit tests at 75% or higher and get a certificate anyone can verify.</p></div>
+        </div>
       </div></div>
 
       <div className="band pricing" id="pricing"><div className="wrap">
@@ -96,7 +104,9 @@ export default function Home() {
         </div>
       </div></div>
 
+      <Faq />
       <Footer />
+      <StickyCta />
     </>
   );
 }
