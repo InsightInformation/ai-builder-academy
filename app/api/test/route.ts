@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { randomBytes } from "crypto";
-import { admin, isAdmin, isEnrolled, M, PASS, userFrom } from "@/lib/server";
+import { admin, getTier, isAdmin, M, openModules, PASS, userFrom } from "@/lib/server";
 
 export async function POST(req: Request) {
   const user = await userFrom(req);
@@ -14,8 +14,8 @@ export async function POST(req: Request) {
   }
 
   const db = admin();
-  const enrolled = await isEnrolled(user);
-  if (mod > 0 && !enrolled) return NextResponse.json({ error: "Enroll to unlock this module." }, { status: 403 });
+  const tier = await getTier(user);
+  if (mod >= openModules(tier)) return NextResponse.json({ error: tier === "starter" ? "Upgrade to the full academy to unlock this module." : "Enroll to unlock this module." }, { status: 403 });
 
   // Modules unlock in order: the previous unit test must be passed (admins can skip ahead).
   if (mod > 0 && !isAdmin(user)) {

@@ -45,3 +45,7 @@ create table if not exists public.certificates (
 alter table public.certificates enable row level security;
 create policy "Read own certificate" on public.certificates for select using (auth.uid() = user_id);
 -- Public verification goes through the server (/verify/[id]), not direct table access.
+
+-- Starter tier ($20, Modules 1–2). Added Dec 2026. Safe to run more than once.
+alter table public.enrollments add column if not exists tier text check (tier in ('starter', 'full'));
+update public.enrollments set tier = 'full' where paid and tier is null;

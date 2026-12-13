@@ -24,7 +24,8 @@ export default function Login() {
 
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
-    const target = q.get("next") === "enroll" ? "/learn?enroll=1" : "/learn";
+    const n = q.get("next");
+    const target = n === "enroll" ? "/learn?enroll=1" : n === "starter" ? "/learn?enroll=starter" : "/learn";
     setNext(target);
     if (q.get("mode") === "login") setMode("login");
     sb()?.auth.getSession().then(({ data }) => { if (data.session) router.replace(target); });
@@ -73,13 +74,14 @@ export default function Login() {
   }
 
   const enrolling = next.includes("enroll");
+  const starterPlan = next.includes("enroll=starter");
 
   return (
     <>
       <Header />
       <div className="authwrap">
       <main className="auth">
-        <span className="eyebrow">{enrolling ? "FOUNDING ENROLLMENT" : "MODULE 0 IS FREE"}</span>
+        <span className="eyebrow">{starterPlan ? "STARTER PLAN" : enrolling ? "FOUNDING ENROLLMENT" : "MODULE 0 IS FREE"}</span>
         <h1 style={{ fontSize: "clamp(28px,4vw,40px)" }}>{enrolling ? "Create your account to enroll" : "Start learning free"}</h1>
         <p style={{ color: "var(--mute)", marginTop: 0 }}>
           {enrolling ? "One step, then you'll go straight to secure checkout." : "Module 0 is free. Your progress saves automatically."}

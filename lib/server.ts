@@ -27,17 +27,35 @@ export function isAdmin(user: User): boolean {
   return !!user.email && !!(user.email_confirmed_at || user.confirmed_at) && list.includes(user.email.toLowerCase());
 }
 
-export async function isEnrolled(user: User): Promise<boolean> {
-  if (isAdmin(user)) return true;
-  const { data } = await admin().from("enrollments").select("paid").eq("user_id", user.id).maybeSingle();
-  return !!data?.paid;
+// Access levels: free = Module 0, starter ($20) = Modules 0–2, full ($97 or $20 + $77 upgrade) = everything.
+export type Tier = "free" | "starter" | "full";
+export const STARTER_MODULES = 3; // Modules 0, 1, 2
+export const openModules = (tier: Tier) => (tier === "full" ? M.length : tier === "starter" ? STARTER_MODULES : 1);
+
+export async function getTier(user: User): Promise<Tier> {
+  if (isAdmin(user)) return "full";
+  const db = admin();
+  const { data, error } = await db.from("enrollments").select("paid,tier").eq("user_id", user.id).maybeSingle();
+  if (error) {
+    // Tier column not added yet: fall back to the original paid flag so paying students keep access.
+    const { data: old } = await db.from("enrollments").select("paid").eq("user_id", user.id).maybeSingle();
+    return old?.paid ? "full" : "free";
+  }
+  if (data?.paid) return "full";
+  return data?.tier === "starter" ? "starter" : "free";
 }
 
-// Course for the browser: Module 0 is free; the rest is locked until enrolled.
+// Full access (all modules, downloads, resource packs, certificate).
+export async function isEnrolled(user: User): Promise<boolean> {
+  return (await getTier(user)) === "full";
+}
+
+// Course for the browser: modules beyond the student's tier are locked (titles only).
 // Unit-test answers are never sent.
-export function publicCourse(enrolled: boolean): PublicModule[] {
+export function publicCourse(tier: Tier): PublicModule[] {
+  const open = openModules(tier);
   return M.map((m, i) => {
-    const locked = i > 0 && !enrolled;
+    const locked = i >= open;
     return {
       t: m.t,
       s: m.s,

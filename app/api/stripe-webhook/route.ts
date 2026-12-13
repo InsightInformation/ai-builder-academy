@@ -25,19 +25,36 @@ export async function POST(req: Request) {
     const s = event.data.object as Stripe.Checkout.Session;
     // "no_payment_required" = a 100%-off promotion code, which should still unlock the course.
     if (s.client_reference_id && (s.payment_status === "paid" || s.payment_status === "no_payment_required")) {
-      const { error } = await db.from("enrollments").upsert({ user_id: s.client_reference_id, paid: true, stripe_session_id: s.id });
+      const plan = s.metadata?.plan ?? "full";
+      const uid = s.client_reference_id;
+      let error;
+      if (plan === "starter") {
+        // Never downgrade someone who already has full access.
+        const { data: cur } = await db.from("enrollments").select("paid").eq("user_id", uid).maybeSingle();
+        if (cur?.paid) return NextResponse.json({ received: true });
+        ({ error } = await db.from("enrollments").upsert({ user_id: uid, paid: false, tier: "starter", stripe_session_id: s.id }));
+      } else {
+        ({ error } = await db.from("enrollments").upsert({ user_id: uid, paid: true, tier: "full", stripe_session_id: s.id }));
+      }
       if (error) return NextResponse.json({ error: "Could not save enrollment" }, { status: 500 }); // Stripe retries
     }
   }
 
-  // A full refund removes access (14-day guarantee). Partial refunds keep access.
+  // A full refund removes that purchase's access (14-day guarantee). Partial refunds keep access.
   if (event.type === "charge.refunded") {
     const charge = event.data.object as Stripe.Charge;
     const pi = typeof charge.payment_intent === "string" ? charge.payment_intent : charge.payment_intent?.id;
     if (pi && charge.refunded) {
       const { data } = await stripe.checkout.sessions.list({ payment_intent: pi, limit: 1 });
       const userId = data[0]?.client_reference_id;
-      if (userId) await db.from("enrollments").update({ paid: false }).eq("user_id", userId);
+      const plan = data[0]?.metadata?.plan ?? "full";
+      // Refunding the $77 upgrade puts them back on Starter; refunding $20 or $97 removes paid access.
+      if (userId && plan === "starter") {
+        // Only matters if they never upgraded; refunding the $20 shouldn't remove an upgrade they still own.
+        await db.from("enrollments").update({ tier: null }).eq("user_id", userId).eq("paid", false);
+      } else if (userId) {
+        await db.from("enrollments").update({ paid: false, tier: plan === "upgrade" ? "starter" : null }).eq("user_id", userId);
+      }
     }
   }
 

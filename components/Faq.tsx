@@ -7,6 +7,7 @@ const QA: [string, string][] = [
   ["Will this make me money?", "The course teaches you to build and launch software, including pricing and finding your first users. What you earn depends on your idea and effort, so we don't promise any income."],
   ["What if it's not for me?", "You're covered by a 14-day money-back guarantee. Email us within 14 days and we'll refund you in full."],
   ["Can I try it first?", "Yes. Module 0 is free. You'll publish a real web page in under an hour, so you'll know if the course is a fit before you pay anything."],
+  ["Can I start smaller?", "Yes. The $20 Starter plan unlocks Modules 1 and 2: how software works and your full AI dev setup. When you're ready, upgrade for $77 and your $20 counts toward the full $97 price."],
 ];
 
 export default function Faq() {

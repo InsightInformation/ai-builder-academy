@@ -140,6 +140,13 @@ export default function Home() {
                 <Link className="lp-btn lp-btn-line" href="/learn">Try Module 0 free</Link>
               </div>
               <p className="lp-small">{SITE.refundDays}-day money-back guarantee · Secure checkout by Stripe · <Link href="/refunds">Refund policy</Link></p>
+              <div className="lp-starter">
+                <div>
+                  <b>Not ready for everything? Start with {SITE.starterPrice}.</b>
+                  <span>Starter unlocks Modules 1–2. Upgrade anytime for {SITE.upgradePrice}; your {SITE.starterPrice} counts toward the full price.</span>
+                </div>
+                <Link className="lp-btn lp-btn-line" href="/learn?enroll=starter">Start for {SITE.starterPrice}</Link>
+              </div>
             </div>
             <ul className="lp-incl">
               {["All 11 modules and 44 lessons", "Step-by-step screenshots on every lesson", "A walkthrough video in every module", "5 projects with starter and finished code", "Knowledge checks and server-graded unit tests", "Verifiable certificate of completion", "Prompt templates, checklists and cheat sheets", "Lifetime access and updates"].map((x) => <li key={x}>{x}</li>)}

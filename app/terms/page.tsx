@@ -12,7 +12,7 @@ export default function Terms() {
       <p>You need an account to take the course. Keep your login private; accounts are for one person and may not be shared. You must be at least 18, or have a parent or guardian&apos;s permission.</p>
 
       <h2>2. What you buy</h2>
-      <p>A one-time purchase gives you personal, lifetime access to the paid course content for as long as we operate the academy, including updates we publish. Module 0 is free for any registered account.</p>
+      <p>Each one-time purchase gives you personal, lifetime access to the content it includes, for as long as we operate the academy, including updates we publish. Module 0 is free for any registered account. The Starter plan includes Modules 1 and 2. The full academy includes every module, project file, unit test and the certificate. Starter students can upgrade to the full academy by paying the difference shown at checkout. Each purchase is covered by the refund policy separately.</p>
 
       <h2>3. Payments and refunds</h2>
       <p>Payments are processed by Stripe; we never see or store your full card number. Refunds follow our <a href="/refunds">refund policy</a>.</p>

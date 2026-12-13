@@ -1,12 +1,13 @@
 import { NextResponse } from "next/server";
-import { admin, isAdmin, isEnrolled, publicCourse, userFrom } from "@/lib/server";
+import { admin, getTier, isAdmin, publicCourse, userFrom, type Tier } from "@/lib/server";
 
 export const dynamic = "force-dynamic";
 
 export async function GET(req: Request) {
   const user = await userFrom(req);
   // DEMO_UNLOCK is for local design previews only. Never set it on Vercel.
-  const enrolled = user ? await isEnrolled(user) : process.env.DEMO_UNLOCK === "1";
+  const tier: Tier = user ? await getTier(user) : process.env.DEMO_UNLOCK === "1" ? "full" : "free";
+  const enrolled = tier === "full";
   let results: Record<number, { best: number; passed: boolean }> = {};
   let certificate: { id: string; name: string; issued_on: string } | null = null;
   if (user) {
@@ -17,8 +18,9 @@ export async function GET(req: Request) {
     certificate = cert;
   }
   return NextResponse.json({
-    course: publicCourse(enrolled),
+    course: publicCourse(tier),
     enrolled,
+    tier,
     admin: user ? isAdmin(user) : false,
     results,
     certificate,

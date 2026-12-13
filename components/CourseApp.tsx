@@ -6,10 +6,13 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import { api, sb } from "@/lib/client";
 import type { PublicModule } from "@/lib/types";
+import { SITE } from "@/lib/config";
 
 type Results = Record<number, { best: number; passed: boolean }>;
 type Progress = { done: Record<string, true>; ans: Record<string, number>; cur: string };
-type CourseRes = { course: PublicModule[]; enrolled: boolean; admin: boolean; results: Results; certificate: { id: string } | null };
+type Tier = "free" | "starter" | "full";
+type Plan = "starter" | "full";
+type CourseRes = { course: PublicModule[]; enrolled: boolean; tier: Tier; admin: boolean; results: Results; certificate: { id: string } | null };
 type Graded = { score: number; right: number; total: number; passed: boolean; wrong: boolean[]; correct: number[] | null; certificateId: string | null };
 
 const TW = 3; // a unit test counts as 3 pages toward the progress meter
@@ -58,19 +61,26 @@ export default function CourseApp() {
       // Local design preview only (never set on the live site).
       if (process.env.NEXT_PUBLIC_DEMO === "1") {
         const demo = await api<CourseRes>("/api/course");
-        setData({ ...demo, enrolled: true, admin: true, results: { 0: { best: 100, passed: true }, 1: { best: 88, passed: true } } });
+        const dt = (new URLSearchParams(window.location.search).get("tier") as Tier) || "full";
+        const open = dt === "full" ? demo.course.length : dt === "starter" ? 3 : 1;
+        demo.course = demo.course.map((m, i) => ({ ...m, locked: i >= open }));
+        setData({ ...demo, enrolled: dt === "full", tier: dt, admin: dt === "full", results: { 0: { best: 100, passed: true }, 1: { best: 88, passed: true } } });
         setProg({ done: { m0c0p0: true, m0c0p1: true, m0c1p0: true, m0c1p1: true, m1c0p0: true, m1c0p1: true, m1c1p0: true, m1c1p1: true, m2c0p0: true }, ans: { m2c0p0: 1 }, cur: "home" });
         setFirstName("Jordan");
         return;
       }
       const { data: s } = await client.auth.getSession();
-      if (!s.session) return router.replace(new URLSearchParams(window.location.search).get("enroll") === "1" ? "/login?next=enroll" : "/login");
+      if (!s.session) {
+        const e = new URLSearchParams(window.location.search).get("enroll");
+        return router.replace(e === "starter" ? "/login?next=starter" : e ? "/login?next=enroll" : "/login");
+      }
       const first = await api<CourseRes>("/api/course").catch((e) => { setError((e as Error).message); return null; });
       if (first) setData(first);
       const q = new URLSearchParams(window.location.search);
-      if (first && !first.enrolled && q.get("enroll") === "1") {
+      const wantPlan: Plan | null = q.get("enroll") === "starter" ? "starter" : q.get("enroll") ? "full" : null;
+      if (first && wantPlan && !(first.tier === "full" || (wantPlan === "starter" && first.tier === "starter"))) {
         try {
-          const { url } = await api<{ url: string }>("/api/checkout", {});
+          const { url } = await api<{ url: string }>("/api/checkout", { plan: wantPlan });
           window.location.href = url;
           return;
         } catch (e) { setMsg((e as Error).message); }
@@ -81,17 +91,19 @@ export default function CourseApp() {
       setFirstName(String(meta.full_name || meta.name || "").split(" ")[0]);
       loadedProg.current = true;
       // Back from Stripe: the webhook can take a few seconds to unlock the course.
-      if (new URLSearchParams(window.location.search).get("enrolled") && first?.enrolled) {
+      const bought = new URLSearchParams(window.location.search).get("enrolled");
+      const gotIt = (d: CourseRes | null) => !!d && (d.tier === "full" || (bought === "starter" && d.tier === "starter"));
+      if (bought && gotIt(first)) {
         setWelcome(true);
         history.replaceState(null, "", "/learn");
-      } else if (new URLSearchParams(window.location.search).get("enrolled")) {
+      } else if (bought) {
         setMsg("Confirming your payment… this takes a few seconds.");
         for (let i = 0; i < 8; i++) {
           await new Promise((r) => setTimeout(r, 2500));
           const fresh = await api<CourseRes>("/api/course").catch(() => null);
-          if (fresh?.enrolled) { setData(fresh); setMsg(""); setWelcome(true); history.replaceState(null, "", "/learn"); break; }
+          if (gotIt(fresh)) { setData(fresh); setMsg(""); setWelcome(true); history.replaceState(null, "", "/learn"); break; }
         }
-        setMsg((m) => (m.startsWith("Confirming") ? "Payment received but still processing. Refresh in a minute; if Modules 1–10 are still locked, email us and we'll fix it right away." : m));
+        setMsg((m) => (m.startsWith("Confirming") ? "Payment received but still processing. Refresh in a minute; if your modules are still locked, email us and we'll fix it right away." : m));
       }
     })();
   }, [router]);
@@ -125,6 +137,48 @@ export default function CourseApp() {
   const testCount = C.filter((_, i) => passed(i)).length;
   const pct = Math.round(((doneCount + testCount * TW) / (pages.length + C.length * TW)) * 100);
   const complete = C.every((_, i) => passed(i));
+  const tier = data.tier ?? (data.enrolled ? "full" : "free");
+  const starter = tier === "starter";
+  const lockWord = starter ? "Upgrade" : "Enroll";
+
+  // Plan picker (free students) or upgrade card (Starter students).
+  const offer = (where: "dash" | "lock") => tier === "full" ? null : starter ? (
+    <div className={`offer up ${where}`}>
+      <div className="offer-kicker">You&apos;ve built your foundation</div>
+      <h2>Unlock your full potential.</h2>
+      <p>The rest of the academy takes you from setup to real apps with accounts, payments and AI features, plus your certificate.</p>
+      <ul className="offer-list">
+        <li>Modules 3–10: 32 more lessons and 4 real projects</li>
+        <li>Starter and finished code for every project</li>
+        <li>Prompt templates, checklists and cheat sheets</li>
+        <li>Your verifiable certificate of completion</li>
+      </ul>
+      <div className="offer-row">
+        <button className="btn red" disabled={busy} onClick={() => enroll("full")}>{busy ? "Opening checkout…" : `Upgrade for ${SITE.upgradePrice}`}</button>
+        <span className="small">Your {SITE.starterPrice} counts toward the full {SITE.foundingPrice} price. {SITE.refundDays}-day money-back guarantee.</span>
+      </div>
+    </div>
+  ) : (
+    <div className={`offer ${where}`}>
+      <div className="offer-kicker">Keep going after Module 0</div>
+      <div className="plans">
+        <div className="plan">
+          <div className="plan-name">Starter</div>
+          <div className="plan-price"><b>{SITE.starterPrice}</b><span>one time</span></div>
+          <p>Modules 1–2: how software works and your full AI dev setup.</p>
+          <button className="btn ghost" disabled={busy} onClick={() => enroll("starter")}>{busy ? "Opening…" : `Start for ${SITE.starterPrice}`}</button>
+          <span className="small">Upgrade later for {SITE.upgradePrice}.</span>
+        </div>
+        <div className="plan best">
+          <div className="plan-name">Full academy <em>Best value</em></div>
+          <div className="plan-price"><b>{SITE.foundingPrice}</b><span>one time</span></div>
+          <p>All 11 modules, 5 real projects, unit tests and your certificate.</p>
+          <button className="btn red" disabled={busy} onClick={() => enroll("full")}>{busy ? "Opening…" : `Enroll for ${SITE.foundingPrice}`}</button>
+          <span className="small">{SITE.refundDays}-day money-back guarantee.</span>
+        </div>
+      </div>
+    </div>
+  );
 
   const go = (id: string) => {
     setMsg("");
@@ -135,10 +189,10 @@ export default function CourseApp() {
     window.scrollTo({ top: 0 });
   };
 
-  async function enroll() {
+  async function enroll(plan: Plan = "full") {
     setBusy(true);
     try {
-      const { url } = await api<{ url: string }>("/api/checkout", {});
+      const { url } = await api<{ url: string }>("/api/checkout", { plan });
       window.location.href = url;
     } catch (e) {
       setMsg((e as Error).message);
@@ -184,7 +238,7 @@ export default function CourseApp() {
       <div className="dash">
         <h1 style={{ fontSize: "clamp(28px,4vw,42px)" }}>{started ? `Welcome back${firstName ? `, ${firstName}` : ""}.` : `Welcome${firstName ? `, ${firstName}` : ""}. Let's build.`}</h1>
         <p style={{ color: "var(--mute)", marginTop: 0 }}>{complete ? "You've completed every module. Your certificate is ready." : started ? "Pick up right where you left off." : "Start with Module 0 and you'll publish a real web page in under an hour."}</p>
-        {welcome && <div className="banner pass"><strong>You&apos;re enrolled.</strong> Modules 1–10, all project files and your certificate path are unlocked. A receipt is on its way to your email.</div>}
+        {welcome && <div className="banner pass"><strong>{starter ? "You're in." : "You're enrolled."}</strong> {starter ? "Modules 1 and 2 are unlocked." : "Modules 1–10, all project files and your certificate path are unlocked."} A receipt is on its way to your email.</div>}
         <div className="continue">
           <div>
             <div className="small">{complete ? "Finished" : started ? "Continue" : "Start here"}</div>
@@ -193,18 +247,18 @@ export default function CourseApp() {
           {complete ? <Link className="btn red" href="/certificate">View certificate</Link>
             : <button className="btn red" onClick={() => go(nextStep === "done" ? "m0c0p0" : nextStep)}>{started ? "Continue" : "Start Module 0"}</button>}
         </div>
-        {!data.enrolled && (
+        {starter && !passed(2) ? (
           <div className="upsell">
-            <div><strong>Unlock the full academy</strong><div className="small">Modules 1–10, all projects, unit tests and your certificate. 14-day money-back guarantee.</div></div>
-            <button className="btn" disabled={busy} onClick={enroll}>{busy ? "Opening checkout…" : "Enroll now"}</button>
+            <div><strong>You&apos;re on Starter</strong><div className="small">Modules 0–2 are yours. Upgrade anytime for {SITE.upgradePrice} to unlock the full academy.</div></div>
+            <button className="btn ghost" disabled={busy} onClick={() => enroll("full")}>{busy ? "Opening checkout…" : `Upgrade for ${SITE.upgradePrice}`}</button>
           </div>
-        )}
+        ) : offer("dash")}
         <div className="mgrid">
           {C.map((m, i) => {
             const mp = pages.filter((p) => p.mi === i);
             const d = mp.filter((p) => prog.done[p.id]).length;
             const pct2 = Math.round(((d + (passed(i) ? 1 : 0)) / (mp.length + 1)) * 100);
-            const state = passed(i) ? "Passed" : !unlocked(i) ? (m.locked ? "Enroll to unlock" : "Locked") : d > 0 ? "In progress" : "Not started";
+            const state = passed(i) ? "Passed" : !unlocked(i) ? (m.locked ? `${lockWord} to unlock` : "Locked") : d > 0 ? "In progress" : "Not started";
             return (
               <button key={i} className={`mcard ${!unlocked(i) && !m.locked ? "off" : ""}`} disabled={!unlocked(i) && !m.locked} onClick={() => go(`m${i}c0p0`)}>
                 <div className="mtop"><span className="small">Module {i}</span><span className={`chip ${passed(i) ? "ok" : d > 0 && unlocked(i) ? "go" : ""}`}>{state}{passed(i) && R[i] ? ` · ${R[i].best}%` : ""}</span></div>
@@ -232,7 +286,7 @@ export default function CourseApp() {
           <div className={`banner ${graded.passed ? "pass" : "fail"}`}>
             <div className="res">{graded.score}%</div>
             <strong>{graded.passed ? "Passed." : "Not yet."}</strong> {graded.right} of {graded.total} correct.{" "}
-            {graded.passed ? (next ? `Module ${mi + 1} is unlocked.` : "You have completed every module.") : "You need 75% to unlock the next module. Review the lessons for the questions marked incorrect, then try again."}
+            {graded.passed ? (next ? (C[mi + 1].locked ? `That's everything in your ${starter ? "Starter plan" : "free module"}.` : `Module ${mi + 1} is unlocked.`) : "You have completed every module.") : "You need 75% to unlock the next module. Review the lessons for the questions marked incorrect, then try again."}
           </div>
           {m.x.map((q, i) => {
             const good = !graded.wrong[i];
@@ -246,10 +300,13 @@ export default function CourseApp() {
               </div>
             );
           })}
+          {graded.passed && next && C[mi + 1].locked && offer("lock")}
           <div className="pager">
             <button className="btn ghost" onClick={() => { setGraded(null); setTestAns({}); window.scrollTo({ top: 0 }); }}>Retake test</button>
             {graded.passed
-              ? next
+              ? next && C[mi + 1].locked
+                ? <span />
+                : next
                 ? <button className="btn red" onClick={() => go(`m${mi + 1}c0p0`)}>Start Module {mi + 1}</button>
                 : <Link className="btn red" href="/certificate">Get your certificate</Link>
               : <button className="btn" onClick={() => go(`m${mi}c0p0`)}>Review Module {mi}</button>}
@@ -284,17 +341,10 @@ export default function CourseApp() {
     const m = C[P.mi];
     if (m.locked) {
       main = (
-        <div className="lockcard">
-          <h2>Unlock the full academy</h2>
-          <p style={{ color: "var(--mute)" }}>You&apos;ve got Module 0 free. Enroll once to unlock Modules 1–10, every project, the unit tests and your certificate.</p>
-          <ul>
-            <li>44 lessons with step-by-step screenshots</li>
-            <li>5 real projects with starter and finished code</li>
-            <li>Server-graded unit tests and a verifiable certificate</li>
-            <li>Lifetime access, including future updates</li>
-          </ul>
-          <button className="btn red" disabled={busy} onClick={enroll}>{busy ? "Opening checkout…" : "Enroll now"}</button>
-        </div>
+        <>
+          <div className="crumbs">Module {P.mi} · {m.t}</div>
+          {offer("lock")}
+        </>
       );
     } else if (!unlocked(P.mi)) {
       main = <div className="lockcard"><h2>Module {P.mi} is locked</h2><p>Pass the Module {P.mi - 1} unit test with 75% or higher to unlock it.</p><button className="btn" onClick={() => go(`t${P.mi - 1}`)}>Go to the Module {P.mi - 1} test</button></div>;
@@ -358,7 +408,7 @@ export default function CourseApp() {
                 <summary>
                   <span className={`st ${passed(i) ? "done" : open ? "cur" : ""}`}>{passed(i) ? "✓" : i}</span>
                   <span>{m.t}</span>
-                  {!unlocked(i) && <span className="lock">{m.locked ? "Enroll" : "Locked"}</span>}
+                  {!unlocked(i) && <span className="lock">{m.locked ? lockWord : "Locked"}</span>}
                 </summary>
                 {m.ch.map((c, ci) => (
                   <div key={ci}>
@@ -403,12 +453,13 @@ export default function CourseApp() {
                 <div><span>Unit tests</span><b>{testCount} of {C.length}</b></div>
                 {C.map((_, i) => (
                   <div key={i}><span>Module {i}</span>
-                    {passed(i) ? <b className="p">Passed {R[i].best}%</b> : unlocked(i) ? <b>{R[i] ? `Best ${R[i].best}%` : pages.some((p) => p.mi === i && prog.done[p.id]) ? "In progress" : "Not started"}</b> : <b className="l">{C[i].locked ? "Enroll" : "Locked"}</b>}
+                    {passed(i) ? <b className="p">Passed {R[i].best}%</b> : unlocked(i) ? <b>{R[i] ? `Best ${R[i].best}%` : pages.some((p) => p.mi === i && prog.done[p.id]) ? "In progress" : "Not started"}</b> : <b className="l">{C[i].locked ? lockWord : "Locked"}</b>}
                   </div>
                 ))}
               </div>
               {complete ? <Link className="btn red" href="/certificate" style={{ width: "100%" }}>View your certificate</Link>
-                : !data.enrolled ? <button className="btn red" style={{ width: "100%" }} disabled={busy} onClick={enroll}>Enroll to unlock everything</button>
+                : starter ? <button className="btn red" style={{ width: "100%" }} disabled={busy} onClick={() => enroll("full")}>Upgrade for {SITE.upgradePrice}</button>
+                : !data.enrolled ? <button className="btn red" style={{ width: "100%" }} disabled={busy} onClick={() => enroll("full")}>Enroll to unlock everything</button>
                 : <div className="small">Pass all {C.length} unit tests to earn your certificate.</div>}
               <div style={{ marginTop: 14 }}>
                 {data.enrolled && <><Link className="linkbtn" href="/resources">Resource packs</Link><br /></>}

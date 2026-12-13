@@ -5,8 +5,10 @@ export const SITE = {
   foundingPrice: "$97",
   regularPrice: "$297",
   foundingSeats: 50,
+  starterPrice: "$20", // Modules 1–2. Keep in sync with STRIPE_STARTER_PRICE_ID
+  upgradePrice: "$77", // Starter → full academy. Keep in sync with STRIPE_UPGRADE_PRICE_ID
   refundDays: 14,
   legalName: "AI Builder Academy", // trade name; no LLC yet
   state: "Florida", // governing law
-  updated: "December 12, 2026",
+  updated: "December 13, 2026",
 };

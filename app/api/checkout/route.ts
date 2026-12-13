@@ -1,14 +1,25 @@
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
-import { isEnrolled, userFrom } from "@/lib/server";
+import { getTier, userFrom } from "@/lib/server";
 
+// plan "starter" = $20 (Modules 1–2). plan "full" = $97, or the $77 upgrade if they already own Starter.
 export async function POST(req: Request) {
   const user = await userFrom(req);
   if (!user) return NextResponse.json({ error: "Create a free account first." }, { status: 401 });
-  if (await isEnrolled(user)) return NextResponse.json({ url: "/learn" });
+  const body = await req.json().catch(() => ({}));
+  const want = body?.plan === "starter" ? "starter" : "full";
 
+  const tier = await getTier(user);
+  if (tier === "full" || (want === "starter" && tier === "starter")) return NextResponse.json({ url: "/learn" });
+
+  // Which Stripe price to charge, and what the webhook should grant.
+  const plan = want === "starter" ? "starter" : tier === "starter" ? "upgrade" : "full";
+  const price = {
+    starter: process.env.STRIPE_STARTER_PRICE_ID,
+    upgrade: process.env.STRIPE_UPGRADE_PRICE_ID,
+    full: process.env.STRIPE_PRICE_ID,
+  }[plan];
   const key = process.env.STRIPE_SECRET_KEY;
-  const price = process.env.STRIPE_PRICE_ID;
   if (!key || !price) return NextResponse.json({ error: "Payments are not set up yet." }, { status: 500 });
 
   const site = process.env.NEXT_PUBLIC_SITE_URL || new URL(req.url).origin;
@@ -17,9 +28,10 @@ export async function POST(req: Request) {
     mode: "payment",
     line_items: [{ price, quantity: 1 }],
     client_reference_id: user.id, // the webhook uses this to unlock the right account
+    metadata: { plan },
     customer_email: user.email,
     allow_promotion_codes: true,
-    success_url: `${site}/learn?enrolled=1`,
+    success_url: `${site}/learn?enrolled=${plan}`,
     cancel_url: `${site}/learn`,
   });
   return NextResponse.json({ url: session.url });

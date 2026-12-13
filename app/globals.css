@@ -635,3 +635,32 @@ pre{background:#0f1117;border:1px solid #1f2330;border-radius:10px}
 @media(max-width:760px){.learn{grid-template-columns:minmax(0,1fr)}.nav{display:none;border-right:0;border-bottom:1px solid var(--line)}.nav.open{display:block}.panel .sticky{grid-template-columns:minmax(0,1fr)}.main{padding:18px 16px 40px}}
 .pill{white-space:nowrap}
 @media(max-width:560px){.brand>span{font-size:15px;line-height:1.15}.pill{padding:6px 10px;font-size:11.5px}}
+
+/* ---------- plans & upgrade offer ---------- */
+.offer{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,30px);margin:18px 0;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.offer::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--grad)}
+.offer-kicker{font:500 12px "Geist Mono",monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin-bottom:12px}
+.offer.up{background:radial-gradient(70% 120% at 100% 0%,#ece6ff,transparent 60%),radial-gradient(60% 110% at 0% 100%,#e6f7ef,transparent 60%),var(--card)}
+.offer.up h2{font-weight:500;letter-spacing:-0.035em;font-size:clamp(28px,3.6vw,40px);margin:0 0 10px}
+.offer.up p{color:var(--mute);max-width:36em;margin:0 0 16px;font-size:17px}
+.offer-list{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:10px}
+.offer-list li{padding-left:30px;position:relative}
+.offer-list li::before{content:"";position:absolute;left:0;top:3px;width:20px;height:20px;border-radius:50%;background:#0c0d10 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5 5 9l5-6' stroke='white' stroke-width='2' fill='none'/%3E%3C/svg%3E") center/12px no-repeat}
+.offer-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.offer-row .btn{min-height:50px;padding:0 24px;font-size:16px}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:620px){.plans{grid-template-columns:minmax(0,1fr)}}
+.plan{border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+.plan.best{background:#0c0d10;color:#fafaf8;border-color:#0c0d10}
+.plan.best p,.plan.best .small,.plan.best .plan-price span{color:rgba(250,250,248,.7)}
+.plan.best .btn.red{background:#fff;border-color:#fff;color:#0c0d10}
+.plan-name{font-weight:600;display:flex;align-items:center;gap:8px}
+.plan-name em{font:500 11px "Geist Mono",monospace;font-style:normal;letter-spacing:.05em;padding:3px 8px;border-radius:99px;background:var(--grad);color:#0c0d10}
+.plan-price{display:flex;align-items:baseline;gap:8px}
+.plan-price b{font:400 40px/1 Geist,sans-serif;letter-spacing:-0.04em}
+.plan-price span{color:var(--mute);font-size:14px}
+.plan p{margin:0;color:var(--mute);font-size:15px;flex:1}
+.plan .btn{align-self:stretch}
+.lp-starter{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:26px;padding:18px 20px;border:1px dashed var(--lp-line);border-radius:8px;background:color-mix(in srgb,var(--peri,#9db4ff) 7%,var(--bg))}
+.lp-starter b{display:block;font-weight:600;margin-bottom:2px}
+.lp-starter span{font-size:14.5px;color:var(--lp-mute)}
