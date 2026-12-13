@@ -84,6 +84,7 @@ Limits: Use only facts in the notes. Never invent details.`, "Model instructions
             shot("Ten test inputs and their outputs side by side"),
             example("A summarizer worked perfectly on articles, then a customer uploaded a recipe and got a summary that invented cooking times. Adding \"use only facts in the text\" and a recipe to the test set fixed it."),
             note("AI output can be wrong. For anything important (money, health, legal), show it as a draft the user reviews, not a final answer."),
+            note("Reference code for this project (starter and finished) is on the Resources page: <b>Project 4: AI updates + daily job</b>.", "Project files"),
             takeaways([
               "Narrow jobs make the best AI features.",
               "Instructions: role, task, format, limits.",

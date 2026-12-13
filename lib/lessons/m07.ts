@@ -85,6 +85,7 @@ stripe listen --forward-to localhost:3000/api/stripe-webhook`, "Stripe CLI"),
               "Copy its signing secret into Vercel as <code>STRIPE_WEBHOOK_SECRET</code>, then redeploy.",
             ]),
             tip("Only switch to live keys after every step passes in the sandbox. Then buy once yourself with a real card and refund it."),
+            note("Reference code for this project (starter and finished) is on the Resources page: <b>Project 3: Stripe deposits</b>."),
             takeaways([
               "Build everything in Stripe's sandbox first.",
               "The Stripe CLI forwards webhooks to localhost.",
