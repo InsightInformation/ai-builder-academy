@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import AuthRedirect from "@/components/AuthRedirect";
 import Tracking from "@/components/Tracking";
+import { Analytics } from "@vercel/analytics/next";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.aibuilderacademy.app";
 const DESC =
@@ -31,6 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <AuthRedirect />
         {children}
         <Tracking />
+        <Analytics />
       </body>
     </html>
   );
