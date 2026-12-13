@@ -114,7 +114,7 @@ export default function CourseApp() {
   }, [data]);
 
   if (error) return (<><Header /><div className="notice"><h2>Something needs attention</h2><p>{error}</p></div></>);
-  if (!data) return (<><Header /><p style={{ padding: 40, color: "var(--mute)" }}>Loading your course…</p></>);
+  if (!data) return (<><Header /><p style={{ padding: 40, color: "var(--mute)" }}><span className="spin" />Loading your course…</p></>);
 
   const C = data.course;
   const R = data.results;
@@ -207,7 +207,7 @@ export default function CourseApp() {
             const state = passed(i) ? "Passed" : !unlocked(i) ? (m.locked ? "Enroll to unlock" : "Locked") : d > 0 ? "In progress" : "Not started";
             return (
               <button key={i} className={`mcard ${!unlocked(i) && !m.locked ? "off" : ""}`} disabled={!unlocked(i) && !m.locked} onClick={() => go(`m${i}c0p0`)}>
-                <div className="mtop"><span className="small">Module {i}</span><span className={`chip ${passed(i) ? "ok" : ""}`}>{state}{passed(i) && R[i] ? ` · ${R[i].best}%` : ""}</span></div>
+                <div className="mtop"><span className="small">Module {i}</span><span className={`chip ${passed(i) ? "ok" : d > 0 && unlocked(i) ? "go" : ""}`}>{state}{passed(i) && R[i] ? ` · ${R[i].best}%` : ""}</span></div>
                 <h3>{m.t}</h3>
                 <p>{m.s}</p>
                 <div className="meter"><i style={{ width: `${pct2}%` }} /></div>
@@ -389,9 +389,10 @@ export default function CourseApp() {
         <aside className="panel" aria-label="Course progress">
           <div className="sticky">
             <svg className="ring" viewBox="0 0 150 150" role="img" aria-label={`${pct}% complete`}>
-              <circle cx="75" cy="75" r="62" fill="none" stroke="var(--line)" strokeWidth="14" />
-              <circle cx="75" cy="75" r="62" fill="none" stroke="var(--red)" strokeWidth="14" strokeLinecap="round" strokeDasharray="389.6" strokeDashoffset={(389.6 * (1 - pct / 100)).toFixed(1)} transform="rotate(-90 75 75)" style={{ transition: "stroke-dashoffset .5s" }} />
-              <text x="75" y="82" textAnchor="middle" fontFamily="Geist, Inter, system-ui, sans-serif" fontWeight="700" fontSize="30" fill="var(--ink)">{pct}%</text>
+              <defs><linearGradient id="ringg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#8fa6ff" /><stop offset=".55" stopColor="#b9a8ff" /><stop offset="1" stopColor="#9fe3c4" /></linearGradient></defs>
+              <circle cx="75" cy="75" r="62" fill="none" stroke="rgba(12,13,16,.07)" strokeWidth="12" />
+              <circle cx="75" cy="75" r="62" fill="none" stroke="url(#ringg)" strokeWidth="12" strokeLinecap={pct > 0 ? "round" : "butt"} strokeDasharray="389.6" strokeDashoffset={(389.6 * (1 - pct / 100)).toFixed(1)} transform="rotate(-90 75 75)" style={{ transition: "stroke-dashoffset .5s" }} />
+              <text x="75" y="82" textAnchor="middle" fontFamily="Geist, Inter, system-ui, sans-serif" fontWeight="500" fontSize="30" fill="var(--ink)">{pct}%</text>
             </svg>
             <div>
               <div className="lbl">{complete ? "Course complete" : `${pct}% of the course complete`}</div>

@@ -1,7 +1,7 @@
 import Legal from "@/components/Legal";
 import { SITE } from "@/lib/config";
 
-export const metadata = { title: "Refund policy — AI Builder Academy" };
+export const metadata = { title: "Refund policy" };
 
 export default function Refunds() {
   return (

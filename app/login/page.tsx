@@ -48,7 +48,7 @@ export default function Login() {
     const { error } = await client.auth.signInWithOtp({ email, options: { emailRedirectTo: redirectTo() } });
     setBusy(false);
     if (error) return setMsg({ text: error.message });
-    setMsg({ ok: true, text: `Check ${email} for your sign-in link. It works on this device.` });
+    setMsg({ ok: true, text: `Check ${email} for your sign-in link. Open it on this device to sign straight in.` });
   }
 
   async function withPassword(e: React.FormEvent) {
@@ -77,7 +77,9 @@ export default function Login() {
   return (
     <>
       <Header />
+      <div className="authwrap">
       <main className="auth">
+        <span className="eyebrow">{enrolling ? "FOUNDING ENROLLMENT" : "MODULE 0 IS FREE"}</span>
         <h1 style={{ fontSize: "clamp(28px,4vw,40px)" }}>{enrolling ? "Create your account to enroll" : "Start learning free"}</h1>
         <p style={{ color: "var(--mute)", marginTop: 0 }}>
           {enrolling ? "One step, then you'll go straight to secure checkout." : "Module 0 is free. Your progress saves automatically."}
@@ -122,6 +124,17 @@ export default function Login() {
           By continuing you agree to the <Link href="/terms">Terms</Link> and <Link href="/privacy">Privacy policy</Link>.
         </p>
       </main>
+      <aside className="authside" aria-hidden="true">
+        <h2>From idea to real software.</h2>
+        <ul>
+          <li>Publish your first real web page in under an hour</li>
+          <li>Build 5 real projects, step by step, with screenshots</li>
+          <li>Pass unit tests and earn a verifiable certificate</li>
+          <li>No coding background needed. Your progress saves automatically</li>
+        </ul>
+        <div className="quote">Short plain-English lessons, a knowledge check on every page and a clear next step, every time you log in.</div>
+      </aside>
+      </div>
     </>
   );
 }

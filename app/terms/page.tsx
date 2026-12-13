@@ -1,7 +1,7 @@
 import Legal from "@/components/Legal";
 import { SITE } from "@/lib/config";
 
-export const metadata = { title: "Terms of service — AI Builder Academy" };
+export const metadata = { title: "Terms of service" };
 
 export default function Terms() {
   return (

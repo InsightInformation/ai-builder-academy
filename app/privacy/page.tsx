@@ -1,7 +1,7 @@
 import Legal from "@/components/Legal";
 import { SITE } from "@/lib/config";
 
-export const metadata = { title: "Privacy policy — AI Builder Academy" };
+export const metadata = { title: "Privacy policy" };
 
 export default function Privacy() {
   return (

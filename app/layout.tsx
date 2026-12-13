@@ -2,15 +2,23 @@ import type { Metadata } from "next";
 import "./globals.css";
 import AuthRedirect from "@/components/AuthRedirect";
 
+const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.aibuilderacademy.app";
+const DESC =
+  "Learn to build and launch real software with AI, starting from zero. Short plain-English lessons, step-by-step screenshots, unit tests and a verifiable certificate.";
+
 export const metadata: Metadata = {
-  title: "AI Builder Academy — Turn your idea into real software",
-  description:
-    "Learn to build and launch real software with AI, starting from zero. Short plain-English lessons, step-by-step screenshots, unit tests and a verifiable certificate.",
+  metadataBase: new URL(SITE),
+  title: { default: "AI Builder Academy — Turn your idea into real software", template: "%s · AI Builder Academy" },
+  openGraph: { type: "website", siteName: "AI Builder Academy", url: SITE, title: "AI Builder Academy — Turn your idea into real software", description: DESC },
+  twitter: { card: "summary_large_image", title: "AI Builder Academy — Turn your idea into real software", description: DESC },
+  description: DESC,
 };
+
+export const viewport = { themeColor: "#fafaf8", colorScheme: "light" as const };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" data-theme="light">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
