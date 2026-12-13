@@ -1,5 +1,5 @@
 import type { Module } from "../types";
-import { code, example, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, warn } from "../h";
+import { checklist, code, example, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, warn } from "../h";
 
 const m05: Module = {
   t: "Data and accounts",
@@ -12,6 +12,7 @@ const m05: Module = {
           t: "Tables, rows and relations",
           b: join(
             lead("A database is where your app remembers things, on a server, so data follows the user to any device. If you've used a spreadsheet, you already understand most of it."),
+            goals(["Model your app's data as tables, columns and rows", "Link data to its owner with relations", "Choose sensible column types"]),
             h("Spreadsheet → database"),
             table(
               ["Spreadsheet", "Database", "Example"],
@@ -43,18 +44,24 @@ const m05: Module = {
               ["Storing everything in one giant table.", "Separate things (users, bookings, payments) into their own tables."],
               ["Forgetting the owner column.", "Every row a user creates needs their user_id."],
             ]),
+            h("Column types you'll actually use"),
+            table(["Type", "Use it for", "Example"], [["text", "Names, notes, emails", "\"Rex\""], ["integer / numeric", "Counts and money in cents", "4500 (= $45.00)"], ["boolean", "Yes/no flags", "paid = true"], ["timestamptz", "Dates and times with time zone", "2026-12-14 09:00"], ["uuid", "IDs and links to other rows", "user_id"]]),
+            tip("Store money as whole cents (an integer), not decimals. It avoids rounding errors that show up as \"$44.999999\"."),
+            exercise("model your data", ["List every \"thing\" your Project 2 app stores (for bookings: profiles, bookings).", "For each, list its columns with a type from the table above.", "Add a <code>user_id</code> column to anything that belongs to a person.", "Ask Claude: <i>\"Review this data model for a beginner app. What's missing or risky?\"</i> and apply its fixes."], "15 min"),
+            checklist(["Every table has an id and created_at", "Anything owned by a person has user_id", "Money is stored in cents"]),
             takeaways([
               "Tables hold rows; columns hold facts; ids are unique.",
               "A relation (like user_id) links rows across tables.",
               "Every user-created row stores who owns it.",
             ]),
           ),
-          q: { q: "In a bookings table, what links each booking to the person who made it?", o: ["A created_at column showing when the booking was made", "A user_id column pointing to the users table", "A name column where the person types their name", "A separate bookings table for each person"], a: 1, w: "A column that points to another table's row is a relation." },
+          q: { q: "Your bookings table needs to show who made each booking. What's the right design?", o: ["Store the person's name as text in each booking", "Add a user_id column that points to the user's row", "Create a separate bookings table for every user", "Keep bookings in the browser so each person has their own"], a: 1, w: "A user_id relation links each booking to exactly one account, and it's what security rules use to keep data private." },
         },
         {
           t: "Connect Supabase",
           b: join(
             lead("Supabase gives you a database, user logins and file storage in one service, with a free tier. In this lesson you'll connect your app and watch real rows appear."),
+            goals(["Create a Supabase project and your first table", "Connect your app safely with environment variables", "Prove data is really being saved"]),
             h("Step 1: Create the project"),
             steps([
               "Sign up at supabase.com and click <b>New project</b>.",
@@ -83,13 +90,17 @@ insert a row into the bookings table. Show a friendly error if it fails.`, "Prom
             p("Restart <code>npm run dev</code> (env files are read at startup), submit the form, then open Supabase's <b>Table Editor</b>. Your row is there. Seeing data land is the best proof it works."),
             shot("A new row appearing in the Supabase table editor"),
             note("Older tutorials call the publishable key the \"anon key\" and the secret key the \"service_role key\". Same idea, new names."),
+            h("Which key goes where"),
+            table(["Key", "Where it goes", "Why"], [["Project URL", "<code>NEXT_PUBLIC_SUPABASE_URL</code>", "Safe to be public"], ["Publishable (anon) key", "<code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code>", "Safe to be public; RLS protects data"], ["Secret (service role) key", "Server-only variable, never <code>NEXT_PUBLIC_</code>", "Bypasses all security rules"]]),
+            exercise("save your first row", ["Create the Supabase project and table from this lesson.", "Put the URL and publishable key in <code>.env.local</code>, then restart <code>npm run dev</code>.", "Add an item through your app's form.", "Open Supabase → Table Editor and find the exact row you just created."], "25 min"),
+            checklist(["A row created in your app appears in the Table Editor", "Keys live in .env.local, not in code", "The secret key is not used anywhere in frontend code"]),
             takeaways([
               "Supabase = database + logins + storage.",
               "Project URL and publishable key go in .env.local.",
               "The secret key is server-only, never in frontend code.",
             ]),
           ),
-          q: { q: "Where do the Supabase URL and key belong?", o: ["Hard-coded in a component", "In .env.local", "In the README", "In a comment at the top of the page"], a: 1, w: "Environment files keep configuration out of your code and out of GitHub." },
+          q: { q: "Your form says \"Saved!\" but the Supabase Table Editor is empty. What's the most useful first check?", o: ["Ask the AI if the save code looks correct", "Open the browser's Network tab and check the request's status", "Delete the table and create it again", "Wait a few hours for the database to sync"], a: 1, w: "The Network tab shows whether the request reached Supabase and what it answered, such as a 401 or 403. That tells you exactly which step failed." },
         },
       ],
     },
@@ -100,6 +111,7 @@ insert a row into the bookings table. Show a friendly error if it fails.`, "Prom
           t: "Sign-up and login",
           b: join(
             lead("Accounts turn a tool into a product: each person gets their own data, on any device. Supabase handles the hard parts: passwords, confirmation emails and sessions."),
+            goals(["Add email sign-up and login with Supabase Auth", "Configure redirect URLs so confirmation links work", "Test the full account cycle like a real user"]),
             h("Add authentication"),
             code(`Add email + password sign-up and login with Supabase Auth.
 - Show the login form when logged out, the app when logged in.
@@ -129,18 +141,23 @@ insert a row into the bookings table. Show a friendly error if it fails.`, "Prom
               ],
             ),
             tip("During development you can turn off \"Confirm email\" (Authentication → Sign In / Providers → Email) to test faster. Turn it back on before launch."),
+            h("The session, in plain English"),
+            p("When someone logs in, Supabase gives their browser a signed <b>session token</b>. Every request your app makes carries it, so the backend knows who's asking. Logging out deletes the token. That's why a refreshed page should keep you logged in, and why the token is what security rules check."),
+            exercise("test the account cycle", ["Sign up with a real email address you can check.", "Click the confirmation email link. Confirm it opens your app, not localhost on someone else's machine.", "Log out, log in again, refresh the page. You should stay logged in.", "Try a wrong password. Confirm you see a clear error message."], "20 min"),
+            checklist(["Confirmation emails open your live site", "Refreshing keeps you logged in", "Wrong passwords show a clear message"]),
             takeaways([
               "Supabase Auth handles passwords, emails and sessions.",
               "Set Site URL and Redirect URLs or confirmation links break.",
               "Every row a user creates saves their user_id.",
             ]),
           ),
-          q: { q: "After refreshing the page, a logged-in user should:", o: ["Be asked to log in again", "Stay logged in", "See a fresh empty account", "Get a new confirmation email"], a: 1, w: "Sessions should survive a refresh; if not, the login flow is incomplete." },
+          q: { q: "Users click the confirmation email and land on \"localhost refused to connect\". What's wrong?", o: ["The user's email app blocks links from new senders", "Supabase's Site URL is still set to localhost", "The database ran out of space for new users", "The user typed their password incorrectly"], a: 1, w: "Supabase builds email links from the Site URL. Set it to your live domain and add your redirect URLs." },
         },
         {
           t: "Row-level security",
           b: join(
             lead("This is the most important security lesson in the course. Without it, any logged-in user could read, or delete, every other user's data. With it, the database itself enforces privacy."),
+            goals(["Understand why apps without RLS leak data", "Turn on RLS with owner-only policies", "Prove privacy with the two-account test"]),
             h("The problem"),
             p("Your publishable key is in the browser, by design. Anyone can find it. If your tables have no rules, someone could use that key to ask for <i>every</i> booking, not just their own."),
             h("The fix: row-level security (RLS)"),
@@ -167,13 +184,18 @@ create policy "Users create own bookings" on public.bookings
               ["Using the secret key in the browser to \"fix\" a permission error.", "Never. Fix the policy instead."],
             ]),
             note("Supabase shows a warning badge on tables without RLS. Treat it like a smoke alarm."),
+            h("What a policy says"),
+            code("-- Users can only read their own bookings\ncreate policy \"own bookings\" on bookings\n  for select using (auth.uid() = user_id);", "Example policy (SQL)"),
+            p("Read it as: <i>a row is visible only when the logged-in user's id equals the row's user_id.</i> You need one policy per action you allow (select, insert, update, delete). No policy means no access, which is the safe default."),
+            exercise("run the two-account test", ["Turn on RLS for every table that holds user data, with owner-only policies.", "In a normal window, log in as account A and create a booking.", "In a private window, log in as account B. Confirm A's booking is invisible.", "As B, try to load A's booking by its ID (ask the AI how). Confirm it's refused."], "25 min"),
+            checklist(["RLS is on for every table with user data", "Account B can't see or change account A's rows", "Your app still works normally for each user"]),
             takeaways([
               "RLS makes the database enforce who can see which rows.",
               "Policies usually compare auth.uid() to user_id.",
               "Always run the two-account test before launch.",
             ]),
           ),
-          q: { q: "What does row-level security prevent?", o: ["Pages loading slowly when many users are online", "Users reading or changing other users' data", "Hackers guessing a user's password by trying many times", "Your site going down when a deploy fails"], a: 1, w: "RLS enforces data ownership in the database itself, where the frontend can't bypass it." },
+          q: { q: "RLS is on for the bookings table but there are no policies yet. What can logged-in users do with it?", o: ["Read and write every row until policies are added", "Nothing: with no policies, all access is denied", "Read rows but not write or delete any of them", "Only read rows that they created themselves"], a: 1, w: "With RLS on, access is denied unless a policy allows it. That's why you add owner-only policies for each action you want to allow." },
         },
       ],
     },
@@ -181,12 +203,14 @@ create policy "Users create own bookings" on public.bookings
   x: [
     { q: "In a database table, each row is:", o: ["One item", "One type of fact", "One table setting", "One user's whole account"], a: 0 },
     { q: "What is a relation?", o: ["A column pointing to a row in another table", "A login that connects two user accounts", "A setting that links your domain to a host", "A copy of a table kept as a backup"], a: 0 },
+    { q: "How should you store a $45.00 price?", o: ["As 4500 cents in an integer column", "As the text \"$45.00\"", "As 45.0 in a decimal text field", "In the user's browser only"], a: 0 },
     { q: "Which Supabase key must never be in frontend code?", o: ["The publishable key", "The secret key", "The project URL", "The anon key"], a: 1 },
-    { q: "Confirmation emails open 'localhost' and fail. What's wrong?", o: ["The Site URL in Supabase is still the default", "The email provider blocks links in new accounts", "The user's browser does not allow email links", "The database has run out of free storage space"], a: 0 },
-    { q: "Why test with two accounts?", o: ["To prove one user can't see another's data", "To check the app works on two browsers", "To make sure signups are counted correctly", "To test that payments work for every user"], a: 0 },
-    { q: "RLS should be turned on for:", o: ["Every table holding user data", "Only the users table", "Only tables with payments", "Only tables you plan to make public"], a: 0 },
-    { q: "What's the best proof your app saves data?", o: ["The AI confirms the save feature is finished", "Rows appear in the Supabase table editor", "The form shows a success message after saving", "No one has reported an error for a week"], a: 1 },
     { q: "After editing .env.local you should:", o: ["Restart npm run dev", "Commit it to GitHub", "Delete node_modules", "Clear your browser cache"], a: 0 },
+    { q: "Confirmation emails open 'localhost' and fail. What's wrong?", o: ["The Site URL in Supabase is still the default", "The email provider blocks links in new accounts", "The user's browser does not allow email links", "The database has run out of free storage space"], a: 0 },
+    { q: "After refreshing the page, a logged-in user should:", o: ["Be asked to log in again", "Stay logged in", "See a fresh empty account", "Get a new confirmation email"], a: 1 },
+    { q: "RLS is on with no policies. What happens to requests?", o: ["All access is denied", "All access is allowed", "Only reads are allowed", "Only admins are blocked"], a: 0 },
+    { q: "Why test with two accounts?", o: ["To prove one user can't see another's data", "To check the app works on two browsers", "To make sure signups are counted correctly", "To test that payments work for every user"], a: 0 },
+    { q: "What's the best proof your app saves data?", o: ["The AI confirms the save feature is finished", "Rows appear in the Supabase table editor", "The form shows a success message after saving", "No one has reported an error for a week"], a: 1 },
   ],
 };
 

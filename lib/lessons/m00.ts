@@ -34,8 +34,8 @@ const m00: Module = {
             steps([
               "<b>Read</b> the lesson pages. Each shows exactly what to click and type, with screenshots.",
               "<b>Do</b> the \"Do it now\" exercise on each page. Reading without doing is how people stall.",
-              "<b>Answer</b> the knowledge check at the bottom. You must answer it correctly to move on; a wrong answer locks the question for a few seconds so you can re-read.",
-              "<b>Pass</b> the module's 10-question unit test with 80% or higher. If you miss, review and retake it after 15 minutes.",
+              "<b>Answer</b> the knowledge check at the bottom. You must answer it correctly to move on. If you pick a wrong answer, you'll see an explanation, then you can try again.",
+              "<b>Pass</b> the module's 10-question unit test with 80% or higher. If you miss, review and retake it after a 5-minute break.",
             ]),
             shot("Course reader showing a lesson, the knowledge check and the progress meter"),
             h("What you need"),
@@ -60,7 +60,7 @@ const m00: Module = {
               "Each module ends with a 10-question unit test at 80%.",
             ]),
           ),
-          q: { q: "You miss a unit test with 70%. What happens next?", o: ["The next module unlocks anyway, since 70% is close", "You review, then retake the test after a 15-minute wait", "You must restart the whole module from the first lesson", "You can retake it immediately as many times as you like"], a: 1, w: "80% unlocks the next module. After a miss you review the lessons and can retake the test 15 minutes later." },
+          q: { q: "You miss a unit test with 70%. What happens next?", o: ["The next module unlocks anyway, since 70% is close", "You review, then retake the test after a short break", "You must restart the whole module from the first lesson", "You can never retake a unit test once you fail it"], a: 1, w: "80% unlocks the next module. After a miss you review the lessons and can retake the test 5 minutes later." },
         },
         {
           t: "The build loop",

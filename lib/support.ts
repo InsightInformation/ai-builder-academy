@@ -119,7 +119,7 @@ PLANS AND PRICES (one-time payments, lifetime access)
 
 HOW THE COURSE WORKS
 - 44 lessons across 11 modules, each lesson about 10–15 minutes, with a knowledge check on every page.
-- Each module ends with a 10-question unit test; 80% or higher unlocks the next module. Every lesson page must be completed first, and each knowledge check must be answered correctly to move on. After a failed attempt, the test can be retaken after a 15-minute wait; correct answers are shown only after passing.
+- Each module ends with a 10-question unit test; 80% or higher unlocks the next module. Every lesson page must be completed first, and each knowledge check must be answered correctly to move on. After a failed attempt, the test can be retaken after a 5-minute wait; correct answers are shown only after passing.
 - Progress saves automatically to the student's account.
 - After passing all 11 unit tests the certificate unlocks at ${SITE_URL}/certificate, where the student can change the printed name, download a PDF, add it to LinkedIn and share a verification link.
 - Project files and resource packs (prompts, glossary, error guide, security and launch checklists) are at ${SITE_URL}/resources for Full academy students.

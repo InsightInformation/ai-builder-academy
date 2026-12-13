@@ -391,7 +391,7 @@ export default function CourseApp() {
                     } else {
                       const n = (miss?.id === P.id ? miss.n : 0) + 1;
                       setMiss({ id: P.id, n, locked: true });
-                      setTimeout(() => setMiss((m) => (m && m.id === P.id && m.n === n ? { ...m, locked: false } : m)), 8000);
+                      setTimeout(() => setMiss((m) => (m && m.id === P.id && m.n === n ? { ...m, locked: false } : m)), 3000);
                     }
                   }}>
                   {p.q.o[i]}
@@ -400,7 +400,7 @@ export default function CourseApp() {
             })}
             {solved && <div className="why"><strong>Correct.</strong> {p.q.w}</div>}
             {!solved && miss?.id === P.id && (
-              <div className="why miss"><strong>Not quite.</strong> {miss.locked ? "Re-read the lesson above. The question reopens in a few seconds with the answers in a new order." : "Take another look and try again."}</div>
+              <div className="why miss"><strong>Not quite.</strong> {p.q.w} {miss.locked ? "Read that, then pick again in a moment." : "Now pick the answer that matches."}</div>
             )}
           </div>
           <div className="pager">
