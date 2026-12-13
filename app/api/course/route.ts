@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 export async function GET(req: Request) {
   const user = await userFrom(req);
   // DEMO_UNLOCK is for local design previews only. Never set it on Vercel.
-  const tier: Tier = user ? await getTier(user) : process.env.DEMO_UNLOCK === "1" ? "full" : "free";
+  const tier: Tier = user ? await getTier(user) : process.env.DEMO_UNLOCK === "1" && !process.env.VERCEL ? "full" : "free";
   const enrolled = tier === "full";
   let results: Record<number, { best: number; passed: boolean }> = {};
   let certificate: { id: string; name: string; issued_on: string } | null = null;

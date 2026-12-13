@@ -102,7 +102,7 @@ export default function Home() {
         <div className="lp-wrap lp-split">
           <div className="lp-sticky">
             <div className="lp-eyebrow dark">&gt; CURRICULUM</div>
-            <h2 className="lp-h2">Eleven modules.<br /><span className="lp-mute">Idea to income.</span></h2>
+            <h2 className="lp-h2">Eleven modules.<br /><span className="lp-mute">Idea to launch.</span></h2>
             <p className="lp-body">Every module mixes short lessons with knowledge checks, then closes with a unit test. Score 80% to unlock the next one.</p>
             <Link className="lp-btn lp-btn-dark" href="/learn">Start Module 0 free <span aria-hidden="true">→</span></Link>
           </div>

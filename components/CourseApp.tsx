@@ -158,7 +158,7 @@ export default function CourseApp() {
 
   // Plan picker (free students) or upgrade card (Starter students).
   const offer = (where: "dash" | "lock") => tier === "full" ? null : starter ? (
-    <div className={`offer up ${where}`}>
+    <div className={`offer up at-${where}`}>
       <div className="offer-kicker">You&apos;ve built your foundation</div>
       <h2>Unlock your full potential.</h2>
       <p>The rest of the academy takes you from setup to real apps with accounts, payments and AI features, plus your certificate.</p>
@@ -174,7 +174,7 @@ export default function CourseApp() {
       </div>
     </div>
   ) : (
-    <div className={`offer ${where}`}>
+    <div className={`offer at-${where}`}>
       <div className="offer-kicker">Keep going after Module 0</div>
       <div className="plans">
         <div className="plan">

@@ -49,6 +49,7 @@ const m01: Module = {
               "List two things it must store in a database.",
               "List one rule that must be enforced in its backend, and what would go wrong if it were only in the frontend.",
             ], "8 min"),
+            checklist(["You named two frontend parts you can see", "You named two things the app must store", "You named one backend rule and what breaks if it only lived in the frontend"]),
             note("Services like Supabase (Module 5) give you a ready-made backend and database, so you'll write very little backend code yourself."),
             takeaways([
               "Frontend = what users see; backend = hidden work; database = stored info; API = how they talk.",
@@ -106,6 +107,7 @@ const m01: Module = {
               "Find the request your search made. Note its status code and how long it took.",
               "Open its Response and find one piece of data that matches what you see on the page.",
             ], "10 min"),
+            checklist(["You found the search request in the Network tab", "You noted its status code and time", "You matched one value in the Response to something on the page"]),
             tip("When something breaks, ask <b>which of the six steps failed?</b> That one question turns \"it doesn't work\" into a bug the AI can fix in one try."),
             mistakes([
               ["Only looking at the page.", "The real error is often in the Network tab or the server logs."],

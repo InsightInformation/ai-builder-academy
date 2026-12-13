@@ -722,3 +722,6 @@ pre{background:#0f1117;border:1px solid #1f2330;border-radius:10px}
   .tutorfab{min-height:42px;padding:0 14px;font-size:14px}
   .learn{padding-bottom:72px}
 }
+/* Page background fills the whole screen on short pages */
+html{background:var(--bg)}
+body{min-height:100vh;min-height:100dvh}

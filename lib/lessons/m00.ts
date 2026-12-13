@@ -49,10 +49,11 @@ const m00: Module = {
               ],
             ),
             exercise("set yourself up to finish", [
-              "Put three 90-minute sessions in your calendar for this week, with a start time.",
+              "Fill in your study plan on the course home page (your days, your time, and what you'll do if something gets in the way), then tap Add to calendar.",
               "Create a folder on your desktop called <code>ai-builder</code>. Every project in this course lives inside it.",
               "Write one sentence describing an idea you'd like to build by the end of the course. It can change later.",
             ], "5 min"),
+            checklist(["Your study plan is saved and in your calendar", "The <code>ai-builder</code> folder exists on your desktop", "Your one-sentence idea is written down"]),
             note("You don't need to understand everything the first time. Each idea comes back several times, and it makes more sense every time you use it."),
             takeaways([
               "You'll ship five live apps and a capstone built on your own idea.",
@@ -103,6 +104,7 @@ const m00: Module = {
               "Rewrite \"Make it look better\" as three specific visual changes.",
               "Keep these in a note. You'll reuse the patterns all course.",
             ], "10 min"),
+            checklist(["Your website request names who it's for, what it does and how it should look", "Your bug report says what you did, what you expected and what happened", "Your three visual changes are specific enough to test"]),
             mistakes([
               ["Accepting the first version.", "Always test before moving on, even when it looks perfect."],
               ["Asking for everything at once.", "Big requests produce messy results. Add one piece per loop."],
