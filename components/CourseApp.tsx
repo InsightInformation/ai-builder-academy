@@ -391,7 +391,7 @@ export default function CourseApp() {
             <svg className="ring" viewBox="0 0 150 150" role="img" aria-label={`${pct}% complete`}>
               <circle cx="75" cy="75" r="62" fill="none" stroke="var(--line)" strokeWidth="14" />
               <circle cx="75" cy="75" r="62" fill="none" stroke="var(--red)" strokeWidth="14" strokeLinecap="round" strokeDasharray="389.6" strokeDashoffset={(389.6 * (1 - pct / 100)).toFixed(1)} transform="rotate(-90 75 75)" style={{ transition: "stroke-dashoffset .5s" }} />
-              <text x="75" y="82" textAnchor="middle" fontFamily="Inter Tight, Inter, system-ui, sans-serif" fontWeight="700" fontSize="30" fill="var(--ink)">{pct}%</text>
+              <text x="75" y="82" textAnchor="middle" fontFamily="Geist, Inter, system-ui, sans-serif" fontWeight="700" fontSize="30" fill="var(--ink)">{pct}%</text>
             </svg>
             <div>
               <div className="lbl">{complete ? "Course complete" : `${pct}% of the course complete`}</div>

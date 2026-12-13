@@ -2,111 +2,180 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Certificate from "@/components/Certificate";
-import M from "@/lib/content";
 import Footer from "@/components/Footer";
 import Faq from "@/components/Faq";
-import Projects from "@/components/Projects";
 import StickyCta from "@/components/StickyCta";
+import M from "@/lib/content";
 import { SITE } from "@/lib/config";
 
-const DOUBTS = [
-  ["“I'm not a tech person.”", "You don't need to be. Lesson one explains software in plain English, and you publish a real web page in your first hour."],
-  ["“I've never written code.”", "Good. You'll learn to describe what you want and let AI write the code, then test and fix it. That's the skill employers and customers pay for now."],
-  ["“I don't have much time.”", "Lessons are 10 to 15 minutes. About 5 hours a week gets you through in six weeks, at your own pace."],
-  ["“I can't afford expensive tools.”", "Hosting, database and payments all start on free plans. The one tool you pay for is an AI coding assistant, about the cost of a streaming subscription."],
-  ["“I'm too old, or too young.”", "If you can use a browser and type, you have what you need. No math beyond basic arithmetic."],
-  ["“What if I get stuck?”", "Every lesson has step-by-step screenshots and starter files, and each module has a short walkthrough video. You can retake every test."],
+const STATS = [
+  ["44", "Short lessons, each with step-by-step screenshots"],
+  ["5", "Live projects you build and publish"],
+  ["11", "Unit tests, 75% to advance"],
+  ["6", "Weeks to finish at about 5 hours a week, self-paced"],
+];
+
+const COMPARE: [string, string, string][] = [
+  ["Building", "Hire a developer or spend years learning to code", "Describe what you want; AI writes it; you test and ship the same day"],
+  ["Your ideas", "Stay in a notes app", "Become live products with a link you can share"],
+  ["Accounts & data", "Feels impossible", "Logins, a database and private user data, set up in an afternoon"],
+  ["Payments", "Someone else's job", "Stripe checkout that unlocks access the right way"],
+  ["When it breaks", "Stuck, start over", "Read the error, run the debug loop, fix it calmly"],
+  ["Launching", "Hope people find it", "Pricing, a landing page and your first 10 users"],
+  ["Proof", "Nothing to show", "5 live projects and a verifiable certificate"],
+];
+
+const DOUBTS: [string, string][] = [
+  ["“I'm not a tech person.”", "You don't need to be. Lesson one explains software in plain English, and you publish a real page in your first hour."],
+  ["“I've never written code.”", "Good. You'll learn to direct AI to write it, then test and fix it. That's the skill that matters now."],
+  ["“I don't have much time.”", "Lessons take 10 to 15 minutes. About 5 hours a week gets you through in six weeks."],
+  ["“What if I get stuck?”", "Every lesson has screenshots and starter files, every module a walkthrough video, and every test can be retaken."],
 ];
 
 export default function Home() {
   return (
-    <>
+    <div className="lp">
+      <div className="lp-announce">
+        <span className="lp-tag">FOUNDING MEMBERS</span>
+        <span className="lp-mono">&gt; {SITE.foundingPrice} instead of {SITE.regularPrice} for the first {SITE.foundingSeats} students.</span>
+        <Link href="/learn?enroll=1" className="lp-announce-cta">Claim the founding price</Link>
+      </div>
       <Header />
       <Hero />
 
-      <div className="band whynow"><div className="wrap">
-        <p className="lead">AI is changing who gets to build software. Learn it now and you&apos;ll be <em>ahead of almost everyone you know.</em></p>
-        <div className="three">
-          <div><b>The tools just got good</b><p>Until recently you needed years of training to build an app. Now you describe what you want and AI writes the code. Most people haven&apos;t caught on yet.</p></div>
-          <div><b>Early movers win</b><p>Every big technology shift rewards the people who learn it first. Right now, being able to build with AI is a rare skill, and that won&apos;t last forever.</p></div>
-          <div><b>Builders own what they make</b><p>Once you can build, every idea you have becomes something you can test, launch and sell yourself, without hiring a developer or asking permission.</p></div>
-        </div>
-      </div></div>
-
-      <div className="band you"><div className="wrap">
-        <p className="big">If you can write a clear email, you can learn to build software with AI. <em>This course was made for people who think they can&apos;t.</em></p>
-        <div className="doubts">{DOUBTS.map(([h, p]) => <div key={h}><h3>{h}</h3><p>{p}</p></div>)}</div>
-        <div className="ctas" style={{ marginTop: 26 }}><Link className="btn red" href="/learn">Try Module 0 free: ship a page in 60 minutes</Link></div>
-      </div></div>
-
-      <div className="band trans"><div className="wrap">
-        <h2>Day 1 to week 6</h2>
-        <p style={{ color: "var(--mute)", maxWidth: "40em", margin: 0 }}>Nothing in this course assumes you know anything. Each lesson builds on the last, so the steps stay small while what you can build keeps growing.</p>
-        <div className="cols">
-          <div className="col"><h3>Day 1</h3><ul><li>Never written a line of code</li><li>Not sure what a “backend” is</li><li>Have an idea, no way to build it</li><li>Think software is for “tech people”</li></ul></div>
-          <div className="col end"><h3>Week 6</h3><ul><li>Can build and launch your own apps from scratch</li><li>Can add logins, a database, payments and AI features</li><li>Can fix problems calmly instead of getting stuck</li><li>Have 5 live projects and a certificate to show for it</li><li>Know how to price, launch and find your first users</li></ul></div>
-        </div>
-      </div></div>
-
-      <div className="band"><div className="wrap">
-        <h2>How you earn the certificate</h2>
-        <p style={{ color: "var(--mute)", maxWidth: "40em" }}>Every module mixes short reading pages with knowledge checks. A unit test closes each module: score 75% or higher to unlock the next.</p>
-        <div className="statgrid">
-          <div><b>44</b>Lesson pages with screenshot guides</div>
-          <div><b>44</b>Knowledge checks as you read</div>
-          <div><b>11</b>Unit tests, 75% to advance</div>
-          <div><b>5</b>Live projects in your portfolio</div>
-        </div>
-      </div></div>
-
-      <Projects />
-
-      <div className="band curr" id="curriculum"><div className="wrap">
-        <h2>Eleven modules, idea to income</h2>
-        <div className="mlist">
-          {M.map((m, i) => <div key={m.t}><small>Module {i}{i === 0 ? " · Free" : ""}</small><h3 style={{ margin: "4px 0 0" }}>{m.t}</h3><p>{m.s}</p></div>)}
-          <div className="mcert"><small>Finish</small><h3 style={{ margin: "4px 0 0" }}>Your certificate</h3><p>Pass all 11 unit tests at 75% or higher and get a certificate anyone can verify.</p></div>
-        </div>
-      </div></div>
-
-      <div className="band pricing" id="pricing"><div className="wrap">
-        <div className="pcard">
-          <div>
-            <div className="kicker2">Founding member price · first {SITE.foundingSeats} students</div>
-            <h2>Everything, one payment</h2>
-            <div className="price"><span className="was">{SITE.regularPrice}</span> <strong>{SITE.foundingPrice}</strong> <span className="once">one time</span></div>
-            <p style={{ color: "var(--mute)" }}>Sign in with Google or Apple, pay securely with Stripe, and start in under a minute. Or try Module 0 free first.</p>
-            <div className="ctas"><Link className="btn red" href="/learn?enroll=1">Enroll now for {SITE.foundingPrice}</Link><Link className="btn ghost" href="/learn">Try Module 0 free</Link></div>
-            <p className="small" style={{ marginTop: 12 }}>{SITE.refundDays}-day money-back guarantee. <Link href="/refunds">Refund policy</Link></p>
+      <section className="lp-section">
+        <div className="lp-wrap">
+          <div className="lp-stats">
+            {STATS.map(([n, t]) => (
+              <div key={t}><b>{n}</b><span>{t}</span></div>
+            ))}
           </div>
-          <ul className="incl">
-            <li>All 11 modules and 44 lessons</li>
-            <li>Step-by-step screenshots on every lesson</li>
-            <li>Walkthrough video in every module</li>
-            <li>5 projects with starter and finished code</li>
-            <li>Knowledge checks and server-graded unit tests</li>
-            <li>Verifiable certificate of completion</li>
-            <li>Prompt templates, checklists and cheat sheets</li>
-            <li>Lifetime access, including future updates</li>
-          </ul>
         </div>
-      </div></div>
+      </section>
 
-      <div className="band certband"><div className="wrap">
-        <div>
-          <h2>Finish with a certificate you can show</h2>
-          <p style={{ color: "var(--mute)" }}>Pass all eleven unit tests and the academy issues your certificate with a unique ID that anyone can verify online.</p>
-          <Link className="btn red" href="/learn">Start learning free</Link>
+      <section className="lp-section">
+        <div className="lp-wrap">
+          <div className="lp-eyebrow dark">&gt; WHY NOW</div>
+          <h2 className="lp-h2">AI changed who gets to build software.<br /><span className="lp-mute">Most people haven&apos;t noticed yet.</span></h2>
+          <div className="lp-compare" role="table" aria-label="Before and after the course">
+            <div className="lp-crow lp-chead" role="row">
+              <div role="columnheader" />
+              <div role="columnheader"><span className="lp-mono">BEFORE</span></div>
+              <div role="columnheader" className="lp-cnew"><span className="lp-mono">AI BUILDER</span> <span className="lp-chip">WEEK 6</span></div>
+            </div>
+            {COMPARE.map(([k, a, b], i) => (
+              <div className="lp-crow" role="row" key={k}>
+                <div role="cell" className="lp-ck"><span className="lp-mono">{String(i + 1).padStart(2, "0")}</span>{k}</div>
+                <div role="cell">{a}</div>
+                <div role="cell" className="lp-cnew">{b}</div>
+              </div>
+            ))}
+          </div>
         </div>
-        <div>
-          <Certificate name="Jordan Rivera" id="AIB-0000000000" />
-          <p className="small" style={{ marginTop: 8 }}>Sample certificate.</p>
+      </section>
+
+      <section className="lp-section lp-soft">
+        <div className="lp-wrap">
+          <div className="lp-eyebrow dark">&gt; WHAT YOU&apos;LL BUILD</div>
+          <h2 className="lp-h2">Five real projects.<br /><span className="lp-mute">Then your own idea, launched.</span></h2>
+          <div className="lp-projects">
+            {[
+              ["01", "Your first live page", "A landing page for your idea, on the internet in under an hour.", "Module 0"],
+              ["02", "A personal tool", "Built from a spec, deployed with automatic updates.", "Module 4"],
+              ["03", "An app with accounts", "Sign-up, login and a real database with private user data.", "Module 5"],
+              ["04", "An app that takes payments", "Stripe checkout that unlocks paid features safely.", "Module 7"],
+              ["05", "An AI-powered tool", "AI features plus automations that run while you sleep.", "Module 8"],
+              ["★", "Capstone: your idea", "A launched product with pricing and your first sign-ups.", "Module 10"],
+            ].map(([n, t, d, m]) => (
+              <div className={`lp-project ${n === "★" ? "star" : ""}`} key={t}>
+                <span className="lp-mono">{n}</span>
+                <h3>{t}</h3>
+                <p>{d}</p>
+                <span className="lp-mono lp-pm">{m}</span>
+              </div>
+            ))}
+          </div>
         </div>
-      </div></div>
+      </section>
+
+      <section className="lp-section" id="curriculum">
+        <div className="lp-wrap lp-split">
+          <div className="lp-sticky">
+            <div className="lp-eyebrow dark">&gt; CURRICULUM</div>
+            <h2 className="lp-h2">Eleven modules.<br /><span className="lp-mute">Idea to income.</span></h2>
+            <p className="lp-body">Every module mixes short lessons with knowledge checks, then closes with a unit test. Score 75% to unlock the next one.</p>
+            <Link className="lp-btn lp-btn-dark" href="/learn">Start Module 0 free <span aria-hidden="true">→</span></Link>
+          </div>
+          <ol className="lp-modules">
+            {M.map((m, i) => (
+              <li key={m.t}>
+                <span className="lp-mono">{String(i).padStart(2, "0")}</span>
+                <div><h3>{m.t}{i === 0 && <span className="lp-chip">FREE</span>}</h3><p>{m.s}</p></div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="lp-section lp-soft">
+        <div className="lp-wrap">
+          <div className="lp-eyebrow dark">&gt; MADE FOR BEGINNERS</div>
+          <h2 className="lp-h2">If you can write a clear email,<br /><span className="lp-mute">you can learn to build with AI.</span></h2>
+          <div className="lp-doubts">
+            {DOUBTS.map(([q, a]) => <div key={q}><h3>{q}</h3><p>{a}</p></div>)}
+          </div>
+        </div>
+      </section>
+
+      <section className="lp-section" id="pricing">
+        <div className="lp-wrap">
+          <div className="lp-price">
+            <div>
+              <div className="lp-eyebrow dark">&gt; FOUNDING MEMBER PRICE</div>
+              <h2 className="lp-h2">Everything, one payment.</h2>
+              <div className="lp-amount"><s>{SITE.regularPrice}</s><b>{SITE.foundingPrice}</b><span>one time</span></div>
+              <p className="lp-body">For the first {SITE.foundingSeats} students. Lifetime access, including future updates.</p>
+              <div className="lp-ctas">
+                <Link className="lp-btn lp-btn-red" href="/learn?enroll=1">Enroll now <span aria-hidden="true">→</span></Link>
+                <Link className="lp-btn lp-btn-line" href="/learn">Try Module 0 free</Link>
+              </div>
+              <p className="lp-small">{SITE.refundDays}-day money-back guarantee · Secure checkout by Stripe · <Link href="/refunds">Refund policy</Link></p>
+            </div>
+            <ul className="lp-incl">
+              {["All 11 modules and 44 lessons", "Step-by-step screenshots on every lesson", "A walkthrough video in every module", "5 projects with starter and finished code", "Knowledge checks and server-graded unit tests", "Verifiable certificate of completion", "Prompt templates, checklists and cheat sheets", "Lifetime access and updates"].map((x) => <li key={x}>{x}</li>)}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="lp-section lp-soft">
+        <div className="lp-wrap lp-certrow">
+          <div>
+            <div className="lp-eyebrow dark">&gt; CERTIFICATE</div>
+            <h2 className="lp-h2">Finish with proof<br /><span className="lp-mute">anyone can verify.</span></h2>
+            <p className="lp-body">Pass all eleven unit tests and the academy issues your certificate with a unique ID. Add it to LinkedIn or share the verification link.</p>
+          </div>
+          <div>
+            <Certificate name="Jordan Rivera" id="AIB-0000000000" />
+            <p className="lp-small" style={{ marginTop: 8 }}>Sample certificate.</p>
+          </div>
+        </div>
+      </section>
 
       <Faq />
+
+      <section className="lp-final">
+        <div className="lp-wrap">
+          <h2>Your idea won&apos;t build itself.<br />Start today.</h2>
+          <div className="lp-ctas" style={{ justifyContent: "center" }}>
+            <Link className="lp-btn lp-btn-white" href="/learn?enroll=1">Enroll for {SITE.foundingPrice} <span aria-hidden="true">→</span></Link>
+            <Link className="lp-btn lp-btn-glass" href="/learn">Try Module 0 free</Link>
+          </div>
+        </div>
+      </section>
+
       <Footer />
       <StickyCta />
-    </>
+    </div>
   );
 }

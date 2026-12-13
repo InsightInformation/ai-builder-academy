@@ -22,7 +22,7 @@ export default function Header({ pct }: { pct?: number }) {
           </span>
           <span>
             AI Builder Academy
-            <small style={{ display: "block", font: "500 12px Inter,sans-serif", color: "var(--mute)" }}>Turn your idea into real software</small>
+            <small style={{ display: "block", font: "500 12px Geist,sans-serif", color: "var(--mute)" }}>Turn your idea into real software</small>
           </span>
         </Link>
         <nav>
