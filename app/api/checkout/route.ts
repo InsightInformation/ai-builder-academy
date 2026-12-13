@@ -18,13 +18,18 @@ export async function POST(req: Request) {
     starter: process.env.STRIPE_STARTER_PRICE_ID,
     upgrade: process.env.STRIPE_UPGRADE_PRICE_ID,
     full: process.env.STRIPE_PRICE_ID,
-  }[plan];
-  const key = process.env.STRIPE_SECRET_KEY;
+  }[plan]?.trim();
+  const key = process.env.STRIPE_SECRET_KEY?.trim();
   if (!key || !price) return NextResponse.json({ error: "Payments are not set up yet." }, { status: 500 });
 
   const site = process.env.NEXT_PUBLIC_SITE_URL || new URL(req.url).origin;
   const stripe = new Stripe(key);
-  const session = await stripe.checkout.sessions.create({
+  if (!price.startsWith("price_")) {
+    console.error(`checkout: the ${plan} price ID does not start with price_ (check Vercel env vars)`);
+    return NextResponse.json({ error: "Checkout is misconfigured. Please try again shortly." }, { status: 500 });
+  }
+  try {
+    const session = await stripe.checkout.sessions.create({
     mode: "payment",
     line_items: [{ price, quantity: 1 }],
     client_reference_id: user.id, // the webhook uses this to unlock the right account
@@ -34,5 +39,10 @@ export async function POST(req: Request) {
     success_url: `${site}/learn?enrolled=${plan}`,
     cancel_url: `${site}/learn`,
   });
-  return NextResponse.json({ url: session.url });
+    return NextResponse.json({ url: session.url });
+  } catch (e) {
+    // Shows in Vercel → Logs. Common causes: price from the other mode (live vs sandbox), or a typo in the price ID.
+    console.error(`checkout (${plan}) failed:`, (e as Error).message);
+    return NextResponse.json({ error: "Checkout couldn't start. Please try again in a minute." }, { status: 500 });
+  }
 }

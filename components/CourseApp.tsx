@@ -40,6 +40,7 @@ export default function CourseApp() {
   const [testAns, setTestAns] = useState<Record<number, number>>({});
   const [graded, setGraded] = useState<Graded | null>(null);
   const [busy, setBusy] = useState(false);
+  const [buying, setBuying] = useState<Plan | null>(null);
   const [msg, setMsg] = useState("");
   const [welcome, setWelcome] = useState(false);
   const loadedProg = useRef(false);
@@ -154,7 +155,7 @@ export default function CourseApp() {
         <li>Your verifiable certificate of completion</li>
       </ul>
       <div className="offer-row">
-        <button className="btn red" disabled={busy} onClick={() => enroll("full")}>{busy ? "Opening checkout…" : `Upgrade for ${SITE.upgradePrice}`}</button>
+        <button className="btn red" disabled={busy} onClick={() => enroll("full")}>{buying === "full" ? "Opening checkout…" : `Upgrade for ${SITE.upgradePrice}`}</button>
         <span className="small">Your {SITE.starterPrice} counts toward the full {SITE.foundingPrice} price. {SITE.refundDays}-day money-back guarantee.</span>
       </div>
     </div>
@@ -166,14 +167,14 @@ export default function CourseApp() {
           <div className="plan-name">Starter</div>
           <div className="plan-price"><b>{SITE.starterPrice}</b><span>one time</span></div>
           <p>Modules 1–2: how software works and your full AI dev setup.</p>
-          <button className="btn ghost" disabled={busy} onClick={() => enroll("starter")}>{busy ? "Opening…" : `Start for ${SITE.starterPrice}`}</button>
+          <button className="btn ghost" disabled={busy} onClick={() => enroll("starter")}>{buying === "starter" ? "Opening checkout…" : `Start for ${SITE.starterPrice}`}</button>
           <span className="small">Upgrade later for {SITE.upgradePrice}.</span>
         </div>
         <div className="plan best">
           <div className="plan-name">Full academy <em>Best value</em></div>
           <div className="plan-price"><b>{SITE.foundingPrice}</b><span>one time</span></div>
           <p>All 11 modules, 5 real projects, unit tests and your certificate.</p>
-          <button className="btn red" disabled={busy} onClick={() => enroll("full")}>{busy ? "Opening…" : `Enroll for ${SITE.foundingPrice}`}</button>
+          <button className="btn red" disabled={busy} onClick={() => enroll("full")}>{buying === "full" ? "Opening checkout…" : `Enroll for ${SITE.foundingPrice}`}</button>
           <span className="small">{SITE.refundDays}-day money-back guarantee.</span>
         </div>
       </div>
@@ -191,12 +192,14 @@ export default function CourseApp() {
 
   async function enroll(plan: Plan = "full") {
     setBusy(true);
+    setBuying(plan);
     try {
       const { url } = await api<{ url: string }>("/api/checkout", { plan });
       window.location.href = url;
     } catch (e) {
       setMsg((e as Error).message);
       setBusy(false);
+      setBuying(null);
     }
   }
 
@@ -250,7 +253,7 @@ export default function CourseApp() {
         {starter && !passed(2) ? (
           <div className="upsell">
             <div><strong>You&apos;re on Starter</strong><div className="small">Modules 0–2 are yours. Upgrade anytime for {SITE.upgradePrice} to unlock the full academy.</div></div>
-            <button className="btn ghost" disabled={busy} onClick={() => enroll("full")}>{busy ? "Opening checkout…" : `Upgrade for ${SITE.upgradePrice}`}</button>
+            <button className="btn ghost" disabled={busy} onClick={() => enroll("full")}>{buying === "full" ? "Opening checkout…" : `Upgrade for ${SITE.upgradePrice}`}</button>
           </div>
         ) : offer("dash")}
         <div className="mgrid">
