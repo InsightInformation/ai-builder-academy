@@ -42,6 +42,20 @@ export function shouldIgnore(email: string, headers: Record<string, string> | nu
   return false;
 }
 
+// Readable text from an email that may be HTML-only.
+export function plainText(text: string | null, html: string | null) {
+  if (text && text.trim()) return text;
+  return (html || "")
+    .replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ")
+    .replace(/<br\s*\/?>(?!\n)/gi, "\n")
+    .replace(/<\/(p|div|tr|h\d|li)>/gi, "\n")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+    .replace(/[ \t]+/g, " ")
+    .replace(/\n\s*\n\s*/g, "\n\n")
+    .trim();
+}
+
 // Keeps only the new part of a reply (drops quoted history) and caps length.
 export function cleanBody(text: string) {
   const lines = text.replace(/\r/g, "").split("\n");

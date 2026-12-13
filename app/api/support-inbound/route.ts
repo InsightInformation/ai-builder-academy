@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { admin } from "@/lib/server";
 import {
-  cleanBody, decide, isSystemSender, MAX_REPLIES_PER_DAY, notifyOwner, parseAddress, planName,
+  cleanBody, decide, plainText, isSystemSender, MAX_REPLIES_PER_DAY, notifyOwner, parseAddress, planName,
   purchasesFor, replyTo, resend, shouldIgnore, signRefund, SITE_URL, studentContext,
 } from "@/lib/support";
 import { SITE } from "@/lib/config";
@@ -43,12 +43,13 @@ export async function POST(req: Request) {
     const sender = parseAddress(mail.reply_to?.[0] || mail.from);
     const fromName = parseAddress(mail.headers?.from || mail.from).name;
     const subject = mail.subject || "(no subject)";
-    const body = cleanBody(mail.text || (mail.html || "").replace(/<[^>]+>/g, " "));
+    const full = plainText(mail.text, mail.html);
+    const body = cleanBody(full);
     await done({ sender: sender.email, subject });
 
     // Verification codes and service notices: straight to the owner, no AI reply.
     if (isSystemSender(sender.email)) {
-      await notifyOwner(`Service email: ${subject}`, `From: ${mail.from}\nSubject: ${subject}\n\n${(mail.text || "").slice(0, 8000)}`);
+      await notifyOwner(`Service email: ${subject}`, `From: ${mail.from}\nSubject: ${subject}\n\n${full.slice(0, 8000)}`);
       return NextResponse.json(await done({ status: "forwarded-system" }));
     }
     if (shouldIgnore(sender.email, mail.headers)) return NextResponse.json(await done({ status: "ignored-auto" }));
