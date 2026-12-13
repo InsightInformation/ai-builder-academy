@@ -7,21 +7,32 @@ type Msg = { role: "user" | "assistant"; content: string };
 
 const STARTERS = ["Explain this lesson more simply", "Give me a real-world example", "I'm stuck on the exercise", "What should I do if I get an error?"];
 
-// Minimal, safe formatting: paragraphs, bullet lines and `code`.
+// Minimal, safe formatting: paragraphs, bullet and numbered lists, **bold**, *italics* and `code`.
+const BULLET = /^\s*[-*•]\s+/;
+const NUMBER = /^\s*\d+[.)]\s+/;
+function inline(s: string) {
+  return s.replace(/^#{1,6}\s+/, "").split(/(`[^`]+`|\*\*[^*]+\*\*|\*[^*\s][^*]*\*)/g).map((part, j) =>
+    part.length > 1 && part.startsWith("`") && part.endsWith("`") ? <code key={j}>{part.slice(1, -1)}</code>
+      : part.length > 4 && part.startsWith("**") && part.endsWith("**") ? <b key={j}>{part.slice(2, -2)}</b>
+      : part.length > 2 && part.startsWith("*") && part.endsWith("*") ? <em key={j}>{part.slice(1, -1)}</em> : part);
+}
 function Formatted({ text }: { text: string }) {
+  // Group consecutive lines into paragraphs, bullet lists and numbered lists.
+  type G = { kind: "p" | "ul" | "ol"; lines: string[] };
+  const groups: G[] = [];
+  for (const raw of text.split("\n")) {
+    if (!raw.trim()) { groups.push({ kind: "p", lines: [] }); continue; }
+    const kind: G["kind"] = BULLET.test(raw) ? "ul" : NUMBER.test(raw) ? "ol" : "p";
+    const last = groups[groups.length - 1];
+    if (last && last.kind === kind && (kind !== "p" || last.lines.length)) last.lines.push(raw);
+    else groups.push({ kind, lines: [raw] });
+  }
   return (
     <>
-      {text.split(/\n{2,}/).map((block, i) => {
-        const lines = block.split("\n");
-        const isList = lines.every((l) => /^\s*([-*•]|\d+\.)\s/.test(l));
-        const inline = (s: string) => s.replace(/^#{1,6}\s+/, "").split(/(`[^`]+`|\*\*[^*]+\*\*|\*[^*\s][^*]*\*)/g).map((part, j) =>
-          part.length > 1 && part.startsWith("`") && part.endsWith("`") ? <code key={j}>{part.slice(1, -1)}</code>
-            : part.length > 4 && part.startsWith("**") && part.endsWith("**") ? <b key={j}>{part.slice(2, -2)}</b>
-            : part.length > 2 && part.startsWith("*") && part.endsWith("*") ? <em key={j}>{part.slice(1, -1)}</em> : part);
-        return isList
-          ? <ul key={i}>{lines.map((l, j) => <li key={j}>{inline(l.replace(/^\s*([-*•]|\d+\.)\s/, ""))}</li>)}</ul>
-          : <p key={i}>{lines.map((l, j) => <span key={j}>{inline(l)}{j < lines.length - 1 && <br />}</span>)}</p>;
-      })}
+      {groups.filter((g) => g.lines.length).map((g, i) =>
+        g.kind === "ul" ? <ul key={i}>{g.lines.map((l, j) => <li key={j}>{inline(l.replace(BULLET, ""))}</li>)}</ul>
+          : g.kind === "ol" ? <ol key={i}>{g.lines.map((l, j) => <li key={j}>{inline(l.replace(NUMBER, ""))}</li>)}</ol>
+          : <p key={i}>{g.lines.map((l, j) => <span key={j}>{inline(l)}{j < g.lines.length - 1 && <br />}</span>)}</p>)}
     </>
   );
 }
