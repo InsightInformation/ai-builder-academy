@@ -1,5 +1,5 @@
 import type { Module } from "../types";
-import { code, example, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, warn } from "../h";
+import { code, example, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, ul, warn } from "../h";
 
 const m09: Module = {
   t: "Security, cost and quality checks",
@@ -43,7 +43,7 @@ Don't fix anything yet.`, "Audit prompt"),
               "RLS, the two-account test and webhook-only unlocks are must-pass.",
             ]),
           ),
-          q: { q: "Why validate form input on the backend too?", o: ["The frontend can be bypassed", "It looks nicer", "It's faster", "Browsers require it"], a: 0, w: "Anyone can send requests directly to your backend, skipping your frontend checks." },
+          q: { q: "Why validate form input on the backend too?", o: ["The frontend can be bypassed", "It shows nicer error messages", "It makes the form load faster", "Browsers can't validate input"], a: 0, w: "Anyone can send requests directly to your backend, skipping your frontend checks." },
         },
         {
           t: "A second pair of eyes",
@@ -68,13 +68,22 @@ For each issue: file, risk (high/medium/low), how to reproduce it, suggested fix
             ),
             tip("Ask a friend to try to break your app for 15 minutes. Real people find problems no checklist predicts."),
             example("A builder's own session said checkout was \"fully secure\". A fresh review found the success page unlocked the course without checking payment. It took one prompt to fix, and it would have cost every sale."),
+            h("What fresh reviews usually find"),
+            ul([
+              "A page or API route that works without logging in when it shouldn't.",
+              "A table missing row-level security, so one user can read another's data.",
+              "Secret keys used in frontend code or printed in error messages.",
+              "Payment or unlock logic that trusts the browser instead of the webhook.",
+              "Forms that accept anything, like empty names or a price of zero.",
+            ]),
+            p("If your review finds none of these, run it once more with a different angle: <i>\"Pretend you're a user trying to get the paid features for free. How would you do it?\"</i>"),
             takeaways([
               "Builders approve their own work; reviewers don't.",
               "Fresh session + reviewer role + find problems.",
               "Fix high-risk findings before launch.",
             ]),
           ),
-          q: { q: "Why use a fresh session for code review?", o: ["It's cheaper", "A session that built the code tends to approve its own work", "Old sessions expire", "It runs faster"], a: 1, w: "A reviewer with no stake in the work finds more problems." },
+          q: { q: "Why use a fresh session for code review?", o: ["A fresh session costs less to run than an old one", "A session that built the code tends to approve its own work", "Old sessions lose access to your files after an hour", "Fresh sessions run a stronger model by default"], a: 1, w: "A reviewer with no stake in the work finds more problems." },
         },
       ],
     },
@@ -106,13 +115,14 @@ Then temporarily break the booking feature to prove the test fails, and undo it.
               ["Testing everything at once.", "Start with the three flows that matter most."],
               ["Trusting tests you've never seen fail.", "Break the feature once to prove the test works."],
             ]),
+            example("You ask the AI to change the booking form's layout. It also quietly renames a field the save code depends on. Without tests you'd find out when a customer's booking vanished. With tests, <code>npm test</code> fails in seconds and tells you exactly which flow broke."),
             takeaways([
               "Test sign-up, the core feature and payments first.",
               "See every test fail once.",
               "Every fixed bug gets a test.",
             ]),
           ),
-          q: { q: "How do you know a test actually works?", o: ["It passed once", "Break the feature on purpose and confirm the test fails", "It has a long name", "The AI said so"], a: 1, w: "A test is only useful if it fails when the thing it checks breaks." },
+          q: { q: "How do you know a test actually works?", o: ["It passed the first time you ran it", "Break the feature on purpose and confirm the test fails", "The AI wrote it and said that it covers the feature", "It runs every time you push your code to GitHub"], a: 1, w: "A test is only useful if it fails when the thing it checks breaks." },
         },
         {
           t: "Keep costs under control",
@@ -147,20 +157,20 @@ Add caching for repeated AI requests and a per-user daily limit.`, "Cost review 
               "Check dashboards weekly for the first month.",
             ]),
           ),
-          q: { q: "A simple, repeated AI task is costing too much. A good fix is:", o: ["Use a bigger model", "Cache repeated answers or use a smaller model", "Remove spending limits", "Call it more often"], a: 1, w: "Caching and right-sized models cut costs without hurting simple tasks." },
+          q: { q: "A simple, repeated AI task is costing too much. A good fix is:", o: ["Switch to a bigger model so it gets it right the first time", "Cache repeated answers or use a smaller model", "Remove the spending limit so the feature never stops", "Run the task more often so each call is smaller"], a: 1, w: "Caching and right-sized models cut costs without hurting simple tasks." },
         },
       ],
     },
   ],
   x: [
-    { q: "Which belongs on the pre-launch security check?", o: ["RLS on every table with user data", "A new logo", "More fonts", "A longer README"], a: 0 },
-    { q: "Admin pages should:", o: ["Require an admin role", "Be public", "Have no login", "Be hidden by URL only"], a: 0 },
-    { q: "Error messages shown to users should:", o: ["Not reveal internal details", "Show the full database query", "Show secret keys", "Be blank"], a: 0 },
-    { q: "When asking for an AI security review, ask it to:", o: ["Find problems, with file, risk and reproduction", "Confirm everything is fine", "Rewrite the app", "Skip payments"], a: 0 },
+    { q: "Which belongs on the pre-launch security check?", o: ["RLS on every table with user data", "A faster page load on mobile phones", "A privacy policy written by the AI", "A longer password for your GitHub"], a: 0 },
+    { q: "Admin pages should:", o: ["Require an admin role", "Use a secret, unlisted URL", "Be hidden from the menu", "Require any logged-in user"], a: 0 },
+    { q: "Error messages shown to users should:", o: ["Not reveal internal details", "Include the full error stack", "Show the database query", "Include the server's file paths"], a: 0 },
+    { q: "When asking for an AI security review, ask it to:", o: ["Find problems, with file, risk and reproduction", "Confirm the app is secure so you can launch", "Rewrite the whole app using safer code", "Check only the pages that users can see"], a: 0 },
     { q: "Which command checks your packages for known vulnerabilities?", o: ["npm audit", "git push", "cd ..", "npm run dev"], a: 0 },
-    { q: "Which reduces AI API costs?", o: ["Caching repeated answers", "Raising limits", "Bigger models for everything", "Calling twice"], a: 0 },
-    { q: "A high-risk finding in review should be:", o: ["Fixed before launch", "Ignored", "Added to a later list", "Hidden"], a: 0 },
-    { q: "When you fix a bug, you should also:", o: ["Add a test so it can't come back", "Delete the test folder", "Change the domain", "Nothing"], a: 0 },
+    { q: "Which reduces AI API costs?", o: ["Caching repeated answers", "Raising your spending limit", "Using the biggest model", "Sending longer prompts"], a: 0 },
+    { q: "A high-risk finding in review should be:", o: ["Fixed before launch", "Noted for after launch", "Fixed if users report it", "Hidden from the changelog"], a: 0 },
+    { q: "When you fix a bug, you should also:", o: ["Add a test so it can't come back", "Write it in the README", "Start a fresh AI session", "Rename the file it was in"], a: 0 },
   ],
 };
 

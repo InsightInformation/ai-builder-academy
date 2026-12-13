@@ -41,7 +41,7 @@ const m01: Module = {
               "Name the part in your prompts for more accurate results.",
             ]),
           ),
-          q: { q: "Where should code that charges a customer's card run?", o: ["Frontend", "Backend", "In the page's CSS", "In the browser's history"], a: 1, w: "Anything sensitive runs on the backend, where users can't see or change it." },
+          q: { q: "Where should code that charges a customer's card run?", o: ["Frontend", "Backend", "In the database", "In the browser's storage"], a: 1, w: "Anything sensitive runs on the backend, where users can't see or change it." },
         },
         {
           t: "What happens when you click",
@@ -185,12 +185,12 @@ const m01: Module = {
   ],
   x: [
     { q: "Which part of an app is what the user sees and clicks?", o: ["Backend", "Database", "Frontend", "API"], a: 2 },
-    { q: "What is an API?", o: ["A type of database", "An agreed way for two pieces of software to talk", "A programming language", "A web host"], a: 1 },
-    { q: "Why must important rules live in the backend?", o: ["It's faster", "Users can see and change anything in the frontend", "Browsers can't run rules", "It looks better"], a: 1 },
+    { q: "What is an API?", o: ["A database that stores every user's information", "An agreed way for two pieces of software to talk", "The programming language most websites are written in", "The service that hosts your site on the internet"], a: 1 },
+    { q: "Why must important rules live in the backend?", o: ["Backend code runs faster, so rules check more quickly", "Users can see and change anything in the frontend", "Browsers are not able to run if-then logic at all", "Hosting companies require rules to be on the server"], a: 1 },
     { q: "What does a 403 status code usually mean?", o: ["Success", "Logged in but not allowed", "The server crashed", "Page not found"], a: 1 },
-    { q: "What does the terminal command ls do?", o: ["Deletes files", "Lists files in the current folder", "Logs you out", "Starts the app"], a: 1 },
-    { q: "How do you stop a running process in the terminal?", o: ["Ctrl + C", "Ctrl + S", "Type stop", "Close the browser"], a: 0 },
-    { q: "Where can you see every request a web page makes?", o: ["The browser's Network tab", "Your email", "The page title", "The desktop"], a: 0 },
+    { q: "What does the terminal command ls do?", o: ["Deletes the files in the current folder", "Lists files in the current folder", "Logs you out of the current session", "Launches the app in your browser"], a: 1 },
+    { q: "How do you stop a running process in the terminal?", o: ["Ctrl + C", "Ctrl + S", "Ctrl + Z, then Enter", "Type exit and press Enter"], a: 0 },
+    { q: "Where can you see every request a web page makes?", o: ["The browser's Network tab", "The browser's history page", "The page's source code view", "The site's hosting dashboard"], a: 0 },
     { q: "When mapping an idea, which belongs under 'Data'?", o: ["A login screen", "Bookings with a date and owner", "A text-message service", "The color scheme"], a: 1 },
   ],
 };
