@@ -48,10 +48,13 @@ export async function POST(req: Request) {
     if (existing) certificateId = existing.id;
     else {
       certificateId = "AIB-" + randomBytes(5).toString("hex").toUpperCase();
-      const name = (user.user_metadata?.full_name as string) || (user.email ?? "Student").split("@")[0];
+      const meta = user.user_metadata || {};
+      const name = String(meta.full_name || meta.name || "AI Builder Academy Graduate").slice(0, 60);
       await db.from("certificates").insert({ id: certificateId, user_id: user.id, name });
     }
   }
 
-  return NextResponse.json({ score, right, total: qs.length, passed, correct, certificateId });
+  // Reveal correct answers only once passed, so a failed attempt can't be used to copy answers.
+  const wrong = qs.map((q, i) => Number(answers[i]) !== q.a);
+  return NextResponse.json({ score, right, total: qs.length, passed, wrong, correct: passed ? correct : null, certificateId });
 }

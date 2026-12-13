@@ -10,7 +10,7 @@ import type { PublicModule } from "@/lib/types";
 type Results = Record<number, { best: number; passed: boolean }>;
 type Progress = { done: Record<string, true>; ans: Record<string, number>; cur: string };
 type CourseRes = { course: PublicModule[]; enrolled: boolean; admin: boolean; results: Results; certificate: { id: string } | null };
-type Graded = { score: number; right: number; total: number; passed: boolean; correct: number[]; certificateId: string | null };
+type Graded = { score: number; right: number; total: number; passed: boolean; wrong: boolean[]; correct: number[] | null; certificateId: string | null };
 
 const TW = 3; // a unit test counts as 3 pages toward the progress meter
 
@@ -38,6 +38,7 @@ export default function CourseApp() {
   const [graded, setGraded] = useState<Graded | null>(null);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
+  const [welcome, setWelcome] = useState(false);
   const loadedProg = useRef(false);
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -80,12 +81,17 @@ export default function CourseApp() {
       setFirstName(String(meta.full_name || meta.name || "").split(" ")[0]);
       loadedProg.current = true;
       // Back from Stripe: the webhook can take a few seconds to unlock the course.
-      if (new URLSearchParams(window.location.search).get("enrolled")) {
-        for (let i = 0; i < 6; i++) {
+      if (new URLSearchParams(window.location.search).get("enrolled") && first?.enrolled) {
+        setWelcome(true);
+        history.replaceState(null, "", "/learn");
+      } else if (new URLSearchParams(window.location.search).get("enrolled")) {
+        setMsg("Confirming your payment… this takes a few seconds.");
+        for (let i = 0; i < 8; i++) {
           await new Promise((r) => setTimeout(r, 2500));
           const fresh = await api<CourseRes>("/api/course").catch(() => null);
-          if (fresh?.enrolled) { setData(fresh); break; }
+          if (fresh?.enrolled) { setData(fresh); setMsg(""); setWelcome(true); history.replaceState(null, "", "/learn"); break; }
         }
+        setMsg((m) => (m.startsWith("Confirming") ? "Payment received but still processing. Refresh in a minute; if Modules 1–10 are still locked, email us and we'll fix it right away." : m));
       }
     })();
   }, [router]);
@@ -178,6 +184,7 @@ export default function CourseApp() {
       <div className="dash">
         <h1 style={{ fontSize: "clamp(28px,4vw,42px)" }}>{started ? `Welcome back${firstName ? `, ${firstName}` : ""}.` : `Welcome${firstName ? `, ${firstName}` : ""}. Let's build.`}</h1>
         <p style={{ color: "var(--mute)", marginTop: 0 }}>{complete ? "You've completed every module. Your certificate is ready." : started ? "Pick up right where you left off." : "Start with Module 0 and you'll publish a real web page in under an hour."}</p>
+        {welcome && <div className="banner pass"><strong>You&apos;re enrolled.</strong> Modules 1–10, all project files and your certificate path are unlocked. A receipt is on its way to your email.</div>}
         <div className="continue">
           <div>
             <div className="small">{complete ? "Finished" : started ? "Continue" : "Start here"}</div>
@@ -225,15 +232,16 @@ export default function CourseApp() {
           <div className={`banner ${graded.passed ? "pass" : "fail"}`}>
             <div className="res">{graded.score}%</div>
             <strong>{graded.passed ? "Passed." : "Not yet."}</strong> {graded.right} of {graded.total} correct.{" "}
-            {graded.passed ? (next ? `Module ${mi + 1} is unlocked.` : "You have completed every module.") : "You need 75% to unlock the next module. Review the pages and try again."}
+            {graded.passed ? (next ? `Module ${mi + 1} is unlocked.` : "You have completed every module.") : "You need 75% to unlock the next module. Review the lessons for the questions marked incorrect, then try again."}
           </div>
           {m.x.map((q, i) => {
-            const good = testAns[i] === graded.correct[i];
+            const good = !graded.wrong[i];
             return (
               <div className="tq" key={i}>
                 <h3>{i + 1}. {q.q}</h3>
                 <div className="small" style={{ color: good ? "var(--ok)" : "var(--redink)" }}>
-                  {good ? "Correct" : `Your answer: ${q.o[testAns[i]] ?? "—"}`} · Answer: {q.o[graded.correct[i]]}
+                  {good ? "Correct" : `Incorrect · Your answer: ${q.o[testAns[i]] ?? "—"}`}
+                  {graded.correct && !good ? ` · Answer: ${q.o[graded.correct[i]]}` : ""}
                 </div>
               </div>
             );

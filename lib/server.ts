@@ -23,7 +23,8 @@ export async function userFrom(req: Request): Promise<User | null> {
 
 export function isAdmin(user: User): boolean {
   const list = (process.env.ADMIN_EMAILS || "").split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
-  return !!user.email && list.includes(user.email.toLowerCase());
+  // Email must be confirmed, so nobody can claim an admin address they don't control.
+  return !!user.email && !!(user.email_confirmed_at || user.confirmed_at) && list.includes(user.email.toLowerCase());
 }
 
 export async function isEnrolled(user: User): Promise<boolean> {
