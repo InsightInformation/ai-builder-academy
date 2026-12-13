@@ -9,7 +9,7 @@ export default function OG() {
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: 72, background: "radial-gradient(ellipse 60% 70% at 85% 50%, rgba(232,37,26,.45), transparent 70%), #0e1114", color: "#fff", fontFamily: "sans-serif" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-          <div style={{ width: 64, height: 64, borderRadius: 14, background: "#e8251a", display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <div style={{ width: 64, height: 64, borderRadius: 14, background: "#0c0d10", display: "flex", alignItems: "center", justifyContent: "center" }}>
             <svg width="38" height="38" viewBox="0 0 16 16"><path d="M3 13 L8 3 L13 13 L8 10Z" fill="#fff" /></svg>
           </div>
           <div style={{ fontSize: 34, fontWeight: 700 }}>AI Builder Academy</div>
