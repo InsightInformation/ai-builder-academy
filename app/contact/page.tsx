@@ -6,7 +6,7 @@ export const metadata = { title: "Contact" };
 export default function Contact() {
   return (
     <Legal title="Contact">
-      <p>Questions about the course, your account, billing or a refund? Email us and a real person replies within 2 business days.</p>
+      <p>Questions about the course, your account, billing or a refund? Email us. Most questions are answered within minutes by our AI support assistant, and anything that needs a person gets a reply within 2 business days.</p>
       <p className="contactmail"><a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a></p>
       <h2>Helpful to include</h2>
       <ul>

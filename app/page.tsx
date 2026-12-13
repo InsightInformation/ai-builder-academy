@@ -139,7 +139,7 @@ export default function Home() {
                 <Link className="lp-btn lp-btn-red" href="/learn?enroll=1">Enroll now <span aria-hidden="true">→</span></Link>
                 <Link className="lp-btn lp-btn-line" href="/learn">Try Module 0 free</Link>
               </div>
-              <p className="lp-small">{SITE.refundDays}-day money-back guarantee · Secure checkout by Stripe · <Link href="/refunds">Refund policy</Link></p>
+              <p className="lp-small">{SITE.refundShort} · Secure checkout by Stripe · <Link href="/refunds">Refund policy</Link></p>
               <div className="lp-starter">
                 <div>
                   <b>Not ready for everything? Start with {SITE.starterPrice}.</b>

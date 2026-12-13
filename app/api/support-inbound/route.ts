@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { admin } from "@/lib/server";
+import { admin, progressPct } from "@/lib/server";
 import {
-  cleanBody, decide, plainText, isSystemSender, MAX_REPLIES_PER_DAY, notifyOwner, parseAddress, planName,
+  cleanBody, decide, findUser, hasCertificate, plainText, isSystemSender, MAX_REPLIES_PER_DAY, notifyOwner, parseAddress, planName,
   purchasesFor, replyTo, resend, shouldIgnore, signRefund, SITE_URL, studentContext,
 } from "@/lib/support";
 import { SITE } from "@/lib/config";
@@ -57,7 +57,7 @@ export async function POST(req: Request) {
     // Cap AI replies per sender per day.
     const since = new Date(Date.now() - 864e5).toISOString();
     const { count } = await db.from("support_emails").select("id", { count: "exact", head: true })
-      .eq("sender", sender.email).in("status", ["answered", "refund-requested", "refund-not-found", "refund-expired", "escalated"]).gte("created_at", since);
+      .eq("sender", sender.email).in("status", ["answered", "refund-requested", "refund-not-found", "refund-expired", "refund-over-progress", "escalated"]).gte("created_at", since);
     if ((count ?? 0) >= MAX_REPLIES_PER_DAY) return NextResponse.json(await done({ status: "rate-limited" }));
 
     const account = await studentContext(sender.email);
@@ -83,20 +83,30 @@ export async function POST(req: Request) {
       }
       if (!eligible.length) {
         await replyTo(sender.email, subject, mail.message_id, open.length
-          ? `${hi}Thanks for reaching out. Our money-back guarantee covers refunds requested within ${SITE.refundDays} days of purchase, and your purchase is outside that window, so we're not able to refund it. Your access stays active for life. If something in the course isn't working for you, reply and tell us what you're stuck on and we'll help.`
+          ? `${hi}Thanks for reaching out. Our refund policy covers requests made within ${SITE.refundDays} days of purchase, and your purchase is outside that window, so we're not able to refund it (full policy: ${SITE_URL}/refunds). Your access stays active for life. If something in the course isn't working for you, reply and tell us what you're stuck on and we'll help.`
           : `${hi}Good news: your purchase has already been refunded. Depending on your bank, it can take 5–10 business days to appear on your statement.`);
         await notifyOwner(`Refund request outside ${SITE.refundDays} days (FYI)`, `${sender.email} asked for a refund. Purchases: ${all.map((p) => `${planName(p.plan)} $${p.amount} on ${new Date(p.created).toDateString()}${p.refunded ? " (refunded)" : ""}`).join("; ")}.\nThe assistant explained the policy. No action needed.\n\nTheir message:\n${body}`);
         return NextResponse.json(await done({ status: "refund-expired" }));
       }
 
-      await replyTo(sender.email, subject, mail.message_id, `${hi}No problem. Your refund request is in under our ${SITE.refundDays}-day money-back guarantee. You'll get a confirmation email as soon as it's processed (usually within 1 business day). Your course access will be removed once the refund goes through.\n\nIf there's anything we could have done better, we'd genuinely like to hear it.`);
+      // Progress rule: refunds only before the student has completed refundMaxPct% (or earned the certificate).
+      const user = await findUser(sender.email);
+      const pct = user ? await progressPct(user.id) : 0;
+      const certified = user ? await hasCertificate(user.id) : false;
+      if (pct >= SITE.refundMaxPct || certified) {
+        await replyTo(sender.email, subject, mail.message_id, `${hi}Thanks for reaching out. Our refund policy covers requests made within ${SITE.refundDays} days of purchase while less than ${SITE.refundMaxPct}% of the course is complete${certified ? ", and before the certificate is earned" : ""}. Your account shows ${pct}% complete${certified ? " and a certificate issued" : ""}, so this purchase isn't eligible for a refund. The full policy is at ${SITE_URL}/refunds.\n\nIf something in the course isn't working or you're stuck, reply and tell us what's happening. We'll fix it or help you get unstuck, and if we can't fix a real problem with the course, we'll refund you.`);
+        await notifyOwner(`Refund declined automatically (${pct}% complete)`, `${sender.email} asked for a refund within ${SITE.refundDays} days but is ${pct}% through the course${certified ? " and certified" : ""}. The assistant explained the policy and offered help. No action needed.\n\nTheir message:\n${body}`);
+        return NextResponse.json(await done({ status: "refund-over-progress" }));
+      }
+
+      await replyTo(sender.email, subject, mail.message_id, `${hi}No problem. Your refund request is in: your purchase is within ${SITE.refundDays} days and you've completed ${pct}% of the course, so it qualifies under our refund policy. You'll get a confirmation email as soon as it's processed (usually within 1 business day). Your course access will be removed once the refund goes through.\n\nIf there's anything we could have done better, we'd genuinely like to hear it.`);
       const exp = Date.now() + 7 * 864e5;
       const links = eligible.map((p) => {
         const url = `${SITE_URL}/api/support/refund?s=${encodeURIComponent(p.session)}&e=${exp}&sig=${signRefund(p.session, exp)}`;
         return { p, url };
       });
-      const text = `${sender.email} asked for a refund.\n\n${links.map(({ p, url }) => `${planName(p.plan)} · $${p.amount} · bought ${new Date(p.created).toDateString()}\nApprove: ${url}`).join("\n\n")}\n\nLinks expire in 7 days. Their message:\n${body}`;
-      const html = `<div style="font:15px/1.6 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#0c0d10;max-width:600px"><p><b>${sender.email.replace(/</g, "&lt;")}</b> asked for a refund.</p>${links.map(({ p, url }) => `<p style="border:1px solid #e3e5e8;border-radius:10px;padding:14px 16px">${planName(p.plan)} · $${p.amount} · bought ${new Date(p.created).toDateString()}<br><a href="${url}" style="display:inline-block;margin-top:10px;background:#0c0d10;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none">Review &amp; approve refund</a></p>`).join("")}<p style="color:#5d6672;font-size:13px">Links expire in 7 days. Their message:</p><pre style="white-space:pre-wrap;background:#f3f3ef;padding:12px;border-radius:8px">${body.replace(/</g, "&lt;")}</pre></div>`;
+      const text = `${sender.email} asked for a refund. Progress: ${pct}% (limit ${SITE.refundMaxPct}%).\n\n${links.map(({ p, url }) => `${planName(p.plan)} · $${p.amount} · bought ${new Date(p.created).toDateString()}\nApprove: ${url}`).join("\n\n")}\n\nLinks expire in 7 days. Their message:\n${body}`;
+      const html = `<div style="font:15px/1.6 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#0c0d10;max-width:600px"><p><b>${sender.email.replace(/</g, "&lt;")}</b> asked for a refund. Course progress: <b>${pct}%</b> (limit ${SITE.refundMaxPct}%).</p>${links.map(({ p, url }) => `<p style="border:1px solid #e3e5e8;border-radius:10px;padding:14px 16px">${planName(p.plan)} · $${p.amount} · bought ${new Date(p.created).toDateString()}<br><a href="${url}" style="display:inline-block;margin-top:10px;background:#0c0d10;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none">Review &amp; approve refund</a></p>`).join("")}<p style="color:#5d6672;font-size:13px">Links expire in 7 days. Their message:</p><pre style="white-space:pre-wrap;background:#f3f3ef;padding:12px;border-radius:8px">${body.replace(/</g, "&lt;")}</pre></div>`;
       await notifyOwner(`Refund to approve: ${sender.email}`, text, html);
       return NextResponse.json(await done({ status: "refund-requested" }));
     }

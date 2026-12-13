@@ -8,6 +8,8 @@ export const SITE = {
   starterPrice: "$20", // Modules 1–2. Keep in sync with STRIPE_STARTER_PRICE_ID
   upgradePrice: "$77", // Starter → full academy. Keep in sync with STRIPE_UPGRADE_PRICE_ID
   refundDays: 14,
+  refundMaxPct: 25, // refunds only if less than this % of the course is complete
+  refundShort: "14-day refund if under 25% complete",
   legalName: "AI Builder Academy", // trade name; no LLC yet
   state: "Florida", // governing law
   updated: "December 13, 2026",

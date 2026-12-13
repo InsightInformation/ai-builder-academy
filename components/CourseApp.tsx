@@ -156,7 +156,7 @@ export default function CourseApp() {
       </ul>
       <div className="offer-row">
         <button className="btn red" disabled={busy} onClick={() => enroll("full")}>{buying === "full" ? "Opening checkout…" : `Upgrade for ${SITE.upgradePrice}`}</button>
-        <span className="small">Your {SITE.starterPrice} counts toward the full {SITE.foundingPrice} price. {SITE.refundDays}-day money-back guarantee.</span>
+        <span className="small">Your {SITE.starterPrice} counts toward the full {SITE.foundingPrice} price. {SITE.refundShort}.</span>
       </div>
     </div>
   ) : (
@@ -175,7 +175,7 @@ export default function CourseApp() {
           <div className="plan-price"><b>{SITE.foundingPrice}</b><span>one time</span></div>
           <p>All 11 modules, 5 real projects, unit tests and your certificate.</p>
           <button className="btn red" disabled={busy} onClick={() => enroll("full")}>{buying === "full" ? "Opening checkout…" : `Enroll for ${SITE.foundingPrice}`}</button>
-          <span className="small">{SITE.refundDays}-day money-back guarantee.</span>
+          <span className="small">{SITE.refundShort}.</span>
         </div>
       </div>
     </div>

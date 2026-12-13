@@ -6,7 +6,7 @@ export const QA: [string, string][] = [
   ["What do I need to get started?", "A Mac or Windows computer and an internet connection. Hosting, database and payments all start on free plans. The one tool you pay for is an AI coding assistant, about the cost of a streaming subscription."],
   ["Is the certificate accredited?", "No. It's a certificate of completion from AI Builder Academy, an independent course. Each one has a unique ID that anyone can verify online, and it proves you passed every unit test at 75% or higher."],
   ["Will this make me money?", "The course teaches you to build and launch software, including pricing and finding your first users. What you earn depends on your idea and effort, so we don't promise any income."],
-  ["What if it's not for me?", "You're covered by a 14-day money-back guarantee. Email us within 14 days and we'll refund you in full."],
+  ["What if it's not for me?", "If you change your mind within 14 days of purchase and have completed less than 25% of the course, email us for a full refund. That's plenty of time to try the lessons and see if they fit you. If something isn't working, tell us first and we'll help fix it."],
   ["Can I try it first?", "Yes. Module 0 is free. You'll publish a real web page in under an hour, so you'll know if the course is a fit before you pay anything."],
   ["Can I start smaller?", "Yes. The $20 Starter plan unlocks Modules 1 and 2: how software works and your full AI dev setup. When you're ready, upgrade for $77 and your $20 counts toward the full $97 price."],
 ];

@@ -66,4 +66,15 @@ export function publicCourse(tier: Tier): PublicModule[] {
   });
 }
 
+// Course progress for a student, same formula as the progress meter (a unit test counts as 3 pages).
+export async function progressPct(userId: string): Promise<number> {
+  const db = admin();
+  const pages = M.reduce((n, m) => n + m.ch.reduce((k, c) => k + c.pg.length, 0), 0);
+  const { data: row } = await db.from("progress").select("data").eq("user_id", userId).maybeSingle();
+  const done = Object.keys((row?.data as { done?: Record<string, true> } | null)?.done ?? {}).length;
+  const { data: tests } = await db.from("test_results").select("passed").eq("user_id", userId);
+  const passed = (tests || []).filter((t) => t.passed).length;
+  return Math.round(((Math.min(done, pages) + passed * 3) / (pages + M.length * 3)) * 100);
+}
+
 export { M };

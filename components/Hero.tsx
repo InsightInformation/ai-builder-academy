@@ -35,7 +35,7 @@ export default function Hero() {
         <ul className="lp-trust">
           <li>Self-paced, start today</li>
           <li>No experience needed</li>
-          <li>{SITE.refundDays}-day money-back guarantee</li>
+          <li>{SITE.refundShort}</li>
         </ul>
       </div>
     </section>

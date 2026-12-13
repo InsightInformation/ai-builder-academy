@@ -1,5 +1,7 @@
 import Stripe from "stripe";
-import { checkRefundSig, planName, replyTo, stripe } from "@/lib/support";
+import { checkRefundSig, findUser, hasCertificate, planName, replyTo, stripe } from "@/lib/support";
+import { progressPct } from "@/lib/server";
+import { SITE } from "@/lib/config";
 
 // The owner's refund approval link. GET shows a confirm page (email scanners pre-open links,
 // so nothing happens on GET); the button POSTs to actually refund.
@@ -37,7 +39,13 @@ export async function GET(req: Request) {
     const who = esc(cs.customer_details?.email ?? "this customer");
     const what = `${planName(cs.metadata?.plan ?? "full")} · $${((cs.amount_total ?? 0) / 100).toFixed(2)} · bought ${new Date(cs.created * 1000).toDateString()}`;
     if (refunded) return page("Already refunded", `<p>${who}<br>${what}</p>`);
-    return page("Approve this refund?", `<p><b>${who}</b><br>${what}</p>
+    const user = cs.customer_details?.email ? await findUser(cs.customer_details.email.toLowerCase()) : null;
+    const pct = user ? await progressPct(user.id) : 0;
+    const certified = user ? await hasCertificate(user.id) : false;
+    const days = Math.floor((Date.now() - cs.created * 1000) / 864e5);
+    const ok = pct < SITE.refundMaxPct && !certified && days <= SITE.refundDays;
+    const status = `<p style="padding:10px 12px;border-radius:8px;background:${ok ? "#ecf8f2" : "#fff4ec"};font-size:14px">Progress now: <b>${pct}%</b> (limit ${SITE.refundMaxPct}%) · Bought ${days} day${days === 1 ? "" : "s"} ago (limit ${SITE.refundDays})${certified ? " · <b>Certificate issued</b>" : ""}<br>${ok ? "Within policy." : "<b>Outside policy now.</b> You can still approve if you choose to."}</p>`;
+    return page("Approve this refund?", `<p><b>${who}</b><br>${what}</p>${status}
 <p style="color:#5d6672;font-size:14px">This refunds the full amount in Stripe, removes their access, and emails them a confirmation.</p>
 <form method="post"><input type="hidden" name="s" value="${esc(s)}"><input type="hidden" name="e" value="${e}"><input type="hidden" name="sig" value="${esc(sig)}">
 <button style="font:600 16px inherit;background:#0c0d10;color:#fff;border:0;border-radius:8px;padding:12px 20px;cursor:pointer">Approve refund</button></form>`);

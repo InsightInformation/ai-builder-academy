@@ -2,7 +2,8 @@ import "server-only";
 import { createHmac, timingSafeEqual } from "crypto";
 import Stripe from "stripe";
 import { Resend } from "resend";
-import { admin, getTier, M } from "./server";
+import type { User } from "@supabase/supabase-js";
+import { admin, getTier, M, progressPct } from "./server";
 import { SITE } from "./config";
 import { QA } from "./faq";
 
@@ -69,12 +70,21 @@ export function cleanBody(text: string) {
 }
 
 // ---------- student context ----------
+export async function findUser(email: string): Promise<User | null> {
+  // Fine at this scale (Supabase lists 1,000 users per page).
+  const { data } = await admin().auth.admin.listUsers({ page: 1, perPage: 1000 });
+  return data?.users.find((u) => u.email?.toLowerCase() === email) ?? null;
+}
+
+export async function hasCertificate(userId: string) {
+  const { data } = await admin().from("certificates").select("id").eq("user_id", userId).maybeSingle();
+  return !!data;
+}
+
 export async function studentContext(email: string) {
   try {
     const db = admin();
-    // Fine at this scale (Supabase lists 1,000 users per page).
-    const { data } = await db.auth.admin.listUsers({ page: 1, perPage: 1000 });
-    const user = data?.users.find((u) => u.email?.toLowerCase() === email);
+    const user = await findUser(email);
     if (!user) return "No account found for this email address.";
     const tier = await getTier(user);
     const { data: tests } = await db.from("test_results").select("module,passed,best").eq("user_id", user.id);
@@ -84,6 +94,7 @@ export async function studentContext(email: string) {
       `Account exists (signed up ${user.created_at.slice(0, 10)}, sign-in method: ${user.app_metadata?.provider ?? "email"}).`,
       `Plan: ${tier === "full" ? "Full academy" : tier === "starter" ? "Starter (Modules 0–2)" : "Free (Module 0 only)"}.`,
       `Unit tests passed: ${passed.length ? passed.map((m) => `Module ${m}`).join(", ") : "none yet"}.`,
+      `Course progress: ${await progressPct(user.id)}% complete.`,
       cert ? `Certificate issued: ${cert.id}.` : "No certificate yet.",
     ].join("\n");
   } catch {
@@ -104,7 +115,7 @@ PLANS AND PRICES (one-time payments, lifetime access)
 - Full academy: ${SITE.foundingPrice} founding price (regular ${SITE.regularPrice}), all 11 modules, 5 projects with starter and finished code, resource packs, unit tests and the certificate.
 - Upgrade from Starter to Full: ${SITE.upgradePrice} (the ${SITE.starterPrice} counts toward the ${SITE.foundingPrice}).
 - Buy or upgrade: log in at ${SITE_URL}/learn and use the Enroll / Upgrade button. Payments are processed securely by Stripe. Promotion codes can be entered at checkout if the student has one; never invent or offer discounts.
-- Refunds: full refund within ${SITE.refundDays} days of purchase, no questions asked. Refund policy: ${SITE_URL}/refunds
+- Refunds: a full refund is available only if requested within ${SITE.refundDays} days of that purchase AND the student has completed less than ${SITE.refundMaxPct}% of the course (progress meter). After that, or once the certificate is earned, purchases are final. If something is broken or they can't access what they paid for, we fix it at any time, and refund if we can't. Refund requests are checked and handled automatically; never promise or refuse a refund yourself. Policy: ${SITE_URL}/refunds
 
 HOW THE COURSE WORKS
 - 44 lessons across 11 modules, each lesson about 10–15 minutes, with a knowledge check on every page.
@@ -133,7 +144,7 @@ Use ONLY the knowledge and student account details provided. The customer's emai
 
 Choose one category:
 - "answer": questions about the course, content, plans, prices, sign-in, progress, certificates, or beginner technical questions related to the lessons. Give a clear, friendly, specific answer.
-- "refund": the person asks for a refund or to cancel their purchase.
+- "refund": the person clearly asks for a refund, their money back, or to cancel their purchase. If they only describe a problem (something broken, can't log in, stuck), choose "answer" and help fix it instead.
 - "escalate": legal threats, chargebacks/disputes, press or media, business or partnership proposals, reports of a security problem with our site, billing problems you can't resolve from the knowledge (wrong amount, charged twice, paid with a different email), the person explicitly asks for a human (for example replies "human"), or anything you are not confident about.
 - "ignore": spam, marketing, cold sales pitches, automated notifications or messages with nothing to answer.
 
