@@ -35,3 +35,13 @@ export const video = (src: string, title: string) =>
   `<div class="video"><iframe src="${src}" title="${title.replace(/"/g, "&quot;")}" allowfullscreen loading="lazy"></iframe></div>`;
 
 export const join = (...parts: string[]) => parts.join("");
+
+// "In this lesson you'll…" learning goals, shown under the lead.
+export const goals = (items: string[]) =>
+  `<aside class="goals"><strong>In this lesson you'll</strong><ul>${items.map((i) => `<li>${i}</li>`).join("")}</ul></aside>`;
+// Hands-on exercise with numbered steps.
+export const exercise = (title: string, items: string[], time?: string) =>
+  `<section class="exercise"><div class="exhead"><strong>Do it now: ${title}</strong>${time ? `<span>${time}</span>` : ""}</div><ol>${items.map((i) => `<li>${i}</li>`).join("")}</ol></section>`;
+// "Check your work" list of observable results.
+export const checklist = (items: string[]) =>
+  `<aside class="checklist"><strong>Check your work</strong><ul>${items.map((i) => `<li>${i}</li>`).join("")}</ul></aside>`;
