@@ -13,7 +13,7 @@ export default function Privacy() {
         <li><strong>Account details:</strong> your name and email, so you can log in and receive your certificate.</li>
         <li><strong>Course progress:</strong> pages completed, knowledge-check answers and unit test scores.</li>
         <li><strong>Payment records:</strong> Stripe handles card details. We receive only confirmation that you paid and your email.</li>
-        <li><strong>Basic usage data:</strong> standard hosting logs and anonymous analytics to keep the site working.</li>
+        <li><strong>Basic usage data:</strong> standard hosting logs and anonymous analytics to keep the site working. If you arrive from an ad, advertising cookies from Meta or Google may record that you visited or enrolled, so we can measure which ads work. You can block these in your browser or ad settings.</li>
       </ul>
 
       <h2>How we use it</h2>

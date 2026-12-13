@@ -716,3 +716,9 @@ pre{background:#0f1117;border:1px solid #1f2330;border-radius:10px}
 .tfoot{margin:0;padding:0 14px 12px;font-size:12px}
 @media(max-width:560px){.tutor{right:12px;left:12px;bottom:12px;width:auto;height:calc(100vh - 90px)}.tutorfab{right:12px;bottom:12px}}
 @media print{.tutorfab,.tutor{display:none}}
+/* App top bar: solid enough that page content never shows through */
+.top{background:color-mix(in srgb,var(--bg) 97%,transparent)}
+@media(max-width:560px){
+  .tutorfab{min-height:42px;padding:0 14px;font-size:14px}
+  .learn{padding-bottom:72px}
+}

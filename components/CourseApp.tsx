@@ -10,6 +10,7 @@ import { SITE } from "@/lib/config";
 import StudyPlan, { type Plan as StudyPlanT } from "@/components/StudyPlan";
 import ReviewCard from "@/components/ReviewCard";
 import Tutor from "@/components/Tutor";
+import { trackCheckout, trackPurchase, trackSignup } from "@/lib/track";
 
 type Results = Record<number, { best: number; passed: boolean }>;
 type Progress = { done: Record<string, true>; ans: Record<string, number>; cur: string; seen?: Record<string, true>; plan?: StudyPlanT };
@@ -87,6 +88,7 @@ export default function CourseApp() {
       if (first && wantPlan && !(first.tier === "full" || (wantPlan === "starter" && first.tier === "starter"))) {
         try {
           const { url } = await api<{ url: string }>("/api/checkout", { plan: wantPlan });
+          trackCheckout(wantPlan);
           window.location.href = url;
           return;
         } catch (e) { setMsg((e as Error).message); }
@@ -94,12 +96,19 @@ export default function CourseApp() {
       const { data: row } = await client.from("progress").select("data").maybeSingle();
       if (row?.data) setProg((p) => ({ ...p, ...(row.data as Progress), cur: "home" }));
       const meta = s.session.user.user_metadata || {};
+      // New account (created in the last 15 minutes): count a sign-up once per browser.
+      try {
+        const created = new Date(s.session.user.created_at).getTime();
+        if (Date.now() - created < 9e5 && !localStorage.getItem("aiba_su")) { localStorage.setItem("aiba_su", "1"); trackSignup(); }
+      } catch {}
       setFirstName(String(meta.full_name || meta.name || "").split(" ")[0]);
       loadedProg.current = true;
       // Back from Stripe: the webhook can take a few seconds to unlock the course.
       const bought = new URLSearchParams(window.location.search).get("enrolled");
       const gotIt = (d: CourseRes | null) => !!d && (d.tier === "full" || (bought === "starter" && d.tier === "starter"));
+      const plan = bought === "starter" ? "starter" : bought === "upgrade" ? "upgrade" : "full";
       if (bought && gotIt(first)) {
+        trackPurchase(plan);
         setWelcome(true);
         history.replaceState(null, "", "/learn");
       } else if (bought) {
@@ -107,7 +116,7 @@ export default function CourseApp() {
         for (let i = 0; i < 8; i++) {
           await new Promise((r) => setTimeout(r, 2500));
           const fresh = await api<CourseRes>("/api/course").catch(() => null);
-          if (gotIt(fresh)) { setData(fresh); setMsg(""); setWelcome(true); history.replaceState(null, "", "/learn"); break; }
+          if (gotIt(fresh)) { trackPurchase(plan); setData(fresh); setMsg(""); setWelcome(true); history.replaceState(null, "", "/learn"); break; }
         }
         setMsg((m) => (m.startsWith("Confirming") ? "Payment received but still processing. Refresh in a minute; if your modules are still locked, email us and we'll fix it right away." : m));
       }
@@ -202,6 +211,7 @@ export default function CourseApp() {
     setBuying(plan);
     try {
       const { url } = await api<{ url: string }>("/api/checkout", { plan });
+      trackCheckout(tier === "starter" && plan === "full" ? "upgrade" : plan);
       window.location.href = url;
     } catch (e) {
       setMsg((e as Error).message);
