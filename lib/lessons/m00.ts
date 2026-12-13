@@ -1,5 +1,5 @@
 import type { Module } from "../types";
-import { checklist, code, example, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, ul, warn } from "../h";
+import { flow, img, checklist, code, example, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, ul, warn } from "../h";
 
 const m00: Module = {
   t: "Start here: ship in 60 minutes",
@@ -37,7 +37,7 @@ const m00: Module = {
               "<b>Answer</b> the knowledge check at the bottom. You must answer it correctly to move on. If you pick a wrong answer, you'll see an explanation, then you can try again.",
               "<b>Pass</b> the module's 10-question unit test with 80% or higher. If you miss, review and retake it after a 5-minute break.",
             ]),
-            shot("Course reader showing a lesson, the knowledge check and the progress meter"),
+            img("m00-course-reader.png", "The course reader: lessons on the left, the knowledge check in the lesson, your progress on the right."),
             h("What you need"),
             table(
               ["Need", "Details"],
@@ -80,7 +80,7 @@ const m00: Module = {
               "<b>Fix:</b> tell the AI exactly what's wrong: what you did, what you expected, and what actually happened.",
             ]),
             p("Then go around again with the next small piece. A finished app is this loop repeated 20, 50 or 200 times. Small loops are fast and safe; one giant loop is slow and fragile."),
-            shot("Diagram of the describe, generate, test, fix loop"),
+            flow([["1. Describe", "Say exactly what you want"], ["2. Generate", "AI writes the code"], ["3. Test", "Try it like a user"], ["4. Fix", "Report what broke"]], "The build loop: every AI build runs on these four steps.", true),
             h("Where beginners go wrong"),
             p("Most people stop after step 2. The AI produces something that <i>looks</i> right, and they assume it <i>works</i>. Then they discover later, often in front of a customer, that the signup form never saved anything."),
             p("Builders live in steps 3 and 4. The skill you're learning isn't typing code. It's <b>running this loop quickly and calmly</b>: noticing what's wrong and describing it precisely."),

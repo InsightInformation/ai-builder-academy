@@ -1,5 +1,5 @@
 import type { Module } from "../types";
-import { checklist, code, example, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, ul, warn } from "../h";
+import { flow, checklist, code, example, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, ul, warn } from "../h";
 
 const m01: Module = {
   t: "How software actually works",
@@ -27,7 +27,7 @@ const m01: Module = {
                 ["<b>API</b>", "The waiter: carries orders between dining room and kitchen", "The agreed format two pieces of software use to send requests and answers."],
               ],
             ),
-            shot("A booking website labeled: frontend (page), backend (server), database (table), API (arrows)"),
+            flow([["Frontend", "The booking page you see"], ["API", "Messages between them"], ["Backend", "Checks the rules on the server"], ["Database", "Stores every booking"]], "The four parts of a booking website."),
             h("Why the split matters: trust"),
             p("The frontend runs on the customer's device, so <b>the customer controls it</b>. Anyone can open the browser's developer tools and change a price, unhide a button or skip a check. The backend runs on your server, where users can't reach."),
             p("That gives you the most important rule in this course: <b>anything that protects money, data or permissions must be enforced in the backend</b>. The frontend can show friendly messages, but it can't be trusted to enforce anything."),
@@ -77,7 +77,7 @@ const m01: Module = {
               "It sends back a <b>response</b>: success, or an error explaining what went wrong.",
               "The frontend shows the result: a confirmation, or an error message.",
             ]),
-            shot("Diagram of the six steps from click to confirmation"),
+            flow([["1. Click", "You press Book"], ["2. Request", "Browser sends the details"], ["3. Check", "Backend checks the rules"], ["4. Save", "Database stores it"], ["5. Respond", "Server replies OK"], ["6. Confirm", "Page shows the confirmation"]], "What happens in the second after you click."),
             h("See it for yourself"),
             steps([
               "Open any website in Chrome, Edge or Safari.",

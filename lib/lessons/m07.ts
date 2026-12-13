@@ -1,5 +1,5 @@
 import type { Module } from "../types";
-import { checklist, code, example, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, warn } from "../h";
+import { flow, checklist, code, example, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, warn } from "../h";
 
 const m07: Module = {
   t: "Payments and going live",
@@ -23,7 +23,7 @@ const m07: Module = {
                 ["<b>Webhook</b>", "Stripe's message to your backend: \"this payment succeeded\"", "checkout.session.completed"],
               ],
             ),
-            shot("Diagram: your app → Stripe Checkout → Stripe sends webhook → your backend unlocks access"),
+            flow([["Your app", "Customer clicks Buy"], ["Stripe Checkout", "Customer pays on Stripe"], ["Webhook", "Stripe tells your server"], ["Your backend", "Unlocks access"]], "How a payment unlocks access. Only the webhook step can unlock anything."),
             h("The flow"),
             steps([
               "Customer clicks <b>Buy</b> in your app.",

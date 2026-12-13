@@ -26,7 +26,14 @@ export const takeaways = (items: string[]) =>
   `<aside class="takeaways"><strong>Key takeaways</strong><ul>${items.map((i) => `<li>${i}</li>`).join("")}</ul></aside>`;
 
 // Screenshot slot: shows a dashed placeholder to admins only until an image is added.
-export const shot = (caption: string) => `<figure class="shot"><div class="ph">Screenshot needed: ${caption}</div></figure>`;
+// Placeholder for a screenshot not taken yet: renders nothing for students (list in Screenshots-to-take.md).
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export const shot = (caption: string) => "";
+// Simple step diagram: boxes joined by arrows; wraps to a vertical stack on phones. loop=true adds a "repeat" marker.
+export const flow = (steps: [string, string?][], caption: string, loop = false) =>
+  `<figure class="flow"><div class="flowrow${steps.length > 4 ? " many" : ""}">${steps
+    .map(([t, d], i) => `${i ? '<span class="flowarrow" aria-hidden="true">→</span>' : ""}<div class="flowbox"><b>${t}</b>${d ? `<span>${d}</span>` : ""}</div>`)
+    .join("")}${loop ? '<span class="flowarrow" aria-hidden="true">↺</span><div class="flowloop">Repeat until it works</div>' : ""}</div><figcaption>${caption}</figcaption></figure>`;
 // Real screenshot: put the file in public/lessons/ and swap shot("…") for img("file.png", "…").
 export const img = (file: string, caption: string) =>
   `<figure><img src="/lessons/${file}" alt="${caption.replace(/"/g, "&quot;")}" loading="lazy"><figcaption>${caption}</figcaption></figure>`;

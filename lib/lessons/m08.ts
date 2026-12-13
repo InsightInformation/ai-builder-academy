@@ -1,5 +1,5 @@
 import type { Module } from "../types";
-import { checklist, code, example, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, ul, warn } from "../h";
+import { flow, checklist, code, example, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, ul, warn } from "../h";
 
 const m08: Module = {
   t: "Automations and AI features",
@@ -20,7 +20,7 @@ const m08: Module = {
               "The model's answer comes back to your backend.",
               "Your app shows it, saves it, or both.",
             ]),
-            shot("Diagram: user → your backend (with key) → AI provider → back to the user"),
+            flow([["User", "Types a request"], ["Your backend", "Adds your secret key"], ["AI provider", "Generates the answer"], ["Back to the user", "Shown in your app"]], "Calling an AI model safely: the key never leaves your server."),
             h("Always call AI from the backend"),
             p("If your AI key is in frontend code, anyone can open the browser's developer tools, copy it, and run up a huge bill on your account. The key lives in an environment variable, and only backend routes use it."),
             code(`Add a backend route /api/summarize that sends the user's text to the AI model
