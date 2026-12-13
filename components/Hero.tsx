@@ -21,7 +21,7 @@ export default function Hero() {
   return (
     <section className="lp-hero">
       <div className="lp-wrap">
-        <div className="lp-eyebrow">&gt; FOUNDING MEMBERS · {SITE.foundingPrice} · FIRST {SITE.foundingSeats} STUDENTS</div>
+        <div className="lp-eyebrow">&gt; SELF-PACED · 11 MODULES · 5 REAL PROJECTS · CERTIFICATE</div>
         <div className="lp-switch" role="tablist" aria-label="Choose your goal">
           <button role="tab" aria-selected={k === "idea"} onClick={() => setK("idea")}>Launch my idea</button>
           <button role="tab" aria-selected={k === "pro"} onClick={() => setK("pro")}>Get certified</button>

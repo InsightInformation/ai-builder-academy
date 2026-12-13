@@ -3,7 +3,7 @@ import Certificate from "@/components/Certificate";
 import { admin } from "@/lib/server";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Verify a certificate — AI Builder Academy" };
+export const metadata = { title: "Verify a certificate" };
 
 export default async function Verify({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
