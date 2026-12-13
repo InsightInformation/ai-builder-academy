@@ -60,3 +60,13 @@ create table if not exists public.support_emails (
 );
 alter table public.support_emails enable row level security;
 -- No policies: only the service role (server) can read or write.
+
+-- AI tutor usage log (daily question limits). Written only by the server. Added Dec 2026.
+create table if not exists public.tutor_log (
+  id bigserial primary key,
+  user_id uuid not null references auth.users (id) on delete cascade,
+  lesson text,
+  created_at timestamptz not null default now()
+);
+create index if not exists tutor_log_user_time on public.tutor_log (user_id, created_at);
+alter table public.tutor_log enable row level security;

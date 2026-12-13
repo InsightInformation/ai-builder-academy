@@ -7,9 +7,12 @@ import Header from "@/components/Header";
 import { api, sb } from "@/lib/client";
 import type { PublicModule } from "@/lib/types";
 import { SITE } from "@/lib/config";
+import StudyPlan, { type Plan as StudyPlanT } from "@/components/StudyPlan";
+import ReviewCard from "@/components/ReviewCard";
+import Tutor from "@/components/Tutor";
 
 type Results = Record<number, { best: number; passed: boolean }>;
-type Progress = { done: Record<string, true>; ans: Record<string, number>; cur: string; seen?: Record<string, true> };
+type Progress = { done: Record<string, true>; ans: Record<string, number>; cur: string; seen?: Record<string, true>; plan?: StudyPlanT };
 type Tier = "free" | "starter" | "full";
 type Plan = "starter" | "full";
 type CourseRes = { course: PublicModule[]; enrolled: boolean; tier: Tier; admin: boolean; results: Results; certificate: { id: string } | null };
@@ -246,6 +249,7 @@ export default function CourseApp() {
       <div className="dash">
         <h1 style={{ fontSize: "clamp(28px,4vw,42px)" }}>{started ? `Welcome back${firstName ? `, ${firstName}` : ""}.` : `Welcome${firstName ? `, ${firstName}` : ""}. Let's build.`}</h1>
         <p style={{ color: "var(--mute)", marginTop: 0 }}>{complete ? "You've completed every module. Your certificate is ready." : started ? "Pick up right where you left off." : "Start with Module 0 and you'll publish a real web page in under an hour."}</p>
+        {!prog.plan && !complete && <StudyPlan onSave={(plan) => setProg((s) => ({ ...s, plan }))} />}
         {welcome && <div className="banner pass"><strong>{starter ? "You're in." : "You're enrolled."}</strong> {starter ? "Modules 1 and 2 are unlocked." : "Modules 1–10, all project files and your certificate path are unlocked."} A receipt is on its way to your email.</div>}
         <div className="continue">
           <div>
@@ -255,6 +259,14 @@ export default function CourseApp() {
           {complete ? <Link className="btn red" href="/certificate">View certificate</Link>
             : <button className="btn red" onClick={() => go(nextStep === "done" ? "m0c0p0" : nextStep)}>{started ? "Continue" : "Start Module 0"}</button>}
         </div>
+        {prog.plan && !complete && <StudyPlan plan={prog.plan} onSave={(plan) => setProg((s) => ({ ...s, plan }))} />}
+        <ReviewCard course={C} done={prog.done} current={nextStep} />
+        {SITE.communityUrl && (
+          <a className="community" href={SITE.communityUrl} target="_blank" rel="noopener noreferrer">
+            <div><strong>Join the student community</strong><div className="small">Share your builds, get unstuck and meet other students.</div></div>
+            <span className="btn ghost">Join</span>
+          </a>
+        )}
         {starter && !passed(2) ? (
           <div className="upsell">
             <div><strong>You&apos;re on Starter</strong><div className="small">Modules 0–2 are yours. Upgrade anytime for {SITE.upgradePrice} to unlock the full academy.</div></div>
@@ -410,6 +422,7 @@ export default function CourseApp() {
               : <button className="btn" disabled={!solved} onClick={() => go(next.id)}>Next page</button>}
           </div>
           {!solved && <p className="small">Answer the knowledge check correctly to continue.</p>}
+          <Tutor lesson={P.id} title={p.t} />
         </>
       );
     }

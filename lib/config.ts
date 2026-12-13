@@ -7,6 +7,7 @@ export const SITE = {
   foundingSeats: 50,
   starterPrice: "$20", // Modules 1–2. Keep in sync with STRIPE_STARTER_PRICE_ID
   upgradePrice: "$77", // Starter → full academy. Keep in sync with STRIPE_UPGRADE_PRICE_ID
+  communityUrl: "", // e.g. a Discord invite link; leave empty to hide
   passPct: 80, // unit test pass mark
   retakeMinutes: 5, // wait after a failed unit test
   refundDays: 14,
