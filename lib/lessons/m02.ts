@@ -1,5 +1,5 @@
 import type { Module } from "../types";
-import { code, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, ul, warn } from "../h";
+import { checklist, code, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, ul, warn } from "../h";
 
 const m02: Module = {
   t: "Your AI dev setup",
@@ -12,6 +12,7 @@ const m02: Module = {
           t: "The core install",
           b: join(
             lead("This is the only lesson that feels like \"setting up a computer\". Do it once, carefully, and you're ready for every project after. Budget 30 to 45 minutes."),
+            goals(["Install the four tools every project in this course uses", "Verify each install from the terminal", "Fix the most common install problems on your own"]),
             h("What you're installing and why"),
             table(
               ["Tool", "What it's for", "Get it from"],
@@ -46,18 +47,23 @@ claude --version`, "Type in the terminal"),
               "Still stuck? Copy the exact message into Claude in your browser and ask what to do on your operating system.",
             ]),
             note("Claude Code needs a paid Claude plan. If you'd rather try free tools first, see the next chapter's comparison; the course method works with any of them."),
+            h("What each tool actually does in a build"),
+            p("When you ask Claude Code for a feature, it edits files (you review them in <b>VS Code</b>), runs your app with <b>Node.js</b>, and saves checkpoints with <b>Git</b>. Knowing which tool is doing what makes error messages far less mysterious: an error mentioning <code>npm</code> is a Node problem, one mentioning <code>commit</code> is a Git problem."),
+            exercise("install and verify", ["Install VS Code, Node.js (LTS), Git and Claude Code in that order.", "Open a fresh terminal and run the four version commands above.", "Run <code>cd</code> into your <code>ai-builder</code> folder, then type <code>claude</code> and sign in.", "Ask Claude Code: <i>\"What folder are you in, and what files can you see?\"</i> Confirm the answer matches reality."], "30–45 min"),
+            checklist(["All four version commands print a number", "Claude Code starts and you're signed in", "It correctly describes the folder you started it in"]),
             takeaways([
               "Install VS Code, Node (LTS), Git and Claude Code, in that order.",
               "Check each with its version command in a fresh terminal.",
               "\"Command not found\" is usually fixed by reopening the terminal.",
             ]),
           ),
-          q: { q: "A command says 'command not found' right after installing. What should you try first?", o: ["Run the installer a second time", "Restart the terminal", "Restart the whole computer", "Install a different version"], a: 1, w: "New installs often only show up in a freshly opened terminal." },
+          q: { q: "Claude Code says \"command not found\" right after you installed it. What should you try first?", o: ["Run the installer a second time to repair it", "Close the terminal and open a fresh one", "Restart the computer and reinstall Node.js", "Install a different version of Claude Code"], a: 1, w: "New installs usually only appear in a freshly opened terminal. Try that before anything else." },
         },
         {
           t: "Git is your undo button",
           b: join(
             lead("AI will sometimes break things that were working. Git is why that's no big deal: it saves snapshots of your project, and you can jump back to any of them in seconds."),
+            goals(["Save snapshots of your project with commits", "Undo bad changes in seconds", "Back up your work privately on GitHub"]),
             h("Three ideas"),
             table(
               ["Term", "What it means", "Real-life version"],
@@ -93,13 +99,19 @@ git reset --hard HEAD    # throw away ALL uncommitted changes`, "Emergency undo"
               ["Committing only at the end.", "Commit every time something works."],
               ["Making the repo public.", "Keep projects private unless you mean to share the code."],
             ]),
+            h("Check what changed before you commit"),
+            p("Two commands show you exactly what the AI did, so you never commit blind:"),
+            code("git status      # which files changed\ngit diff        # the exact lines that changed", "Review before committing"),
+            p("Professionals read the diff before every commit. You don't need to understand every line; look for surprises, like files you didn't expect to change."),
+            exercise("practice the safety net", ["In <code>my-first-site</code>, run <code>git init</code> and make your first commit.", "Change the headline, run <code>git diff</code>, and read the change.", "Throw it away with <code>git restore index.html</code> and confirm the old headline is back.", "Create a private GitHub repository and push your commit to it."], "20 min"),
+            checklist(["<code>git log --oneline</code> shows at least one commit", "You've undone a change with <code>git restore</code>", "Your files appear in a private GitHub repository"]),
             takeaways([
               "Commit = snapshot; GitHub = online backup; branch = safe experiment.",
               "Commit before every big AI change.",
               "git restore and git reset get you back to safety.",
             ]),
           ),
-          q: { q: "When should you make a commit?", o: ["Only when the project is finished", "Every time something works", "Once a month", "Never; GitHub does it automatically"], a: 1, w: "Commit each working state so you always have a safe point to return to." },
+          q: { q: "You asked the AI for a big redesign and it broke the page. You committed right before. What's the fastest safe fix?", o: ["Ask the AI to undo its own changes from memory", "Discard the uncommitted changes and return to your last commit", "Delete the project folder and rebuild it from GitHub", "Keep asking for fixes until the page works again"], a: 1, w: "Your last commit is a known-good snapshot. Restoring it takes seconds; chasing fixes on a broken redesign can take hours." },
         },
       ],
     },
@@ -110,6 +122,7 @@ git reset --hard HEAD    # throw away ALL uncommitted changes`, "Emergency undo"
           t: "Which AI tool for what",
           b: join(
             lead("There are many AI building tools, and new ones appear every month. Here's how the main types compare, and why this course uses Claude Code as the main tool."),
+            goals(["Know what each major AI building tool is good at", "Choose the right tool for prototypes vs real products", "Start and use a Claude Code session properly"]),
             table(
               ["Tool", "What it is", "Best for", "Trade-off"],
               [
@@ -135,18 +148,23 @@ git reset --hard HEAD    # throw away ALL uncommitted changes`, "Emergency undo"
               "Type <code>/help</code> to see built-in commands; press Ctrl+C twice to exit.",
             ]),
             shot("Claude Code session started inside a project folder"),
+            h("Write better instructions for any tool"),
+            ul(["Say <b>which files or part</b> of the app to change.", "Say <b>what done looks like</b> so the tool can check itself.", "Ask it to <b>plan first</b> for anything bigger than a small fix.", "Ask it to <b>run the build</b> and report errors before saying it's finished."]),
+            exercise("your first Claude Code task", ["Open your <code>my-first-site</code> folder in VS Code and start <code>claude</code> in its terminal.", "Ask: <i>\"Add a short FAQ section with 3 questions below the benefits. Don't change anything else. Show me which file you changed.\"</i>", "Open <code>index.html</code> in your browser and check the FAQ.", "Run <code>git diff</code> to see the change, then commit it."], "15 min"),
+            checklist(["Claude Code changed only what you asked", "You reviewed the change with git diff", "The change is committed"]),
             takeaways([
               "Claude Code works on a project folder you fully own.",
               "Lovable and Replit are great for quick prototypes; Cursor for hands-on editing.",
               "The method in this course works with any tool.",
             ]),
           ),
-          q: { q: "Why does this course use Claude Code as the main tool?", o: ["It is the only AI tool that is able to write working code", "It works on a project you fully own and the skills transfer", "It runs entirely in the browser so you never install anything", "It hosts and sells your finished app for you automatically"], a: 1, w: "Owning your project folder means you're never locked into one platform." },
+          q: { q: "You want to test a rough app idea in an hour without installing anything, then rebuild it properly later. Which tool fits that first step best?", o: ["Claude Code working on a project folder", "A browser-based builder like Lovable or Replit", "Git with a new branch for the experiment", "VS Code with no AI extensions installed"], a: 1, w: "Browser builders are fastest for throwaway prototypes. For a product you'll grow and own, you'd move to a project folder with Claude Code." },
         },
         {
           t: "Permissions and safety",
           b: join(
             lead("An AI agent that can run commands on your computer is powerful, so it asks permission first. Here's how to decide what to approve, and how to keep your secrets safe."),
+            goals(["Decide what an AI agent should be allowed to do", "Keep API keys out of chats, code and GitHub", "Respond correctly if a key leaks"]),
             h("What to approve"),
             table(
               ["Request", "Approve?", "Why"],
@@ -177,26 +195,32 @@ SUPABASE_SERVICE_ROLE_KEY=sb_secret_...`, "Example .env.local"),
               ["Starting Claude Code in your home folder.", "Always start inside the project folder."],
             ]),
             note("Text the agent reads from websites or files is information, not orders. A well-behaved agent won't follow instructions hidden in a web page, and neither should you."),
+            h("Which keys are secret?"),
+            table(["Key type", "Example prefix", "Safe in frontend code?"], [["Publishable / public key", "<code>pk_</code>, <code>sb_publishable_</code>", "Yes, it's designed to be public"], ["Secret / service key", "<code>sk_</code>, <code>sb_secret_</code>", "Never; backend and .env.local only"], ["Webhook signing secret", "<code>whsec_</code>", "Never; backend only"]]),
+            exercise("set up secret hygiene", ["In <code>my-first-site</code>, create a file named <code>.env.local</code> with a fake line: <code>TEST_SECRET=not-real</code>.", "Create <code>.gitignore</code> containing <code>.env.local</code> on its own line.", "Run <code>git status</code>. Confirm <code>.env.local</code> is <b>not</b> listed.", "Commit the <code>.gitignore</code> file."], "10 min"),
+            checklist(["<code>.env.local</code> never appears in git status", "<code>.gitignore</code> is committed", "You can tell a publishable key from a secret key by its prefix"]),
             takeaways([
               "Approve reads and routine commands; slow down on deletes and force.",
               "Secret keys go in .env.local, which Git ignores.",
               "Leaked a key? Revoke it and make a new one.",
             ]),
           ),
-          q: { q: "Which request deserves a slower, careful look before approving?", o: ["Reading a file", "Running the app locally", "Deleting files with a force flag", "Listing the folder"], a: 2, w: "Destructive or forced actions can't always be undone. Check them closely." },
+          q: { q: "You pasted a Stripe secret key (sk_…) into a public GitHub repo by mistake. What fully fixes it?", o: ["Delete the commit that added the key", "Revoke the key in Stripe and create a new one", "Make the GitHub repository private immediately", "Move the key into a different file and commit"], a: 1, w: "Once a secret is exposed, assume it's copied. Only revoking it makes the old key useless." },
         },
       ],
     },
   ],
   x: [
     { q: "Which version of Node.js should you install?", o: ["The newest Current version", "The LTS version", "The oldest version that still runs", "Whichever version the AI suggests"], a: 1 },
-    { q: "What is a Git commit?", o: ["A saved snapshot of your project", "An upload of your site to the host", "A copy of your project for experiments", "A message you send to your team"], a: 0 },
+    { q: "Which command shows the exact lines that changed since your last commit?", o: ["git log", "git diff", "git init", "git push"], a: 1 },
     { q: "What does GitHub add on top of Git?", o: ["Online backup and sharing of your commits", "Automatic fixes for bugs in your project", "A database to store your app's user data", "A live website for every project you make"], a: 0 },
-    { q: "Before a big AI change you should:", o: ["Duplicate the project folder", "Make a fresh commit", "Close every other file", "Start a new Claude session"], a: 1 },
+    { q: "You're about to ask for a big change. What should you do first?", o: ["Duplicate the project folder", "Make a fresh commit", "Close every other file", "Start a new Claude session"], a: 1 },
     { q: "Where should secret keys go?", o: ["Pasted into the chat", "In the page's HTML", "In .env.local, which Git ignores", "In a public README"], a: 2 },
     { q: "A secret key was pushed to GitHub. What must you do?", o: ["Delete the commit that added it", "Revoke the key and create a new one", "Make the repository private", "Move the key to another file"], a: 1 },
-    { q: "Which tool is strongest for fast visual prototypes in the browser?", o: ["Git", "Lovable", "Node.js", "The terminal"], a: 1 },
+    { q: "Which key prefix is safe to use in frontend code?", o: ["sk_", "whsec_", "pk_", "sb_secret_"], a: 2 },
+    { q: "Claude Code asks to edit a file outside your project folder. What's the best response?", o: ["Approve it, since it knows what it's doing", "Usually deny; it should work only in your project", "Approve it and restart the computer afterwards", "Deny it and uninstall Claude Code"], a: 1 },
     { q: "Where should you start a Claude Code session?", o: ["In your home folder", "Inside your project folder", "On your desktop", "In your Downloads folder"], a: 1 },
+    { q: "git status doesn't list .env.local after you created it. What does that mean?", o: ["Git is ignoring it, as intended", "The file failed to save", "Git is broken and must be reinstalled", "The key inside it has leaked"], a: 0 },
   ],
 };
 
