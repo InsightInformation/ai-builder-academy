@@ -7,6 +7,8 @@ export const SITE = {
   foundingSeats: 50,
   starterPrice: "$20", // Modules 1–2. Keep in sync with STRIPE_STARTER_PRICE_ID
   upgradePrice: "$77", // Starter → full academy. Keep in sync with STRIPE_UPGRADE_PRICE_ID
+  passPct: 80, // unit test pass mark
+  retakeMinutes: 15, // wait after a failed unit test
   refundDays: 14,
   refundMaxPct: 25, // refunds only if less than this % of the course is complete
   refundShort: "14-day refund if under 25% complete",

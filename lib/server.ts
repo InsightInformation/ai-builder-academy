@@ -3,7 +3,8 @@ import { createClient, SupabaseClient, User } from "@supabase/supabase-js";
 import M from "./content";
 import type { PublicModule } from "./types";
 
-export const PASS = 0.75;
+import { SITE } from "./config";
+export const PASS = SITE.passPct / 100;
 
 // Service-role client: bypasses RLS. Only ever used on the server.
 export function admin(): SupabaseClient {

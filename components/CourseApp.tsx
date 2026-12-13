@@ -43,6 +43,8 @@ export default function CourseApp() {
   const [buying, setBuying] = useState<Plan | null>(null);
   const [msg, setMsg] = useState("");
   const [welcome, setWelcome] = useState(false);
+  // A wrong knowledge-check answer locks the options briefly, then reshuffles them.
+  const [miss, setMiss] = useState<{ id: string; n: number; locked: boolean } | null>(null);
   const loadedProg = useRef(false);
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -187,6 +189,7 @@ export default function CourseApp() {
     setProg((p) => ({ ...p, cur: id, seen: /^m\d+c\d+p\d+$/.test(id) && unlocked(Number(id.slice(1, id.indexOf("c")))) ? { ...(p.seen || {}), [id]: true } : p.seen }));
     setTestAns({});
     setGraded(null);
+    setMiss(null);
     setNavOpen(false);
     window.scrollTo({ top: 0 });
   };
@@ -213,6 +216,7 @@ export default function CourseApp() {
       window.scrollTo({ top: 0 });
     } catch (e) {
       setMsg((e as Error).message);
+      window.scrollTo({ top: 0 });
     }
     setBusy(false);
   }
@@ -290,7 +294,7 @@ export default function CourseApp() {
           <div className={`banner ${graded.passed ? "pass" : "fail"}`}>
             <div className="res">{graded.score}%</div>
             <strong>{graded.passed ? "Passed." : "Not yet."}</strong> {graded.right} of {graded.total} correct.{" "}
-            {graded.passed ? (next ? (C[mi + 1].locked ? `That's everything in your ${starter ? "Starter plan" : "free module"}.` : `Module ${mi + 1} is unlocked.`) : "You have completed every module.") : "You need 75% to unlock the next module. Review the lessons for the questions marked incorrect, then try again."}
+            {graded.passed ? (next ? (C[mi + 1].locked ? `That's everything in your ${starter ? "Starter plan" : "free module"}.` : `Module ${mi + 1} is unlocked.`) : "You have completed every module.") : `You need ${SITE.passPct}% to unlock the next module. Review the lessons behind the questions marked incorrect; you can retake the test in ${SITE.retakeMinutes} minutes.`}
           </div>
           {m.x.map((q, i) => {
             const good = !graded.wrong[i];
@@ -323,7 +327,7 @@ export default function CourseApp() {
         <>
           <div className="crumbs">Module {mi} · {m.t}</div>
           <h1 style={{ fontSize: "clamp(28px,4vw,42px)" }}>Module {mi} unit test</h1>
-          <p style={{ color: "var(--mute)" }}>{m.x.length} questions · pass mark 75% · retakes allowed</p>
+          <p style={{ color: "var(--mute)" }}>{m.x.length} questions · pass mark {SITE.passPct}% · {SITE.retakeMinutes}-minute wait after a failed attempt</p>
           {m.x.map((q, qi) => (
             <div className="tq" key={qi}>
               <h3>{qi + 1}. {q.q}</h3>
@@ -351,11 +355,11 @@ export default function CourseApp() {
         </>
       );
     } else if (!unlocked(P.mi)) {
-      main = <div className="lockcard"><h2>Module {P.mi} is locked</h2><p>Pass the Module {P.mi - 1} unit test with 75% or higher to unlock it.</p><button className="btn" onClick={() => go(`t${P.mi - 1}`)}>Go to the Module {P.mi - 1} test</button></div>;
+      main = <div className="lockcard"><h2>Module {P.mi} is locked</h2><p>Pass the Module {P.mi - 1} unit test with {SITE.passPct}% or higher to unlock it.</p><button className="btn" onClick={() => go(`t${P.mi - 1}`)}>Go to the Module {P.mi - 1} test</button></div>;
     } else {
       const c = m.ch[P.ci];
       const p = c.pg[P.pi];
-      const ans = prog.ans[P.id];
+      const solved = !!prog.done[P.id];
       const next = pages[k + 1];
       const last = !next || next.mi !== P.mi;
       main = (
@@ -369,31 +373,43 @@ export default function CourseApp() {
           {P.ci === 0 && P.pi === 0 && (
             <div className="modintro">
               <h3>In this module</h3>
-              <ol>{m.ch.flatMap((c) => c.pg.map((pg) => <li key={pg.t}>{pg.t}</li>))}<li>Unit test (75% to pass)</li></ol>
+              <ol>{m.ch.flatMap((c) => c.pg.map((pg) => <li key={pg.t}>{pg.t}</li>))}<li>Unit test ({SITE.passPct}% to pass)</li></ol>
             </div>
           )}
           <div className="body" dangerouslySetInnerHTML={{ __html: p.b.replace(/<table>/g, '<div class="tw"><table>').replace(/<\/table>/g, "</table></div>") }} />
           <div className="check">
             <h3>Knowledge check</h3>
             <div style={{ fontWeight: 600 }}>{p.q.q}</div>
-            {order(p.q.o.length, hash(P.id)).map((i) => {
-              const cls = ans === undefined ? "" : i === p.q.a ? "right" : i === ans ? "wrong" : "";
+            {order(p.q.o.length, hash(P.id + (miss?.id === P.id ? miss.n : 0))).map((i) => {
+              const cls = solved ? (i === p.q.a ? "right" : "") : "";
               return (
-                <button key={i} className={`opt ${cls}`} disabled={ans !== undefined}
-                  onClick={() => setProg((s) => ({ ...s, ans: { ...s.ans, [P.id]: i }, done: { ...s.done, [P.id]: true } }))}>
+                <button key={i} className={`opt ${cls}`} disabled={solved || (miss?.id === P.id && miss.locked)}
+                  onClick={() => {
+                    if (i === p.q.a) {
+                      setMiss(null);
+                      setProg((s) => ({ ...s, ans: { ...s.ans, [P.id]: i }, done: { ...s.done, [P.id]: true } }));
+                    } else {
+                      const n = (miss?.id === P.id ? miss.n : 0) + 1;
+                      setMiss({ id: P.id, n, locked: true });
+                      setTimeout(() => setMiss((m) => (m && m.id === P.id && m.n === n ? { ...m, locked: false } : m)), 8000);
+                    }
+                  }}>
                   {p.q.o[i]}
                 </button>
               );
             })}
-            {ans !== undefined && <div className="why"><strong>{ans === p.q.a ? "Correct." : "Not quite."}</strong> {p.q.w}</div>}
+            {solved && <div className="why"><strong>Correct.</strong> {p.q.w}</div>}
+            {!solved && miss?.id === P.id && (
+              <div className="why miss"><strong>Not quite.</strong> {miss.locked ? "Re-read the lesson above. The question reopens in a few seconds with the answers in a new order." : "Take another look and try again."}</div>
+            )}
           </div>
           <div className="pager">
             {k > 0 ? <button className="btn ghost" onClick={() => go(pages[k - 1].id)}>Previous</button> : <span />}
             {last
-              ? <button className="btn red" disabled={ans === undefined} onClick={() => go(`t${P.mi}`)}>Take the Module {P.mi} unit test</button>
-              : <button className="btn" disabled={ans === undefined} onClick={() => go(next.id)}>Next page</button>}
+              ? <button className="btn red" disabled={!solved} onClick={() => go(`t${P.mi}`)}>Take the Module {P.mi} unit test</button>
+              : <button className="btn" disabled={!solved} onClick={() => go(next.id)}>Next page</button>}
           </div>
-          {ans === undefined && <p className="small">Answer the knowledge check to continue.</p>}
+          {!solved && <p className="small">Answer the knowledge check correctly to continue.</p>}
         </>
       );
     }

@@ -11,7 +11,7 @@ import { SITE } from "@/lib/config";
 const STATS = [
   ["44", "Short lessons, each with step-by-step screenshots"],
   ["5", "Live projects you build and publish"],
-  ["11", "Unit tests, 75% to advance"],
+  ["11", "Unit tests, 80% to advance"],
   ["6", "Weeks to finish at about 5 hours a week, self-paced"],
 ];
 
@@ -103,7 +103,7 @@ export default function Home() {
           <div className="lp-sticky">
             <div className="lp-eyebrow dark">&gt; CURRICULUM</div>
             <h2 className="lp-h2">Eleven modules.<br /><span className="lp-mute">Idea to income.</span></h2>
-            <p className="lp-body">Every module mixes short lessons with knowledge checks, then closes with a unit test. Score 75% to unlock the next one.</p>
+            <p className="lp-body">Every module mixes short lessons with knowledge checks, then closes with a unit test. Score 80% to unlock the next one.</p>
             <Link className="lp-btn lp-btn-dark" href="/learn">Start Module 0 free <span aria-hidden="true">→</span></Link>
           </div>
           <ol className="lp-modules">

@@ -664,3 +664,4 @@ pre{background:#0f1117;border:1px solid #1f2330;border-radius:10px}
 .lp-starter{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:26px;padding:18px 20px;border:1px dashed var(--lp-line);border-radius:8px;background:color-mix(in srgb,var(--peri,#9db4ff) 7%,var(--bg))}
 .lp-starter b{display:block;font-weight:600;margin-bottom:2px}
 .lp-starter span{font-size:14.5px;color:var(--lp-mute)}
+.why.miss{background:#fff4ec;border:1px solid #f3c9a6}

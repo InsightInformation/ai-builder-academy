@@ -24,7 +24,7 @@ const m00: Module = {
               "<b>Read</b> short lesson pages like this one. Each takes 5 to 10 minutes and shows you exactly what to click and type.",
               "<b>Answer</b> the knowledge check at the bottom of each page. It's one question to make sure the key idea landed. You can't get it \"wrong\" in a way that hurts you; it simply shows you the right answer and why.",
               "<b>Build</b> the module's project, following the steps and screenshots.",
-              "<b>Pass</b> the unit test at the end with 75% or higher to unlock the next module. Retake it as many times as you need.",
+              "<b>Pass</b> the unit test at the end with 80% or higher to unlock the next module. If you miss, review the lessons and retake it after a 15-minute break.",
             ]),
             shot("Course reader showing a lesson, the knowledge check and the progress meter"),
             h("What you need"),
@@ -41,11 +41,11 @@ const m00: Module = {
             note("You don't need to understand everything the first time. Every idea comes back several times across the course, and each time it'll make more sense."),
             takeaways([
               "You'll ship five live apps and a capstone built on your own idea.",
-              "Each module: read, answer the check, build, pass the unit test at 75%.",
+              "Each module: read, answer the check, build, pass the unit test at 80%.",
               "You need a computer, about 5 hours a week, and a paid AI coding tool.",
             ]),
           ),
-          q: { q: "What score do you need on a unit test to unlock the next module?", o: ["50%", "75%", "90%", "100%"], a: 1, w: "75% or higher unlocks the next module, and you can retake a test as many times as you need." },
+          q: { q: "What score do you need on a unit test to unlock the next module?", o: ["50%", "70%", "80%", "100%"], a: 2, w: "80% or higher unlocks the next module. After a failed attempt you review and can retake it 15 minutes later." },
         },
         {
           t: "The build loop",
