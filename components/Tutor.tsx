@@ -14,9 +14,10 @@ function Formatted({ text }: { text: string }) {
       {text.split(/\n{2,}/).map((block, i) => {
         const lines = block.split("\n");
         const isList = lines.every((l) => /^\s*([-*•]|\d+\.)\s/.test(l));
-        const inline = (s: string) => s.split(/(`[^`]+`|\*\*[^*]+\*\*)/g).map((part, j) =>
-          part.startsWith("`") && part.endsWith("`") ? <code key={j}>{part.slice(1, -1)}</code>
-            : part.startsWith("**") && part.endsWith("**") ? <b key={j}>{part.slice(2, -2)}</b> : part);
+        const inline = (s: string) => s.replace(/^#{1,6}\s+/, "").split(/(`[^`]+`|\*\*[^*]+\*\*|\*[^*\s][^*]*\*|_[^_\s][^_]*_)/g).map((part, j) =>
+          part.length > 1 && part.startsWith("`") && part.endsWith("`") ? <code key={j}>{part.slice(1, -1)}</code>
+            : part.length > 4 && part.startsWith("**") && part.endsWith("**") ? <b key={j}>{part.slice(2, -2)}</b>
+            : part.length > 2 && ((part.startsWith("*") && part.endsWith("*")) || (part.startsWith("_") && part.endsWith("_"))) ? <em key={j}>{part.slice(1, -1)}</em> : part);
         return isList
           ? <ul key={i}>{lines.map((l, j) => <li key={j}>{inline(l.replace(/^\s*([-*•]|\d+\.)\s/, ""))}</li>)}</ul>
           : <p key={i}>{lines.map((l, j) => <span key={j}>{inline(l)}{j < lines.length - 1 && <br />}</span>)}</p>;
