@@ -49,3 +49,14 @@ create policy "Read own certificate" on public.certificates for select using (au
 -- Starter tier ($20, Modules 1–2). Added Dec 2026. Safe to run more than once.
 alter table public.enrollments add column if not exists tier text check (tier in ('starter', 'full'));
 update public.enrollments set tier = 'full' where paid and tier is null;
+
+-- Support inbox log (one row per inbound email). Written only by the server. Added Dec 2026.
+create table if not exists public.support_emails (
+  id text primary key,
+  sender text,
+  subject text,
+  status text not null,
+  created_at timestamptz not null default now()
+);
+alter table public.support_emails enable row level security;
+-- No policies: only the service role (server) can read or write.
