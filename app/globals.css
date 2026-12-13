@@ -725,3 +725,13 @@ pre{background:#0f1117;border:1px solid #1f2330;border-radius:10px}
 /* Page background fills the whole screen on short pages */
 html{background:var(--bg)}
 body{min-height:100vh;min-height:100dvh}
+/* Ways to use the skill */
+.lp-ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.lp-ways>div{background:var(--card,#fff);border:1px solid var(--lp-line,#e3e5e8);border-radius:14px;padding:22px 22px 20px;position:relative;overflow:hidden}
+.lp-ways>div::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--grad)}
+.lp-ways .lp-mono{font-size:11px;letter-spacing:.08em;color:var(--mute)}
+.lp-ways h3{margin:8px 0 6px;font-size:19px;font-weight:600;letter-spacing:-.01em}
+.lp-ways p{margin:0;color:var(--mute);font-size:15px;line-height:1.55}
+@media(max-width:900px){.lp-ways{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.lp-ways{grid-template-columns:minmax(0,1fr)}}
+.lp-hero h1{max-width:17ch;font-size:clamp(44px,7vw,92px)}

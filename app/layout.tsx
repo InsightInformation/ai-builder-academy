@@ -5,7 +5,7 @@ import Tracking from "@/components/Tracking";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.aibuilderacademy.app";
 const DESC =
-  "Learn to build and launch real software with AI, starting from zero. Short plain-English lessons, step-by-step screenshots, unit tests and a verifiable certificate.";
+  "Learn to build and sell real software with AI, starting from zero. Launch apps with logins, payments and AI features in six weeks, and earn a verifiable certificate.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),

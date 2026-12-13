@@ -6,12 +6,12 @@ import { SITE } from "@/lib/config";
 
 const COPY = {
   idea: {
-    h: <>Turn your idea into <span className="lp-nowrap">real software</span></>,
-    p: "Learn to build, launch and sell software with AI, starting from zero. No coding background, no degree. Just short lessons, real projects and a method that works.",
+    h: <>Build the software<br /> people pay for</>,
+    p: "AI just turned software building into a skill anyone can learn. In six weeks you go from zero to launching real products with logins, payments and AI features, plus the playbook to sell them. Get ahead while most people are still watching."
   },
   pro: {
-    h: <>Get certified as an <span className="lp-nowrap">AI software builder</span></>,
-    p: "A structured, self-paced program that takes you from your first web page to secure, launched products. Every module is tested. Every certificate is earned.",
+    h: <>Become the <span className="lp-nowrap">AI builder</span> everyone needs</>,
+    p: "Businesses want people who can turn ideas into working software with AI. Learn the full workflow, prove it with five live projects and a verifiable certificate, and become the person your team, clients and customers come to."
   },
 };
 
@@ -33,7 +33,7 @@ export default function Hero() {
           <Link className="lp-btn lp-btn-glass" href="/learn">Try Module 0 free</Link>
         </div>
         <ul className="lp-trust">
-          <li>Self-paced, start today</li>
+          <li>Your first live page in under an hour</li>
           <li>No experience needed</li>
           <li>{SITE.refundShort}</li>
         </ul>

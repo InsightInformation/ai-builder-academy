@@ -25,6 +25,15 @@ const COMPARE: [string, string, string][] = [
   ["Proof", "Nothing to show", "5 live projects and a verifiable certificate"],
 ];
 
+const WAYS: [string, string, string][] = [
+  ["Launch your own product", "Turn an idea into an app with accounts and subscriptions. Module 7 wires up Stripe so you can charge from day one.", "YOUR PRODUCT"],
+  ["Build for local businesses", "Booking pages, client portals and automations are things small businesses pay for. You'll know how to build all three.", "CLIENT WORK"],
+  ["Freelance AI builds", "Take on build projects and deliver in days instead of months, with a portfolio of five live apps to show.", "FREELANCE"],
+  ["Get ahead at work", "Automate the busy work, build internal tools, and become the person on your team who makes AI actually useful.", "CAREER"],
+  ["Test ideas fast", "Ship a working version over a weekend and see if people want it, instead of guessing for months.", "SPEED"],
+  ["Add AI to anything", "Put AI features inside your own apps, the kind of feature people now expect and pay more for.", "AI FEATURES"],
+];
+
 const DOUBTS: [string, string][] = [
   ["“I'm not a tech person.”", "You don't need to be. Lesson one explains software in plain English, and you publish a real page in your first hour."],
   ["“I've never written code.”", "Good. You'll learn to direct AI to write it, then test and fix it. That's the skill that matters now."],
@@ -56,7 +65,7 @@ export default function Home() {
       <section className="lp-section">
         <div className="lp-wrap">
           <div className="lp-eyebrow dark">&gt; WHY NOW</div>
-          <h2 className="lp-h2">AI changed who gets to build software.<br /><span className="lp-mute">Most people haven&apos;t noticed yet.</span></h2>
+          <h2 className="lp-h2">AI changed who gets to build software.<br /><span className="lp-mute">The people who learn it now get ahead.</span></h2>
           <div className="lp-compare" role="table" aria-label="Before and after the course">
             <div className="lp-crow lp-chead" role="row">
               <div role="columnheader" />
@@ -85,7 +94,7 @@ export default function Home() {
               ["03", "An app with accounts", "Sign-up, login and a real database with private user data.", "Module 5"],
               ["04", "An app that takes payments", "Stripe checkout that unlocks paid features safely.", "Module 7"],
               ["05", "An AI-powered tool", "AI features plus automations that run while you sleep.", "Module 8"],
-              ["★", "Capstone: your idea", "A launched product with pricing and your first sign-ups.", "Module 10"],
+              ["★", "Capstone: your idea", "Your own product, live, with pricing, checkout and a plan for your first customers.", "Module 10"],
             ].map(([n, t, d, m]) => (
               <div className={`lp-project ${n === "★" ? "star" : ""}`} key={t}>
                 <span className="lp-mono">{n}</span>
@@ -102,7 +111,7 @@ export default function Home() {
         <div className="lp-wrap lp-split">
           <div className="lp-sticky">
             <div className="lp-eyebrow dark">&gt; CURRICULUM</div>
-            <h2 className="lp-h2">Eleven modules.<br /><span className="lp-mute">Idea to launch.</span></h2>
+            <h2 className="lp-h2">Eleven modules.<br /><span className="lp-mute">From idea to launched product.</span></h2>
             <p className="lp-body">Every module mixes short lessons with knowledge checks, then closes with a unit test. Score 80% to unlock the next one.</p>
             <Link className="lp-btn lp-btn-dark" href="/learn">Start Module 0 free <span aria-hidden="true">→</span></Link>
           </div>
@@ -114,6 +123,19 @@ export default function Home() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      <section className="lp-section">
+        <div className="lp-wrap">
+          <div className="lp-eyebrow dark">&gt; WHAT THIS SKILL OPENS UP</div>
+          <h2 className="lp-h2">One skill.<br /><span className="lp-mute">Many ways to get paid.</span></h2>
+          <div className="lp-ways">
+            {WAYS.map(([t, d, m]) => (
+              <div key={t}><span className="lp-mono">{m}</span><h3>{t}</h3><p>{d}</p></div>
+            ))}
+          </div>
+          <p className="lp-small" style={{ marginTop: 18 }}>Everything you build is yours to sell. Results depend on your idea, effort and market; we teach the skills and the playbook, not a guaranteed income.</p>
         </div>
       </section>
 
@@ -132,7 +154,7 @@ export default function Home() {
           <div className="lp-price">
             <div>
               <div className="lp-eyebrow dark">&gt; FOUNDING MEMBER PRICE</div>
-              <h2 className="lp-h2">Everything, one payment.</h2>
+              <h2 className="lp-h2">Everything you need to build and sell software.</h2>
               <div className="lp-amount"><s>{SITE.regularPrice}</s><b>{SITE.foundingPrice}</b><span>one time</span></div>
               <p className="lp-body">For the first {SITE.foundingSeats} students. Lifetime access, including future updates.</p>
               <div className="lp-ctas">
@@ -173,7 +195,7 @@ export default function Home() {
 
       <section className="lp-final">
         <div className="lp-wrap">
-          <h2>Your idea won&apos;t build itself.<br />Start today.</h2>
+          <h2>Six weeks from now, your idea is live.<br />Or it&apos;s still in your notes app.</h2>
           <div className="lp-ctas" style={{ justifyContent: "center" }}>
             <Link className="lp-btn lp-btn-white" href="/learn?enroll=1">Enroll for {SITE.foundingPrice} <span aria-hidden="true">→</span></Link>
             <Link className="lp-btn lp-btn-glass" href="/learn">Try Module 0 free</Link>
