@@ -9,7 +9,7 @@ import type { PublicModule } from "@/lib/types";
 import { SITE } from "@/lib/config";
 
 type Results = Record<number, { best: number; passed: boolean }>;
-type Progress = { done: Record<string, true>; ans: Record<string, number>; cur: string };
+type Progress = { done: Record<string, true>; ans: Record<string, number>; cur: string; seen?: Record<string, true> };
 type Tier = "free" | "starter" | "full";
 type Plan = "starter" | "full";
 type CourseRes = { course: PublicModule[]; enrolled: boolean; tier: Tier; admin: boolean; results: Results; certificate: { id: string } | null };
@@ -183,7 +183,8 @@ export default function CourseApp() {
 
   const go = (id: string) => {
     setMsg("");
-    setProg((p) => ({ ...p, cur: id }));
+    // "seen" records every lesson page opened (used for the refund policy's progress check).
+    setProg((p) => ({ ...p, cur: id, seen: /^m\d+c\d+p\d+$/.test(id) && unlocked(Number(id.slice(1, id.indexOf("c")))) ? { ...(p.seen || {}), [id]: true } : p.seen }));
     setTestAns({});
     setGraded(null);
     setNavOpen(false);
