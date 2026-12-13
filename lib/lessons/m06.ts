@@ -1,5 +1,5 @@
 import type { Module } from "../types";
-import { code, example, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, warn } from "../h";
+import { checklist, code, example, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, warn } from "../h";
 
 const m06: Module = {
   t: "Debugging without panic",
@@ -12,6 +12,7 @@ const m06: Module = {
           t: "Where errors show up",
           b: join(
             lead("Every app breaks. Professionals aren't people whose code never fails; they're people who know where to look. There are three places errors appear, and you'll check them in order."),
+            goals(["Check the three places errors appear, in order", "Use status codes to narrow down who's at fault", "Set up the debugging lab app"]),
             h("The three places"),
             table(
               ["Place", "How to open it", "What shows up here"],
@@ -43,18 +44,23 @@ npm run dev`, "Start the lab app"),
               ["Only looking at the page.", "A blank or frozen page almost always has a message in the console."],
               ["Ignoring the terminal.", "Server and build errors only show there."],
             ]),
+            h("Reading the browser console"),
+            p("Red lines are errors; yellow are warnings you can usually ignore for now. The most useful part is the file name and line number on the right of each error: click it to see exactly where it happened."),
+            exercise("tour the three places", ["Download and run the Module 6 debugging lab app.", "Open the browser console and find the first red error. Write down its message and file.", "Open the Network tab, trigger the broken feature, and note the status code.", "Check the terminal running <code>npm run dev</code> for a server error at the same moment."], "15 min"),
+            checklist(["You found the error in at least one of the three places", "You noted the status code of the failing request", "You can say whether it's a frontend or backend problem"]),
             takeaways([
               "Check the terminal, the console, then the Network tab.",
               "Status codes point to who's at fault.",
               "The lab app has 5 bugs. Find them all.",
             ]),
           ),
-          q: { q: "A request fails with status 403. What is the likely cause?", o: ["The server crashed while handling it", "A login or permission problem", "The page address has a typo", "The request took too long"], a: 1, w: "403 means logged in but not allowed, often a permission rule like RLS." },
+          q: { q: "Clicking Save shows nothing in the browser console, but the Network tab shows a 500. Where should you look next?", o: ["The browser console again, with warnings shown", "The server terminal or logs, since the backend crashed", "The CSS file, since the page didn't change", "The Supabase billing page for usage limits"], a: 1, w: "500 means the server failed. The detailed error is in the terminal running your app, or your host's logs once deployed." },
         },
         {
           t: "Read the error top to bottom",
           b: join(
             lead("Error messages look like gibberish at first, but they follow a pattern. Once you see it, most errors tell you exactly where the problem is."),
+            goals(["Pick out the three useful parts of any error message", "Hand an error to the AI with the context it needs", "Recognize the most common error types on sight"]),
             h("Anatomy of an error"),
             code(`TypeError: Cannot read properties of undefined (reading '1')
     at Summary (components/Summary.tsx:16:24)
@@ -88,13 +94,17 @@ Find the cause before changing code.`, "Error report prompt"),
               ],
             ),
             note("The Resources page has a full error decoder with 25 common errors and what to try first."),
+            h("The perfect error report to the AI"),
+            code("I clicked [what] on [page].\nExpected: [what should happen].\nActual: [what happened].\nError (full text):\n[paste the whole error, including file and line]\nThis started after: [the last change you made]", "Template"),
+            exercise("decode three errors", ["In the lab app, trigger bug 1 and copy the full error text.", "Underline the error type, the message and the first file/line from your own project.", "Send it to Claude Code using the template above, and ask for a diagnosis before a fix.", "Repeat for bug 2. Log both in your bug log."], "20 min"),
+            checklist(["You can find the first line that points to your own code", "Your report included what you did, expected and saw", "The AI diagnosed the cause before changing code"]),
             takeaways([
               "Errors read: type → message → file:line → stack.",
               "The first line pointing to your file is the one that matters.",
               "Give the AI the full error plus what you were doing.",
             ]),
           ),
-          q: { q: "What should you give the AI when reporting an error?", o: ["A short summary in your own words", "The full error text plus what you were doing", "Just the name of the file that failed", "A screenshot of the page with no error text"], a: 1, w: "The exact text includes the file and line, which is what the AI needs." },
+          q: { q: "An error mentions ten files, mostly inside node_modules. Which line matters most?", o: ["The very last line, because it's the most recent", "The first line that points to a file in your own project", "Any line from node_modules, since that's where it crashed", "The line with the longest file path in the list"], a: 1, w: "node_modules is other people's packages. The first line in your own code is usually where the real problem starts." },
         },
       ],
     },
@@ -105,6 +115,7 @@ Find the cause before changing code.`, "Error report prompt"),
           t: "Reproduce, isolate, fix, verify",
           b: join(
             lead("Random fixes waste hours. A four-step loop finds bugs systematically, and it works the same whether the bug is in your app or anyone else's."),
+            goals(["Debug systematically with the four-step loop", "Handle bugs that show no error message", "Keep a bug log that speeds up future fixes"]),
             steps([
               "<b>Reproduce:</b> find the exact steps that make the bug happen every time. \"Add an expense, refresh, the list is empty.\"",
               "<b>Isolate:</b> narrow it down. Which page? Which action? Frontend, backend or database? Does it happen with any data or only some?",
@@ -126,18 +137,23 @@ Find the cause before changing code.`, "Error report prompt"),
               ["Fixing before reproducing.", "If you can't make it happen on purpose, you can't confirm it's fixed."],
               ["Not re-testing other features.", "Fixes often break something nearby."],
             ]),
+            h("Isolate by halving"),
+            p("When you don't know where a bug lives, cut the problem in half: does the data reach the backend (Network tab)? If yes, the bug is after that point; if no, it's before. Each check halves the search. Five checks narrow a big app down to one spot."),
+            exercise("fix the remaining lab bugs", ["Fix lab bugs 3–5 using reproduce, isolate, fix, verify, in that order.", "For each, write the exact steps that reproduce it before asking for a fix.", "After each fix, re-run the steps and also click around nearby features.", "Add each bug, cause and fix to your bug log. Compare with the answer key afterwards."], "45 min"),
+            checklist(["Every fixed bug has written reproduction steps", "You re-tested nearby features after each fix", "Your bug log has five entries"]),
             takeaways([
               "Reproduce → isolate → fix → verify → commit.",
               "No error message? Describe behavior precisely.",
               "A bug log builds your instincts fast.",
             ]),
           ),
-          q: { q: "What is the first step of the debug loop?", o: ["Fix", "Reproduce", "Rewrite", "Ask the AI"], a: 1, w: "If you can't make the bug happen on purpose, you can't confirm it's fixed." },
+          q: { q: "A bug only happens sometimes. What should you do before asking for a fix?", o: ["Ask the AI to add error handling everywhere", "Find the exact steps that make it happen reliably", "Wait until a user reports it with more detail", "Rewrite the feature so it works differently"], a: 1, w: "If you can't reproduce it, you can't prove a fix worked. Reliable reproduction steps come first." },
         },
         {
           t: "When the AI goes in circles",
           b: join(
             lead("Sometimes the AI tries fix after fix and makes things worse. Recognizing this early, and resetting, is one of the most valuable habits you'll build."),
+            goals(["Spot the warning signs of an AI fix loop early", "Reset cleanly with Git and a fresh session", "Ask for diagnosis before more code"]),
             h("Warning signs"),
             table(
               ["Sign", "What's happening"],
@@ -162,13 +178,17 @@ List 3 possible causes, how likely each is, and a quick test to confirm each one
             p("Run the quick tests, tell it which cause was confirmed, <i>then</i> ask for the fix. This one habit saves more time than anything else in this module."),
             warn("Don't keep piling fixes on a broken state hoping the next one works. Rolling back takes seconds; untangling ten bad fixes takes hours."),
             note("Finished the lab? Compare your bug log with the instructor walkthrough video. All five bugs: broken import, crash on empty data, amount saved as text, wrong month filter, delete removing the wrong items."),
+            h("The reset prompt"),
+            code("We've tried several fixes that didn't work, so I've reverted them.\nDon't write code yet. Read the relevant files and explain:\n1. what this feature is supposed to do,\n2. where the data flows,\n3. the two most likely causes of: [the bug].\nThen propose the smallest change to test the most likely cause.", "Use after a rollback"),
+            exercise("practice a reset", ["Take any bug that needed more than two attempts.", "Run <code>git restore .</code> to drop the failed attempts.", "Exit Claude Code and start a fresh session.", "Send the reset prompt and compare how direct the new answer is."], "15 min"),
+            checklist(["You recognize the warning signs listed above", "You've done at least one clean rollback", "The fresh session diagnosed before changing code"]),
             takeaways([
               "Two failed fixes = stop and reset.",
               "Roll back, fresh session, smaller task, diagnosis first.",
               "Diagnosis before code breaks the loop.",
             ]),
           ),
-          q: { q: "The AI has made three failed fixes in a row. Best next move?", o: ["Ask for a fourth fix and tell the AI to try much harder this time", "Roll back and ask for a diagnosis before any code changes", "Switch to a different AI tool and paste the same request in", "Hide the error message so users don't see it while you wait"], a: 1, w: "A clean slate plus diagnosis breaks the loop of guessing." },
+          q: { q: "Each new AI fix breaks something that worked before. What's happening, and what's the move?", o: ["The app is too big; split it into two separate apps", "Fixes are stacking up; roll back, start fresh, ask for a diagnosis", "The AI is right but needs more attempts to finish", "The bug is in Node.js itself; reinstall Node"], a: 1, w: "Layered fixes on a wrong theory make things worse. A clean rollback and a fresh diagnosis break the loop." },
         },
       ],
     },
@@ -178,10 +198,12 @@ List 3 possible causes, how likely each is, and a quick test to confirm each one
     { q: "A 500 status code means:", o: ["The request was wrong", "The server crashed or errored", "Success", "Not logged in"], a: 1 },
     { q: "In an error message, the file and line number tell you:", o: ["Where the problem happened", "When the code was last changed", "Which commit caused the bug", "How serious the problem is"], a: 0 },
     { q: "'Cannot read properties of undefined' often means:", o: ["Data had not loaded or didn't exist yet", "The browser is out of memory and must restart", "A font or image file failed to download", "The internet connection dropped for a moment"], a: 0 },
+    { q: "What is the first step of the debug loop?", o: ["Fix", "Reproduce", "Rewrite", "Ask the AI"], a: 1 },
     { q: "What does 'isolate' mean in the debug loop?", o: ["Narrow down which part causes the bug", "Copy the project into a separate folder", "Turn off other apps while you debug", "Ask the AI to rewrite the broken file"], a: 0 },
     { q: "A bug shows no error message. How should you report it?", o: ["Tell the AI the feature is broken and ask it to fix it", "Describe the exact steps, expected and actual behavior", "Paste the whole project and ask the AI to find bugs", "Wait until an error message appears, then report it"], a: 1 },
     { q: "Which is a sign the AI is going in circles?", o: ["The same error keeps returning", "It asks a clarifying question", "It changes several files at once", "It writes a long explanation"], a: 0 },
     { q: "What does 'verify' check besides the bug being gone?", o: ["That nothing else broke", "That the code got shorter", "That the AI agrees it's fixed", "That the commit message is clear"], a: 0 },
+    { q: "The Network tab shows the save request never left the browser. Where is the bug?", o: ["In the frontend, before the request is sent", "In the database's security rules", "In the server's environment variables", "In the hosting provider's network"], a: 0 },
   ],
 };
 

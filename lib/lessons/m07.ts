@@ -1,5 +1,5 @@
 import type { Module } from "../types";
-import { code, example, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, warn } from "../h";
+import { checklist, code, example, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, warn } from "../h";
 
 const m07: Module = {
   t: "Payments and going live",
@@ -12,6 +12,7 @@ const m07: Module = {
           t: "How online payments work",
           b: join(
             lead("Taking payments sounds scary, but Stripe does the hard and risky parts. You never touch card numbers. Your job is to send customers to Stripe and react when Stripe says a payment succeeded."),
+            goals(["Explain the four pieces of a Stripe payment", "Follow a payment from Buy button to unlocked access", "Know why only the webhook can unlock paid features"]),
             h("The four pieces"),
             table(
               ["Piece", "What it is", "Example"],
@@ -35,18 +36,23 @@ const m07: Module = {
             p("Never unlock paid features just because the customer landed on your \"thank you\" page. Anyone can type that URL into their browser. Unlock <b>only</b> when your backend receives and verifies the webhook. That's Stripe's signed confirmation that money actually moved."),
             warn("\"Unlocks on the thank-you page\" is the most common payment bug in beginner apps, and it means anyone can get your product free."),
             example("This academy works exactly this way: clicking Enroll creates a Checkout session, and a verified webhook marks your account as enrolled."),
+            h("Why the success page can't be trusted"),
+            p("After paying, Stripe sends the customer to your success URL. But anyone can type that URL into their browser without paying. The <b>webhook</b> is different: it's a signed message from Stripe's servers to yours, and your backend verifies the signature. Only a verified webhook proves a payment happened."),
+            exercise("map your payment flow", ["Draw the flow for your Project 3 app: Buy button → Checkout → payment → webhook → unlock.", "Mark which steps run in the browser and which on your server.", "Circle the single step that's allowed to mark a customer as paid.", "Write one sentence: what would go wrong if the success page unlocked access?"], "10 min"),
+            checklist(["Your diagram shows the webhook as the only unlock", "You know which steps run on the server", "You can explain the success-page risk in one sentence"]),
             takeaways([
               "Product, price, checkout, webhook.",
               "Stripe handles cards; you never see card numbers.",
               "Unlock only on a verified webhook, never on a page visit.",
             ]),
           ),
-          q: { q: "When should your app unlock a paid feature?", o: ["When the user reaches the thank-you page", "When your backend receives Stripe's verified payment webhook", "When the user clicks the Buy button on your pricing page", "When the Stripe checkout page finishes loading for the user"], a: 1, w: "Pages can be visited by anyone. The webhook is Stripe's verified confirmation." },
+          q: { q: "A customer visits your thank-you page URL directly without paying. What should happen?", o: ["Their account unlocks, since they reached the thank-you page", "Nothing unlocks, because only a verified webhook marks them paid", "Stripe automatically charges their saved card", "They're shown an error and banned from the site"], a: 1, w: "The thank-you page is just a page. Only the signed webhook from Stripe proves payment." },
         },
         {
           t: "Build it in test mode",
           b: join(
             lead("Stripe gives you a sandbox (test mode) with fake money and test cards. You'll build and test the full payment flow there before a single real dollar moves."),
+            goals(["Create a product and price in Stripe's sandbox", "Build checkout and a verified webhook", "Test the full flow with test cards and the Stripe CLI"]),
             h("Step 1: Create a product"),
             steps([
               "In Stripe, make sure you're in the <b>sandbox</b> (banner at the top).",
@@ -86,13 +92,18 @@ stripe listen --forward-to localhost:3000/api/stripe-webhook`, "Stripe CLI"),
             ]),
             tip("Only switch to live keys after every step passes in the sandbox. Then buy once yourself with a real card and refund it."),
             note("Reference code for this project (starter and finished) is on the Resources page: <b>Project 3: Stripe deposits</b>."),
+            h("Test cards worth knowing"),
+            table(["Card number", "What it simulates"], [["4242 4242 4242 4242", "A successful payment"], ["4000 0000 0000 9995", "Declined: insufficient funds"], ["4000 0025 0000 3155", "Requires extra authentication (3D Secure)"]]),
+            p("Use any future expiry date, any 3-digit CVC and any ZIP code."),
+            exercise("run the full test flow", ["Build checkout and the webhook from this lesson.", "Run <code>stripe listen</code> and pay with 4242 4242 4242 4242. Confirm access unlocks.", "Pay with the declined card. Confirm nothing unlocks and the customer sees a clear message.", "Check the Stripe dashboard shows both attempts."], "45 min"),
+            checklist(["A successful test payment unlocks access", "A declined card unlocks nothing", "The webhook signature is verified in your code"]),
             takeaways([
               "Build everything in Stripe's sandbox first.",
               "The Stripe CLI forwards webhooks to localhost.",
               "Test card 4242 4242 4242 4242; check the database flag flips.",
             ]),
           ),
-          q: { q: "What should you use to test payments?", o: ["Your own real card, then refund yourself", "Stripe's sandbox and its published test card", "A friend's card with a small real charge", "Live mode with the price set to one cent"], a: 1, w: "The sandbox lets you run the full flow with fake money." },
+          q: { q: "Your test payment succeeds in Stripe, but the app never unlocks locally. What's the most likely cause?", o: ["The test card number was typed incorrectly", "Webhooks aren't reaching localhost; stripe listen isn't running", "Stripe doesn't allow payments under $1 in test mode", "Your browser blocked the success page from loading"], a: 1, w: "Stripe can't reach your computer directly. The Stripe CLI's stripe listen forwards webhooks to localhost." },
         },
       ],
     },
@@ -103,6 +114,7 @@ stripe listen --forward-to localhost:3000/api/stripe-webhook`, "Stripe CLI"),
           t: "Environment variables",
           b: join(
             lead("Your app now has keys that can charge cards and read your whole database. Where you keep them is the difference between a safe app and a disaster."),
+            goals(["Keep keys out of code using environment variables", "Tell public variables from secret ones", "Redeploy correctly after changing variables"]),
             h("Where keys live"),
             table(
               ["Where", "How", "Committed to Git?"],
@@ -138,18 +150,23 @@ stripe listen --forward-to localhost:3000/api/stripe-webhook`, "Stripe CLI"),
               ["Pasting keys in a chat or screenshot.", "Treat secret keys like your bank password."],
               ["Forgetting to redeploy.", "New variables don't apply until the next build."],
             ]),
+            h("The NEXT_PUBLIC_ trap"),
+            p("In Next.js, any variable starting with <code>NEXT_PUBLIC_</code> is copied into the code every visitor downloads. That's correct for publishable keys and your site URL, and a disaster for anything secret. Before adding a variable, ask: <i>would I be fine if a stranger saw this?</i> If not, it must not start with NEXT_PUBLIC_."),
+            exercise("audit your variables", ["List every variable in your Vercel project.", "Mark each as public or secret using the table in this lesson.", "Confirm no secret one starts with <code>NEXT_PUBLIC_</code>.", "Change one harmless value, redeploy, and confirm the live site picked it up."], "15 min"),
+            checklist(["No secret variable starts with NEXT_PUBLIC_", "Every variable exists in Vercel, not just locally", "You redeployed after changing a variable"]),
             takeaways([
               "Keys live in .env.local and Vercel, never in Git.",
               "NEXT_PUBLIC_ = public. Secrets never get that prefix.",
               "Leaked key: revoke, replace, redeploy.",
             ]),
           ),
-          q: { q: "A secret key was pushed to a public GitHub repo. What must you do?", o: ["Delete the commit and move on", "Revoke the key and create a new one", "Make the repo private only", "Rename the key in your code"], a: 1, w: "Assume any exposed key is compromised. Only revoking it makes it useless." },
+          q: { q: "You added STRIPE_SECRET_KEY in Vercel but checkout still says \"Payments are not set up\". What did you probably forget?", o: ["To restart your computer after saving", "To redeploy so the new variable takes effect", "To also paste the key into the frontend code", "To make the GitHub repository public"], a: 1, w: "Running deployments keep the old variables. A redeploy picks up the new ones." },
         },
         {
           t: "Watch your live app",
           b: join(
             lead("Once real people use your app, you need to know when something breaks before they tell you. Or before they quietly leave."),
+            goals(["Set up analytics, error tracking and uptime monitoring", "Make sure alerts actually reach you", "Run a 10-minute weekly health check"]),
             table(
               ["Need", "Tool type", "Free options"],
               [
@@ -176,13 +193,15 @@ stripe listen --forward-to localhost:3000/api/stripe-webhook`, "Stripe CLI"),
               ["Waiting for users to report problems.", "Most people hit a bug and leave without a word. Your monitors are their voice."],
               ["Turning on every alert at once.", "Too many emails and you'll start ignoring all of them. Start with uptime and errors."],
             ]),
+            exercise("switch on monitoring", ["Enable your host's analytics.", "Create a free uptime monitor for your home page with email alerts.", "Ask Claude Code to add error tracking with keys in environment variables.", "Trigger a test alert and confirm it arrives on your phone."], "20 min"),
+            checklist(["Analytics shows today's visits", "An uptime monitor checks your site every few minutes", "A test alert reached you"]),
             takeaways([
               "Analytics, error tracking and uptime monitoring are all free to start.",
               "Test that alerts actually reach you.",
               "Check dashboards weekly.",
             ]),
           ),
-          q: { q: "What tells you the site is down before users complain?", o: ["An uptime monitor", "Your Git history", "The Vercel build log", "A weekly manual check"], a: 0, w: "Uptime monitors check your site every few minutes and alert you." },
+          q: { q: "Your checkout broke on Friday night. With monitoring set up, when should you find out?", o: ["When a customer emails you on Monday", "Within minutes, from an error or uptime alert", "At the end of the month, from the Stripe report", "Never, because broken checkouts fix themselves"], a: 1, w: "Monitoring exists so you hear about problems in minutes, not when customers have already left." },
         },
       ],
     },
@@ -195,7 +214,9 @@ stripe listen --forward-to localhost:3000/api/stripe-webhook`, "Stripe CLI"),
     { q: "Do you ever handle raw card numbers in your app?", o: ["No, Stripe handles them", "Yes, saved in your database", "Yes, but only encrypted", "Only for returning customers"], a: 0 },
     { q: "You added an environment variable on Vercel. What next?", o: ["Redeploy", "Wait an hour", "Commit it to GitHub", "Restart your computer"], a: 0 },
     { q: "Why is a thank-you page not proof of payment?", o: ["Anyone can visit the URL", "It loads before Stripe is done", "Stripe hides it after a day", "It doesn't show the price"], a: 0 },
+    { q: "Which test card simulates a declined payment?", o: ["4242 4242 4242 4242", "4000 0000 0000 9995", "Any card with CVC 000", "Any card expiring this month"], a: 1 },
     { q: "When do you switch to live Stripe keys?", o: ["After every step passes in the sandbox", "As soon as you've created your product in Stripe", "Before you start writing any payment code", "Right after your first visitor signs up"], a: 0 },
+    { q: "What tells you the site is down before users complain?", o: ["An uptime monitor", "Your Git history", "The Vercel build log", "A weekly manual check"], a: 0 },
   ],
 };
 
