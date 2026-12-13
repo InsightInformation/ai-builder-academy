@@ -7,7 +7,7 @@ import { api, sb } from "@/lib/client";
 
 type Stats = {
   students: number; enrolled: number; certificates: number; conversion: number;
-  revenue: { amount: number; currency: string; payments: number } | null;
+  revenue: { amount: number; refunded: number; currency: string; payments: number } | null;
   modules: { module: number; title: string; takers: number; passed: number; attempts: number; avgBest: number }[];
   recent: { email: string; created: string; provider: string; paid: boolean }[];
 };
@@ -37,7 +37,7 @@ export default function Admin() {
               <div><span>Students</span><b>{s.students}</b></div>
               <div><span>Enrolled (paid)</span><b>{s.enrolled}</b></div>
               <div><span>Free → paid</span><b>{s.conversion}%</b></div>
-              <div><span>Revenue (last 100 payments)</span><b>{s.revenue ? money(s.revenue.amount, s.revenue.currency) : "—"}</b></div>
+              <div><span>Net revenue (last 100 payments)</span><b>{s.revenue ? money(s.revenue.amount, s.revenue.currency) : "—"}</b>{s.revenue && s.revenue.refunded > 0 && <span>{money(s.revenue.refunded, s.revenue.currency)} refunded</span>}</div>
               <div><span>Certificates issued</span><b>{s.certificates}</b></div>
             </div>
             <h2 style={{ fontSize: 22, marginTop: 30 }}>Unit tests</h2>

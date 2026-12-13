@@ -24,13 +24,21 @@ export async function GET(req: Request) {
     return { module: i, title: m.t, takers: r.length, passed, attempts, avgBest: avg };
   });
 
-  let revenue: { amount: number; currency: string; payments: number } | null = null;
+  let revenue: { amount: number; refunded: number; currency: string; payments: number } | null = null;
   if (process.env.STRIPE_SECRET_KEY) {
     try {
       const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
-      const list = await stripe.paymentIntents.list({ limit: 100 });
-      const ok = list.data.filter((p) => p.status === "succeeded");
-      revenue = { amount: ok.reduce((n, p) => n + p.amount_received, 0) / 100, currency: (ok[0]?.currency ?? "usd").toUpperCase(), payments: ok.length };
+      // Net revenue: paid charges minus refunds.
+      const list = await stripe.charges.list({ limit: 100 });
+      const ok = list.data.filter((c) => c.status === "succeeded" && c.paid);
+      const net = ok.reduce((n, c) => n + (c.amount_captured - c.amount_refunded), 0);
+      const refunded = ok.reduce((n, c) => n + c.amount_refunded, 0);
+      revenue = {
+        amount: net / 100,
+        refunded: refunded / 100,
+        currency: (ok[0]?.currency ?? "usd").toUpperCase(),
+        payments: ok.filter((c) => !c.refunded).length,
+      };
     } catch {
       revenue = null;
     }
