@@ -1,10 +1,10 @@
+import LogoMark from "@/components/LogoMark";
+
 export default function Certificate({ name, date, id }: { name: string; date?: string; id: string }) {
   const d = date ? new Date(date + "T12:00:00").toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }) : "Date of completion";
   return (
     <div className="cert">
-      <div className="seal">
-        <svg width="34" height="34" viewBox="0 0 16 16"><path d="M3 13 L8 3 L13 13 L8 10Z" fill="#fff" /></svg>
-      </div>
+      <div className="seal"><LogoMark size={72} /></div>
       <div className="org">AI BUILDER ACADEMY</div>
       <h2>Certificate of Completion</h2>
       <div>This certifies that</div>

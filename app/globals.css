@@ -499,3 +499,5 @@ p code,li code,td code{background:var(--soft);padding:1px 5px;border-radius:4px}
 .btn.red{background:#0c0d10;border-color:#0c0d10;color:#fff}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.red{background:#f2f3f5;border-color:#f2f3f5;color:#0c0d10}}
 :root[data-theme=dark] .btn.red{background:#f2f3f5;border-color:#f2f3f5;color:#0c0d10}
+.brand svg{flex:none;display:block}
+.cert .seal{background:none;width:auto;height:auto}

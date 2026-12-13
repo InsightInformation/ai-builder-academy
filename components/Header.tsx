@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { sb } from "@/lib/client";
+import LogoMark from "@/components/LogoMark";
 
 export default function Header({ pct }: { pct?: number }) {
   const [signedIn, setSignedIn] = useState(false);
@@ -17,9 +18,7 @@ export default function Header({ pct }: { pct?: number }) {
     <header className="top">
       <div className="wrap">
         <Link className="brand" href="/">
-          <span className="mark">
-            <svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 13 L8 3 L13 13 L8 10Z" fill="#fff" /></svg>
-          </span>
+          <LogoMark size={34} />
           <span>
             AI Builder Academy
             <small style={{ display: "block", font: "500 12px Geist,sans-serif", color: "var(--mute)" }}>Turn your idea into real software</small>
