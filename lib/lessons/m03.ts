@@ -114,7 +114,7 @@ you used a new chart library without asking.`, "Prompt to add a rule"),
 Plan the build as a numbered list of small tasks.
 Each task should be testable in about 5 minutes.
 Don't write any code yet.`, "Planning prompt"),
-            shot("Claude Code replying with a numbered task list"),
+            img("m04-plan.png", "A real planning reply: numbered tasks small enough to test in minutes, each with its own check. This one is for Project 1, which you build in Module 4."),
             p("Read the list. Reorder or cut tasks if needed. Then work through it <b>one task at a time</b>."),
             h("The task rhythm"),
             steps([

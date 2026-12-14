@@ -174,7 +174,7 @@ Find the cause before changing code.`, "Error report prompt"),
             code(`Don't change any code yet.
 Here's the bug: [steps, expected, actual, full error].
 List 3 possible causes, how likely each is, and a quick test to confirm each one.`, "Diagnosis-first prompt"),
-            shot("Claude listing three possible causes with a test for each"),
+            img("m06-three-causes.png", "A diagnosis-first reply: three ranked causes, each with a quick test and what would confirm it. No code was changed."),
             p("Run the quick tests, tell it which cause was confirmed, <i>then</i> ask for the fix. This one habit saves more time than anything else in this module."),
             warn("Don't keep piling fixes on a broken state hoping the next one works. Rolling back takes seconds; untangling ten bad fixes takes hours."),
             note("Finished the lab? Compare your bug log with the answer key. All five bugs: broken import, crash on empty data, amount saved as text, wrong month filter, delete removing the wrong items."),

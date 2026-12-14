@@ -41,7 +41,7 @@ git add -A && git commit -m "Start"`, "Create the project"),
             code(`Read SPEC.md and CLAUDE.md.
 Plan the build as a numbered list of small tasks, each testable in 5 minutes.
 Don't write code yet.`, "Planning prompt"),
-            shot("Claude Code's numbered plan for the budget tracker"),
+            img("m04-plan.png", "Claude Code's plan for the budget tracker: small numbered tasks, each with a quick test, and nothing built yet. Yours will differ in the details."),
             p("Review the plan. A good one for the budget tracker looks roughly like: 1) layout and page title, 2) add-transaction form, 3) save to browser storage, 4) list of transactions, 5) monthly summary, 6) category bars, 7) delete, 8) month picker, 9) phone layout and polish."),
             tip("If the plan has more than 12 tasks or includes things from \"Out of scope\", tell it to trim the plan to match the spec."),
             h("A good first tool passes three tests"),
@@ -66,7 +66,7 @@ Don't write code yet.`, "Planning prompt"),
             code(`npm run dev`, "Start the app locally"),
             teen("Run <code>npm run dev</code> in VS Code's terminal (<b>Terminal → New Terminal</b>) and keep Copilot Chat open in the side panel. Same loop, one window."),
             p("Open <b>http://localhost:3000</b> in your browser. Leave this running; the page updates automatically as files change."),
-            shot("Two terminal tabs: Claude Code in one, npm run dev in the other"),
+            img("m04-two-tabs.png", "Two tabs, one project: Claude Code works in tab 1 while npm run dev keeps the app live in tab 2. Refresh the browser after each change."),
             h("The loop for each task"),
             steps([
               "Tell Claude Code: <i>\"Do task 1 only.\"</i>",
