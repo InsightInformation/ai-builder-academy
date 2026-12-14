@@ -13,14 +13,14 @@ export default async function Gift({ searchParams }: { searchParams: Promise<{ s
   const { sent } = await searchParams;
   if (sent)
     return (
-      <Legal title="Your gift is on its way">
+      <Legal dated={false} title="Your gift is on its way">
         <p>Thank you. Check your email in the next few minutes: we&apos;ve sent you a gift code and a link you can forward or print. The receipt from Stripe arrives separately.</p>
         <p>Didn&apos;t get it? Check spam, or email <strong>{SITE.contactEmail}</strong> and we&apos;ll resend it.</p>
         <p><Link href="/">Back to the homepage</Link></p>
       </Legal>
     );
   return (
-    <Legal title="Give AI Builder Academy as a gift">
+    <Legal dated={false} title="Give AI Builder Academy as a gift">
       <p>
         Know someone with app ideas, or someone who wants a real skill for the new year? Give them the full academy: everything they need to build and
         launch real software with AI, starting from zero.

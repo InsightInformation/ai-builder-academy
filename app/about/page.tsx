@@ -11,7 +11,7 @@ export const metadata = {
 
 export default function About() {
   return (
-    <Legal title="About AI Builder Academy">
+    <Legal dated={false} title="About AI Builder Academy">
       <p>
         {SITE.name} is an independent, self-paced online course that teaches you to build and launch real software with AI, starting from
         zero. You learn to describe what you want, have AI write the code, then test it, fix it and put it online.
