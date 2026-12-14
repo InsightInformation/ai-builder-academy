@@ -36,6 +36,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           "@context": "https://schema.org",
           "@type": "Organization",
           name: "AI Builder Academy",
+          alternateName: "aibuilderacademy.app",
+          description: "An independent, self-paced online course that teaches beginners to build and launch real software with AI coding tools.",
           url: SITE,
           logo: `${SITE}/aiba-logo-512.png`,
           email: "hello@aibuilderacademy.app",

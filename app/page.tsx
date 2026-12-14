@@ -5,6 +5,8 @@ import Hero from "@/components/Hero";
 import Certificate from "@/components/Certificate";
 import Footer from "@/components/Footer";
 import Faq from "@/components/Faq";
+import { QA } from "@/lib/faq";
+import { PROOF } from "@/lib/proof";
 import StickyCta from "@/components/StickyCta";
 import M from "@/lib/content";
 import { SITE } from "@/lib/config";
@@ -50,12 +52,22 @@ export default function Home() {
         "@type": "Course",
         name: "AI Builder Academy",
         description: "Learn to build and launch real software with AI, step by step. 11 modules from your first live page to a launched product. No coding background needed.",
-        provider: { "@type": "Organization", name: "AI Builder Academy", sameAs: "https://www.aibuilderacademy.app" },
+        url: "https://www.aibuilderacademy.app",
+        inLanguage: "en",
+        educationalLevel: "Beginner",
+        teaches: ["Building web apps with AI coding tools", "Deploying websites and apps", "Databases and user accounts", "Taking payments with Stripe", "App security basics"],
+        provider: { "@type": "Organization", name: "AI Builder Academy", url: "https://www.aibuilderacademy.app" },
         offers: [
+          { "@type": "Offer", category: "Free", price: 0, priceCurrency: "USD", name: "Module 0 (free preview)", url: "https://www.aibuilderacademy.app/start" },
           { "@type": "Offer", category: "Paid", price: 20, priceCurrency: "USD", name: "Starter (Modules 1-2)" },
           { "@type": "Offer", category: "Paid", price: 97, priceCurrency: "USD", name: "Full academy" },
         ],
         hasCourseInstance: { "@type": "CourseInstance", courseMode: "Online", courseWorkload: "PT30H" },
+      }} />
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: QA.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
       }} />
 
     <div className="lp">
@@ -160,6 +172,22 @@ export default function Home() {
           <h2 className="lp-h2">If you can write a clear email,<br /><span className="lp-mute">you can learn to build with AI.</span></h2>
           <div className="lp-doubts">
             {DOUBTS.map(([q, a]) => <div key={q}><h3>{q}</h3><p>{a}</p></div>)}
+          </div>
+        </div>
+      </section>
+
+      <section className="lp-section">
+        <div className="lp-wrap">
+          <div className="lp-eyebrow dark">&gt; WHO BUILT THIS</div>
+          <h2 className="lp-h2">Taught by someone who ships.<br /><span className="lp-mute">These are live products, built with AI.</span></h2>
+          <p className="lp-body">The method in this course is the one used to build each of these. You learn the same steps, in the same order.</p>
+          <div className="lp-proof" role="list">
+            {PROOF.map((x) => (
+              <figure key={x.name} role="listitem">
+                <img src={x.img} alt={`Screenshot of ${x.name}`} loading="lazy" />
+                <figcaption><b>{x.name}</b><span>{x.what}</span></figcaption>
+              </figure>
+            ))}
           </div>
         </div>
       </section>

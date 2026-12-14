@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Legal from "@/components/Legal";
 import { SITE } from "@/lib/config";
+import { PROOF } from "@/lib/proof";
 
 export const metadata = {
   title: "About AI Builder Academy: is it legit?",
@@ -20,12 +21,23 @@ export default function About() {
       <h2>Is AI Builder Academy legit?</h2>
       <p>Here is everything you can check yourself before paying anything:</p>
       <ul>
-        <li><strong>Try it free.</strong> Module 0 is free with an account. You publish a real web page in under an hour, so you can judge the teaching before you buy.</li>
+        <li><strong>Try it free.</strong> Module 0 is free, and you can start it without an account. You publish a real web page in under an hour, so you can judge the teaching before you buy.</li>
         <li><strong>See exactly what&apos;s inside.</strong> The full curriculum, all 11 modules, is listed on the <Link href="/#curriculum">homepage</Link>.</li>
         <li><strong>Secure checkout.</strong> Payments run through Stripe. We never see or store your card number.</li>
         <li><strong>A clear refund policy.</strong> Full refund within {SITE.refundDays} days if you&apos;ve completed less than {SITE.refundMaxPct}% of the course. <Link href="/refunds">Read the policy</Link>.</li>
-        <li><strong>Real support.</strong> Email {SITE.contactEmail} and you get a reply, usually within minutes.</li>
+        <li><strong>Real support.</strong> Email {SITE.contactEmail} and a real person replies.</li>
         <li><strong>Verifiable certificates.</strong> Every certificate has a unique ID and its own public verification link, so anyone can confirm it&apos;s real.</li>
+      </ul>
+
+      <h2>Who built it</h2>
+      <p>
+        {SITE.name} is run by an independent founder who builds software with AI. The course teaches the same method used to build these live
+        products:
+      </p>
+      <ul>
+        {PROOF.map((x) => (
+          <li key={x.name}><strong>{x.name}</strong>: {x.what.toLowerCase()}.</li>
+        ))}
       </ul>
 
       <h2>What you get</h2>

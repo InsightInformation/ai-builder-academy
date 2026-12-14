@@ -11,15 +11,15 @@ export const metadata: Metadata = {
   alternates: { canonical: "/start" },
 };
 
-const GO = "/learn?start=1&utm_source=poster&utm_medium=qr";
+import { PROOF } from "@/lib/proof";
 
-const PROOF = [
-  { img: "/proof/terravo.jpg", name: "Terravo", what: "AI record summaries for law firms" },
-  { img: "/proof/referral.jpg", name: "ReferralMade", what: "Attorney referral network" },
-  { img: "/proof/sixmin.jpg", name: "Six Minute Supply", what: "Online stores for wrestling teams" },
-];
+const BASE = "/learn?start=1&utm_source=poster&utm_medium=qr";
 
-export default function Start() {
+
+export default async function Start({ searchParams }: { searchParams: Promise<{ p?: string }> }) {
+  // Each poster's QR code adds ?p=<poster>; pass it on so analytics show which poster brought the visitor.
+  const p = (await searchParams).p;
+  const GO = p && /^[a-z0-9-]{1,24}$/.test(p) ? `${BASE}&utm_content=${p}` : BASE;
   return (
     <main className="stpage">
       <section className="st-hero">

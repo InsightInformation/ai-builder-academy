@@ -854,3 +854,9 @@ body{min-height:100vh;min-height:100dvh}
 @media(min-width:760px){.st-proof{flex-wrap:wrap;overflow:visible;margin:0;padding:0}.st-proof figure{flex:1 1 100%}}
 /* Walkthrough videos */
 .clip{margin:18px 0 24px}.clip video{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;background:#0e0f13;border:1px solid var(--line)}.clip figcaption{margin-top:8px}
+/* Homepage: live products built with AI */
+.lp-proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.lp-proof figure{margin:0;border:1px solid var(--lp-line);border-radius:14px;overflow:hidden;background:var(--lp-soft)}
+.lp-proof img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left;border-bottom:1px solid var(--lp-line)}
+.lp-proof figcaption{padding:12px 14px;display:flex;flex-direction:column;gap:2px}.lp-proof figcaption span{color:var(--lp-mute);font-size:14px}
+@media(max-width:760px){.lp-proof{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.lp-proof figure{scroll-snap-align:start}}

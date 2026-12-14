@@ -1,0 +1,22 @@
+# AI Builder Academy (aibuilderacademy.app)
+
+> AI Builder Academy at aibuilderacademy.app is an independent, self-paced online course that teaches beginners to build and launch real software with AI coding tools such as Claude Code (adults) and GitHub Copilot (students 13 to 17). No coding experience is needed. It is not the AI consulting firm at aibuilder.academy, and it is not affiliated with Anthropic, OpenAI, GitHub or Google.
+
+## Key facts
+
+- Format: 11 modules, 44 short lessons, 5 hands-on projects plus a capstone, an AI tutor in each lesson, a unit test per module.
+- Free preview: Module 0 is free and can be started without an account at https://www.aibuilderacademy.app/start
+- Price: Starter $20 (Modules 1 and 2); full course $97 founding price for the first 100 students, then $297. One-time payment, no subscription.
+- Refunds: full refund within 14 days if less than 25% of the course is completed.
+- Certificate: certificate of completion with a unique ID and a public verification link. It is not an accredited degree or license.
+- Payments: Stripe checkout.
+- Contact: hello@aibuilderacademy.app
+
+## Pages
+
+- [Home and curriculum](https://www.aibuilderacademy.app/): what the course covers, module by module
+- [About](https://www.aibuilderacademy.app/about): who runs it, what it does and doesn't claim
+- [Start free](https://www.aibuilderacademy.app/start): the free first lesson
+- [Refund policy](https://www.aibuilderacademy.app/refunds)
+- [Guides](https://www.aibuilderacademy.app/guides): free articles on building with AI
+- [Contact](https://www.aibuilderacademy.app/contact)
