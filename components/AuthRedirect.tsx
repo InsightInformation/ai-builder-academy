@@ -17,7 +17,7 @@ export default function AuthRedirect() {
       client.auth.getSession().then(({ data }) => {
         if (data.session) {
           history.replaceState(null, "", window.location.pathname);
-          if (path !== "/learn") router.replace("/learn");
+          if (path !== "/learn" && path !== "/teacher") router.replace("/learn");
         }
       });
     }

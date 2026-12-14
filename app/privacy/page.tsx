@@ -31,6 +31,7 @@ export default function Privacy() {
 
       <h2>Students under 18</h2>
       <p>The course is for ages 13 and up; we do not knowingly collect information from children under 13. Students aged 13 to 17 need permission from a parent, guardian or their school. The first time you open the AI tutor, it asks your age group so it can apply extra safety rules for students under 18 and point them to the right tools. Parents, guardians and schools can ask us to see or delete a student&apos;s data at {SITE.contactEmail}.</p>
+      <p>If you join through a school or teacher&apos;s class code, that teacher can see your name, email and course progress (lessons completed, unit test results and certificate) on their teacher dashboard.</p>
 
       <h2>Your choices</h2>
       <p>You can ask us to see, correct or delete your data at any time by emailing {SITE.contactEmail}. Deleting your account removes your progress and certificate.</p>

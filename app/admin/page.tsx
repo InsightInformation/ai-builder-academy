@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import Header from "@/components/Header";
 import { api, sb } from "@/lib/client";
 import AdminSchools from "@/components/AdminSchools";
+import AdminFlags from "@/components/AdminFlags";
+import AdminInvoices from "@/components/AdminInvoices";
 
 type Stats = {
   students: number; enrolled: number; certificates: number; conversion: number;
@@ -65,6 +67,8 @@ export default function Admin() {
             )}
             <p className="small">Pay commissions monthly by PayPal once they are past the 14-day refund window, then click Mark paid.</p>
             <AdminSchools />
+            <AdminInvoices />
+            <AdminFlags />
             <h2 style={{ fontSize: 22, marginTop: 30 }}>Newest students</h2>
             <div className="tw"><table className="restable">
               <thead><tr><th>Email</th><th>Joined</th><th>Signed in with</th><th>Paid</th></tr></thead>

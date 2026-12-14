@@ -217,7 +217,7 @@ export default function CourseApp() {
           <span className="small">{SITE.refundShort}.</span>
         </div>
       </div>
-      <p className="small" style={{ marginTop: 12 }}>Have a class code from your teacher? <a href="/join">Enter it here</a>.</p>
+      <p className="small" style={{ marginTop: 12 }}>Have a class code from your teacher? <a href="/join">Enter it here</a>. Under 18? A parent or guardian can <a href="/gift?for=teen">buy it for you as a gift</a>.</p>
     </div>
   );
 

@@ -3,10 +3,11 @@ import Stripe from "stripe";
 import { Resend } from "resend";
 import { admin } from "@/lib/server";
 import { findGift, issueGift } from "@/lib/gift";
+import { fulfillSchoolInvoice } from "@/lib/schoolcode";
 import { SITE } from "@/lib/config";
 
 // Stripe calls this after payment events. Only a verified webhook can unlock (or re-lock) the course.
-// Events to send from Stripe: checkout.session.completed, checkout.session.async_payment_succeeded, charge.refunded
+// Events to send from Stripe: checkout.session.completed, checkout.session.async_payment_succeeded, charge.refunded, invoice.paid
 export async function POST(req: Request) {
   const key = process.env.STRIPE_SECRET_KEY;
   const secret = process.env.STRIPE_WEBHOOK_SECRET;
@@ -54,6 +55,17 @@ export async function POST(req: Request) {
       }
       if (error) return NextResponse.json({ error: "Could not save enrollment" }, { status: 500 }); // Stripe retries
       await recordReferral(db, s);
+    }
+  }
+
+  // A school paid its invoice: create the class code and email it to the teacher.
+  if (event.type === "invoice.paid") {
+    const inv = event.data.object as Stripe.Invoice;
+    if (inv.metadata?.kind === "school" && inv.id) {
+      try { await fulfillSchoolInvoice(inv.id); } catch (e) {
+        console.error("school invoice not fulfilled:", (e as Error).message);
+        return NextResponse.json({ error: "Could not create class code" }, { status: 500 }); // Stripe retries
+      }
     }
   }
 

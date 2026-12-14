@@ -16,4 +16,9 @@ export const SITE = {
   legalName: "AI Builder Academy", // trade name; no LLC yet
   state: "Florida", // governing law
   updated: "December 14, 2026",
+  // School pricing (published on /schools). Keep in sync with that page.
+  schoolSeat: 39, // dollars per student
+  schoolSeatBulk: 29, // per student at schoolBulkAt or more
+  schoolBulkAt: 100,
+  schoolMinSeats: 10,
 };

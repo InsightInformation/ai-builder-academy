@@ -9,8 +9,8 @@ export const metadata = {
   alternates: { canonical: "/gift" },
 };
 
-export default async function Gift({ searchParams }: { searchParams: Promise<{ sent?: string }> }) {
-  const { sent } = await searchParams;
+export default async function Gift({ searchParams }: { searchParams: Promise<{ sent?: string; for?: string }> }) {
+  const { sent, for: who } = await searchParams;
   if (sent)
     return (
       <Legal dated={false} title="Your gift is on its way">
@@ -25,6 +25,12 @@ export default async function Gift({ searchParams }: { searchParams: Promise<{ s
         Know someone with app ideas, or someone who wants a real skill for the new year? Give them the full academy: everything they need to build and
         launch real software with AI, starting from zero.
       </p>
+      {who === "teen" && (
+        <p>
+          <strong>Buying for your teen?</strong> This is the right way to do it. You pay here, the code comes to your email, and your teen redeems it on
+          their own free account. Students under 18 learn with Claude through GitHub Copilot, and the AI tutor applies extra safety rules for them.
+        </p>
+      )}
       <GiftButton label={`Buy the gift for ${SITE.foundingPrice}`} />
       <h2>How it works</h2>
       <ol>
@@ -42,7 +48,8 @@ export default async function Gift({ searchParams }: { searchParams: Promise<{ s
       <h2>Questions</h2>
       <p>
         <strong>Can I get a refund?</strong> Yes, within {SITE.refundDays} days if the code hasn&apos;t been used. Email {SITE.contactEmail}.<br />
-        <strong>What if they already have the Starter plan?</strong> The code covers their upgrade to the full course.
+        <strong>What if they already have the Starter plan?</strong> The code covers their upgrade to the full course.<br />
+        <strong>Is it suitable for teens?</strong> Yes, from age 13 with a parent&apos;s or guardian&apos;s permission. Teens follow their own setup steps in the lessons.
       </p>
     </Legal>
   );

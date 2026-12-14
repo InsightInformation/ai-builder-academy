@@ -177,6 +177,7 @@ export default function Home() {
                 <Link className="lp-btn lp-btn-line" href="/learn">Try Module 0 free</Link>
               </div>
               <p className="lp-small">{SITE.refundShort} · Secure checkout by Stripe · <Link href="/refunds">Refund policy</Link> · <Link href="/gift">Give it as a gift</Link></p>
+              <p className="lp-small"><b>Buying for your teen (13–17)?</b> <Link href="/gift?for=teen">Buy it as a gift</Link>: you pay, and they unlock it on their own account.</p>
               <div className="lp-starter">
                 <div>
                   <b>Not ready for everything? Start with {SITE.starterPrice}.</b>
