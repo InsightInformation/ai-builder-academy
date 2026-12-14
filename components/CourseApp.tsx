@@ -286,8 +286,8 @@ export default function CourseApp() {
         <h1 style={{ fontSize: "clamp(28px,4vw,42px)" }}>{started ? `Welcome back${firstName ? `, ${firstName}` : ""}.` : `Welcome${firstName ? `, ${firstName}` : ""}. Let's build.`}</h1>
         <p style={{ color: "var(--mute)", marginTop: 0 }}>{complete ? "You've completed every module. Your certificate is ready." : started ? "Pick up right where you left off." : "Start with Module 0 and you'll publish a real web page in under an hour."}</p>
         {!prog.plan && !complete && <StudyPlan onSave={(plan) => setProg((s) => ({ ...s, plan }))} />}
-        {joined && <div className="banner pass"><strong>You&apos;re in your class.</strong> Modules 1–10, all project files and your certificate path are unlocked.</div>}
-        {welcome && <div className="banner pass"><strong>{starter ? "You're in." : "You're enrolled."}</strong> {starter ? "Modules 1 and 2 are unlocked." : "Modules 1–10, all project files and your certificate path are unlocked."} A receipt is on its way to your email.</div>}
+        {joined && <div className="banner pass"><strong>You&apos;re in your class.</strong> Modules 1–10, all project files and your certificate path are now yours. Each module opens as soon as you pass the test before it.</div>}
+        {welcome && <div className="banner pass"><strong>{starter ? "You're in." : "You're enrolled."}</strong> {starter ? "Modules 1 and 2 are now yours. Each module opens as soon as you pass the test before it." : "Modules 1–10, all project files and your certificate path are now yours. Each module opens as soon as you pass the test before it."} A receipt is on its way to your email.</div>}
         <div className="continue">
           <div>
             <div className="small">{complete ? "Finished" : started ? "Continue" : "Start here"}</div>
@@ -316,7 +316,7 @@ export default function CourseApp() {
             const mp = pages.filter((p) => p.mi === i);
             const d = mp.filter((p) => prog.done[p.id]).length;
             const pct2 = Math.round(((d + (passed(i) ? 1 : 0)) / (mp.length + 1)) * 100);
-            const state = passed(i) ? "Passed" : !unlocked(i) ? (m.locked ? `${lockWord} to unlock` : "Locked") : d > 0 ? "In progress" : "Not started";
+            const state = passed(i) ? "Passed" : !unlocked(i) ? (m.locked ? `${lockWord} to unlock` : `Pass Module ${i - 1} test`) : d > 0 ? "In progress" : "Not started";
             return (
               <button key={i} className={`mcard ${!unlocked(i) && !m.locked ? "off" : ""}`} disabled={!unlocked(i) && !m.locked} onClick={() => go(`m${i}c0p0`)}>
                 <div className="mtop"><span className="small">Module {i}</span><span className={`chip ${passed(i) ? "ok" : d > 0 && unlocked(i) ? "go" : ""}`}>{state}{passed(i) && R[i] ? ` · ${R[i].best}%` : ""}</span></div>
