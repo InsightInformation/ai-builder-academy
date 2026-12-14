@@ -169,7 +169,7 @@ Log what it did, and email me if it fails.`, "Prompt"),
                 ["Docs and design tools", "\"Build this page to match the design file.\""],
               ],
             ),
-            teen("Copilot's Agent mode in VS Code can use MCP servers too. Open the Command Palette and search for <b>MCP: Add Server</b>, then follow the same safety rules below."),
+            teen("Copilot's Agent mode in VS Code can use MCP servers too. Open the Command Palette (<b>Cmd+Shift+P</b> on Mac, <b>Ctrl+Shift+P</b> on Windows), run <b>MCP: Add Server</b> and follow the prompts. The same safety rules below apply."),
             h("Adding one"),
             steps([
               "Find the official MCP server for the tool (its docs usually have a \"Claude Code\" or \"MCP\" page).",

@@ -101,7 +101,7 @@ export default function Tutor({ lesson, title }: { lesson: string; title: string
             </div>
           </div>
         )}
-        {age === "child" && <p className="small">The AI tutor is for students 13 and older. Ask a parent, guardian or teacher to help with the lesson instead.</p>}
+        {age === "child" && <p className="small">The AI tutor is for students 13 and older. Ask a parent, guardian or teacher to help with the lesson instead. <button className="linkbtn" onClick={() => setAge(null)}>Picked the wrong age group?</button></p>}
         {age && age !== "child" && !msgs.length && (
           <div className="tempty">
             <p className="small">Ask anything about this lesson. The tutor knows what's on this page and explains it step by step.</p>

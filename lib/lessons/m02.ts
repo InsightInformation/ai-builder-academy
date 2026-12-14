@@ -34,7 +34,7 @@ const m02: Module = {
               p("Claude Code and Claude accounts are for people 18 and older. You'll use Claude through <b>GitHub Copilot</b> instead, which runs inside VS Code. GitHub accounts are allowed from age 13. Install VS Code, Node.js and Git exactly as above, then:"),
               steps([
                 "Create a free account at <b>github.com</b> (you need it for the next lesson anyway).",
-                "If you're a student, apply for <b>GitHub Education</b> at education.github.com with your school email or student ID. Verified students get Copilot free; on that plan Copilot chooses the AI model for you.",
+                "If you're a student, apply for <b>GitHub Education</b> at education.github.com with your school email or student ID. Verified students get Copilot Student free; on that plan Copilot chooses the AI model for you. Not verified yet? Every GitHub account also gets <b>Copilot Free</b>, with a monthly usage limit, so you can start today.",
                 "To pick Claude by name, a parent or guardian can add a paid <b>Copilot Pro</b> plan. Then choose a Claude model from the model menu in the chat box.",
                 "In VS Code, open Extensions, install <b>GitHub Copilot</b> and sign in with GitHub.",
                 "Open the Chat panel and switch its mode to <b>Agent</b>. Agent mode reads your project, edits files and asks before running commands, like Claude Code.",
