@@ -51,20 +51,21 @@ export default function Schools() {
       <SchoolForm />
 
       <h2>Questions</h2>
-      <p>
-        <strong>Do students need to know how to code?</strong> No. The course starts from zero.<br />
-        <strong>What do students need?</strong> A Mac or Windows computer where they can install software, and internet access.
-        School-managed Chromebooks and locked-down laptops usually can't install the build tools used from Module 1 on, so check with your IT team first.<br />
-        <strong>Who is it for?</strong> High school students aged 13 and up, and adult learners. Every student learns with Claude. Students 18 and older use
-        Claude Code. Students under 18 use Claude through GitHub Copilot inside VS Code, because Claude Code itself is for people 18 and older; the lessons give
-        them their own setup steps, and the projects, prompts and tests are the same.<br />
-        <strong>What does it cost students beyond the course?</strong> Students 18+ need a paid Claude plan for Claude Code (see claude.com/pricing). Students
-        under 18 can get GitHub Copilot free by verifying as a student with GitHub Education; on that plan Copilot picks the model automatically, and choosing
-        Claude by name needs a paid Copilot Pro plan. Hosting, database and payment tools all start on free plans.<br />
-        <strong>Is the AI tutor safe for teens?</strong> The tutor asks each student&apos;s age group once. For students under 18 it stays strictly on the course,
-        won&apos;t ask for personal information, avoids mature topics, and points students to a trusted adult if anything concerning comes up.<br />
-        <strong>Can I try it first?</strong> Yes. Module 0 is free for anyone: <Link href="/learn">try it here</Link>, or ask us for full review access.
-      </p>
+      <p><strong>Do students need to know how to code?</strong><br />No. The course starts from zero.</p>
+      <p><strong>What do students need?</strong><br />A Mac or Windows computer where they can install software, and internet access.
+        School-managed Chromebooks and locked-down laptops usually can&apos;t install the build tools used from Module 1 on, so check with your IT team first.</p>
+      <p><strong>Who is it for?</strong><br />High school students aged 13 and up, and adult learners. Students 18 and older build with Claude Code. Students
+        under 18 use GitHub Copilot inside VS Code instead, because Claude Code is for people 18 and older. The lessons give them their own setup steps, and the
+        projects, prompts and tests are the same.</p>
+      <p><strong>What does it cost students beyond the course?</strong><br />Students 18+ need a paid Claude plan for Claude Code (see claude.com/pricing).
+        Students under 18 can start free: every GitHub account includes Copilot Free, and verified students get Copilot Student through GitHub Education. On
+        those plans Copilot picks the AI model automatically; choosing Claude by name needs a paid Copilot Pro plan. Hosting, database and payment tools all
+        start on free plans.</p>
+      <p><strong>Is the AI tutor safe for teens?</strong><br />The tutor asks each student&apos;s age group once. For students under 18 it stays strictly on
+        the course, won&apos;t ask for personal information, avoids mature topics, and points students to a trusted adult if anything concerning comes up.</p>
+      <p><strong>Can teachers see progress?</strong><br />Yes. The teacher on each class code gets a dashboard with every student&apos;s progress and test
+        scores, plus a CSV download.</p>
+      <p><strong>Can I try it first?</strong><br />Yes. Module 0 is free for anyone: <Link href="/learn">try it here</Link>, or ask us for full review access.</p>
       <p className="small">Prefer email? Write to {SITE.contactEmail}.</p>
     </Legal>
   );

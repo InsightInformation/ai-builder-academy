@@ -28,7 +28,7 @@ export default async function Gift({ searchParams }: { searchParams: Promise<{ s
       {who === "teen" && (
         <p>
           <strong>Buying for your teen?</strong> This is the right way to do it. You pay here, the code comes to your email, and your teen redeems it on
-          their own free account. Students under 18 learn with Claude through GitHub Copilot, and the AI tutor applies extra safety rules for them.
+          their own free account. Students under 18 follow the same lessons using GitHub Copilot (free to start), and the AI tutor applies extra safety rules for them.
         </p>
       )}
       <GiftButton label={`Buy the gift for ${SITE.foundingPrice}`} />

@@ -39,7 +39,7 @@ const DOUBTS: [string, string][] = [
   ["“I'm not a tech person.”", "You don't need to be. Lesson one explains software in plain English, and you publish a real page in your first hour."],
   ["“I've never written code.”", "Good. You'll learn to direct AI to write it, then test and fix it. That's the skill that matters now."],
   ["“I don't have much time.”", "Lessons take 10 to 15 minutes. About 5 hours a week gets you through in six weeks."],
-  ["“What if I get stuck?”", "Every lesson has step-by-step instructions and starter files, an AI tutor answers questions inside the course, and every test can be retaken."],
+  ["“What if I get stuck?”", "Every lesson has step-by-step instructions, the build projects come with starter and finished code, an AI tutor answers questions inside the course, and every test can be retaken."],
 ];
 
 export default function Home() {
@@ -176,7 +176,7 @@ export default function Home() {
                 <Link className="lp-btn lp-btn-red" href="/learn?enroll=1">Enroll now <span aria-hidden="true">→</span></Link>
                 <Link className="lp-btn lp-btn-line" href="/learn">Try Module 0 free</Link>
               </div>
-              <p className="lp-small">{SITE.refundShort} · Secure checkout by Stripe · <Link href="/refunds">Refund policy</Link> · <Link href="/gift">Give it as a gift</Link></p>
+              <p className="lp-small">{SITE.refundShort} · Secure checkout by Stripe · Prices in USD; sales tax added at checkout where required · <Link href="/refunds">Refund policy</Link> · <Link href="/gift">Give it as a gift</Link></p>
               <p className="lp-small"><b>Buying for your teen (13–17)?</b> <Link href="/gift?for=teen">Buy it as a gift</Link>: you pay, and they unlock it on their own account.</p>
               <div className="lp-starter">
                 <div>
