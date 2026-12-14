@@ -1,5 +1,5 @@
 import type { Module } from "../types";
-import { checklist, code, example, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, warn } from "../h";
+import { img, checklist, code, example, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, warn } from "../h";
 
 const m05: Module = {
   t: "Data and accounts",
@@ -37,7 +37,7 @@ const m05: Module = {
             ),
             h("Relations"),
             p("The <code>user_id</code> column is a <b>relation</b>: it points to a row in another table. That's how one user can own many bookings, and how the app knows whose booking is whose. Most apps are just a handful of tables connected this way."),
-            shot("Supabase table editor showing the bookings table with user_id"),
+            img("m05-supabase-table.png", "The bookings table in Supabase's Table Editor. The user_id column (highlighted) links each booking to the person who made it."),
             example("A habit tracker has three tables: <b>users</b>; <b>habits</b> (each with a user_id); <b>check_ins</b> (each with a habit_id and date). Relations connect them: user → habits → check-ins."),
             tip("Describe your data in plain English and let the AI design the tables: \"Design Supabase tables for [idea]. Each user owns their [things]. Give me the SQL.\""),
             mistakes([
@@ -70,7 +70,7 @@ const m05: Module = {
             ]),
             h("Step 2: Create your table"),
             p("Open <b>SQL Editor → New query</b>, paste the schema from the Project 2 starter (<code>supabase/schema.sql</code>), and click <b>Run</b>. You should see \"Success. No rows returned.\""),
-            shot("Supabase SQL editor after running the schema"),
+            img("m05-supabase-sql.png", "The starter schema pasted into SQL Editor. Click Run (top right) and look for \"Success. No rows returned.\""),
             h("Step 3: Get your keys"),
             p("Click the green <b>Connect</b> button (or Settings → API Keys). You need two values for this project:"),
             table(
@@ -88,7 +88,7 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=sb_publishable_...`, ".env.local"),
 (install @supabase/supabase-js). When the user submits the booking form,
 insert a row into the bookings table. Show a friendly error if it fails.`, "Prompt"),
             p("Restart <code>npm run dev</code> (env files are read at startup), submit the form, then open Supabase's <b>Table Editor</b>. Your row is there. Seeing data land is the best proof it works."),
-            shot("A new row appearing in the Supabase table editor"),
+            img("m05-supabase-rows.png", "Saved bookings appear in Table Editor → bookings. If your app says \"Saved!\" but nothing shows up here, the data never arrived."),
             note("Older tutorials call the publishable key the \"anon key\" and the secret key the \"service_role key\". Same idea, new names."),
             h("Which key goes where"),
             table(["Key", "Where it goes", "Why"], [["Project URL", "<code>NEXT_PUBLIC_SUPABASE_URL</code>", "Safe to be public"], ["Publishable (anon) key", "<code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code>", "Safe to be public; RLS protects data"], ["Secret (service role) key", "Server-only variable, never <code>NEXT_PUBLIC_</code>", "Bypasses all security rules"]]),
@@ -127,7 +127,7 @@ insert a row into the bookings table. Show a friendly error if it fails.`, "Prom
               "<b>Redirect URLs:</b> add <code>http://localhost:3000/**</code> and <code>https://yourapp.vercel.app/**</code>.",
             ]),
             warn("If confirmation links open \"localhost\" and fail, the Site URL is still the default. Fix it here."),
-            shot("Supabase URL Configuration with Site URL and redirect URLs filled in"),
+            img("m05-supabase-urls.png", "Authentication → URL Configuration: your live address as the Site URL, plus both redirect URLs (localhost for testing, your live site for real users)."),
             h("Test the full cycle yourself"),
             table(
               ["Test", "Expected"],
@@ -169,7 +169,7 @@ create policy "Users read own bookings" on public.bookings
 
 create policy "Users create own bookings" on public.bookings
   for insert with check (auth.uid() = user_id);`, "RLS policies (SQL)"),
-            shot("Supabase table editor showing RLS enabled and the policies list"),
+            img("m05-supabase-rls.png", "Database → Policies. A \"Disable RLS\" button means RLS is ON. Each policy says what it allows: SELECT is reading, INSERT is creating."),
             h("Prove it: the two-account test"),
             steps([
               "Sign up as <b>account A</b> and create two bookings.",
