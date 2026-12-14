@@ -186,7 +186,7 @@ export default function Home() {
               </div>
             </div>
             <ul className="lp-incl">
-              {["All 11 modules and 44 lessons", "Step-by-step instructions on every lesson", "A built-in AI tutor for when you get stuck", "5 projects with starter and finished code", "Knowledge checks and server-graded unit tests", "Verifiable certificate of completion", "Prompt templates, checklists and cheat sheets", "Lifetime access and updates"].map((x) => <li key={x}>{x}</li>)}
+              {["All 11 modules and 44 lessons", "Step-by-step instructions on every lesson", "A built-in AI tutor for when you get stuck", "Starter and finished code for 4 build projects, plus a debugging lab", "Knowledge checks and server-graded unit tests", "Verifiable certificate of completion", "Prompt templates, checklists and cheat sheets", "Lifetime access and updates"].map((x) => <li key={x}>{x}</li>)}
             </ul>
           </div>
         </div>

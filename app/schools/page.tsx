@@ -6,7 +6,7 @@ import SchoolForm from "./SchoolForm";
 export const metadata = {
   title: "AI Builder Academy for schools: free class pilot",
   description:
-    "A self-paced course where students use AI tools to plan, build and launch a real web app. Free pilot for one class; school pricing by quote.",
+    "A self-paced course where adult learners use AI tools to plan, build and launch a real web app. Free pilot for one class; pricing by quote.",
   alternates: { canonical: "/schools" },
 };
 
@@ -22,7 +22,7 @@ export default function Schools() {
       <h2>What students get</h2>
       <ul>
         <li>11 modules and 44 short lessons, from a first live web page to launching a project of their own</li>
-        <li>Five hands-on projects with starter and finished code</li>
+        <li>Five hands-on projects, four with downloadable starter and finished code, plus a debugging lab</li>
         <li>A knowledge check on every lesson, a graded unit test for every module, and a verifiable certificate of completion</li>
         <li>A built-in AI tutor in every lesson that explains and coaches instead of doing the work for them</li>
         <li>Self-paced: works as a class unit, an elective, enrichment or independent study</li>
@@ -49,7 +49,10 @@ export default function Schools() {
         <strong>Do students need to know how to code?</strong> No. The course starts from zero.<br />
         <strong>What do students need?</strong> A Mac or Windows computer where they can install software, and internet access.
         School-managed Chromebooks and locked-down laptops usually can't install the build tools used from Module 1 on, so check with your IT team first.<br />
-        <strong>How old do students need to be?</strong> 13 or older. Students under 18 need permission from a parent, guardian or their school.<br />
+        <strong>How old do students need to be?</strong> 18 or older. The course is built around Claude Code, and its maker requires users to be at least 18,
+        so it fits adult education, technical and community colleges, universities, workforce programs and students who are already 18.<br />
+        <strong>What does it cost students beyond the course?</strong> From Module 2 on, students use Claude Code, which needs a paid Claude plan of their own
+        (see claude.com/pricing). Hosting, database and payment tools all start on free plans.<br />
         <strong>Can I try it first?</strong> Yes. Module 0 is free for anyone: <Link href="/learn">try it here</Link>, or ask us for full review access.
       </p>
       <p className="small">Prefer email? Write to {SITE.contactEmail}.</p>

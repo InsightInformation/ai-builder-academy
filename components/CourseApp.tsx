@@ -189,7 +189,7 @@ export default function CourseApp() {
       <p>The rest of the academy takes you from setup to real apps with accounts, payments and AI features, plus your certificate.</p>
       <ul className="offer-list">
         <li>Modules 3–10: 32 more lessons and 4 real projects</li>
-        <li>Starter and finished code for every project</li>
+        <li>Starter and finished code for the build projects</li>
         <li>Prompt templates, checklists and cheat sheets</li>
         <li>Your verifiable certificate of completion</li>
       </ul>
