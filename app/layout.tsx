@@ -1,3 +1,4 @@
+import JsonLd from "@/components/JsonLd";
 import type { Metadata } from "next";
 import "./globals.css";
 import AuthRedirect from "@/components/AuthRedirect";
@@ -30,6 +31,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
+        <JsonLd data={{
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          name: "AI Builder Academy",
+          url: SITE,
+          logo: `${SITE}/aiba-logo-512.png`,
+          email: "hello@aibuilderacademy.app",
+          sameAs: ["https://www.instagram.com/aibuilderacademy", "https://www.facebook.com/profile.php?id=1553406144513127"],
+        }} />
         <AuthRedirect />
         {children}
         <Tracking />

@@ -8,6 +8,7 @@ export default function Footer() {
         <nav className="footnav" aria-label="Footer">
           <Link href="/#curriculum">Curriculum</Link>
           <Link href="/#pricing">Pricing</Link>
+          <Link href="/about">About</Link>
           <Link href="/contact">Contact</Link>
           <Link href="/refunds">Refund policy</Link>
           <Link href="/terms">Terms</Link>

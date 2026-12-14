@@ -1,3 +1,4 @@
+import JsonLd from "@/components/JsonLd";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
@@ -43,6 +44,20 @@ const DOUBTS: [string, string][] = [
 
 export default function Home() {
   return (
+    <>
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "Course",
+        name: "AI Builder Academy",
+        description: "Learn to build and launch real software with AI, step by step. 11 modules from your first live page to a launched product. No coding background needed.",
+        provider: { "@type": "Organization", name: "AI Builder Academy", sameAs: "https://www.aibuilderacademy.app" },
+        offers: [
+          { "@type": "Offer", category: "Paid", price: 20, priceCurrency: "USD", name: "Starter (Modules 1-2)" },
+          { "@type": "Offer", category: "Paid", price: 97, priceCurrency: "USD", name: "Full academy" },
+        ],
+        hasCourseInstance: { "@type": "CourseInstance", courseMode: "Online", courseWorkload: "PT30H" },
+      }} />
+
     <div className="lp">
       <div className="lp-announce">
         <span className="lp-tag">FOUNDING MEMBERS</span>
@@ -206,5 +221,6 @@ export default function Home() {
       <Footer />
       <StickyCta />
     </div>
+    </>
   );
 }
