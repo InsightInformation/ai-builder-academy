@@ -1,5 +1,5 @@
 import type { Module } from "../types";
-import { checklist, code, example, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, ul } from "../h";
+import { img, doc, checklist, code, example, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, ul } from "../h";
 
 const m03: Module = {
   t: "Talking to AI like an engineer",
@@ -27,7 +27,7 @@ const m03: Module = {
                 ["<b>Done means</b>", "Checks that prove it works", "Refreshing keeps data · empty amount shows an error · works on a phone"],
               ],
             ),
-            shot("A completed one-page spec for the budget tracker"),
+            doc("SPEC.md for the budget tracker", `<h4>Goal</h4><p>One person tracks income and spending by month and sees where their money goes.</p><h4>Users</h4><p>One user, no login. Data stays in their browser.</p><h4>Screens</h4><p>One page, three areas:</p><ol><li>Add a transaction: income or expense, amount, category, optional note, date.</li><li>Monthly summary: income, spent, money left, spending by category as bars.</li><li>Transaction list for the selected month, newest first, with delete.</li></ol><h4>Data</h4><p>Transaction: id, kind, amount, category, note, date. Saved in localStorage.</p><h4>Out of scope</h4><p>Accounts, multiple devices, budgets or limits, charts beyond bars, exports, recurring items.</p><h4>Done means</h4><ul><li>Adding an item updates the summary and list instantly.</li><li>Refreshing the page keeps all data.</li><li>An empty or zero amount shows an error.</li><li>Switching months shows only that month.</li><li>Works on a phone (360px wide).</li><li><code>npm run build</code> passes and it is live on Vercel.</li></ul>`),
             h("\"Out of scope\" is the secret weapon"),
             p("AI loves adding features. Writing down what you won't build keeps the project finishable. You can always add things in version two, once version one works and people use it."),
             h("Let the AI interview you"),
@@ -76,7 +76,6 @@ When we're done, give me the spec as a SPEC.md file.`, "Spec interview prompt"),
 - Keep components under 150 lines, one per file in /components.
 - Every form shows a friendly error for bad input.
 - Explain each change in plain English: what changed, which files, how to test it.`, "Example CLAUDE.md"),
-            shot("CLAUDE.md open in VS Code"),
             h("Grow it as you go"),
             p("Every time the AI makes the same mistake twice, add a line. After a few sessions, your instruction file becomes your project's memory, and the AI stops repeating errors."),
             code(`Add a rule to CLAUDE.md so you don't repeat this mistake:
@@ -169,7 +168,7 @@ and do only the first one.`, "Split prompt"),
             ]),
             code(`git status          # which files changed
 git diff            # exactly what changed in them`, "See what changed"),
-            shot("VS Code Source Control panel showing changed files and a diff"),
+            img("m03-git-status-diff.png", "git status lists the changed file; git diff shows the exact line: red is what was removed, green is what replaced it."),
             h("Asking for proof"),
             code(`You said this should work. Run npm run build and test the feature,
 then show me the output. If anything fails, fix it before reporting back.`, "Proof prompt"),

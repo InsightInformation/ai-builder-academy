@@ -1,5 +1,5 @@
 import type { Module } from "../types";
-import { checklist, code, example, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, warn } from "../h";
+import { doc, checklist, code, example, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, warn } from "../h";
 
 const m06: Module = {
   t: "Debugging without panic",
@@ -122,7 +122,7 @@ Find the cause before changing code.`, "Error report prompt"),
               "<b>Fix:</b> give the AI the steps, the full error (if any), and your guess at the part. Ask for the cause before the change.",
               "<b>Verify:</b> repeat the exact steps. Bug gone? Did anything else break? Then commit.",
             ]),
-            shot("A filled-in bug log with two entries"),
+            doc("BUGS.md", `<table><thead><tr><th>Date</th><th>What happened</th><th>Cause</th><th>Fix</th><th>Rule for next time</th></tr></thead><tbody><tr><td>Dec 9</td><td>Expenses vanished after refreshing the page</td><td>The list was saved before the new item was added, so the last item was always lost</td><td>Save after updating the list; tested by adding and refreshing 3 times</td><td>After any change to saving, test: add, refresh, check</td></tr><tr><td>Dec 11</td><td>Total showed $12.5 instead of $12.50</td><td>Amounts were displayed as raw numbers</td><td>Format every amount with one money() helper</td><td>Add to CLAUDE.md: "All money goes through money()"</td></tr></tbody></table>`),
             h("Bugs with no error message"),
             p("The hardest bugs show no error: the app runs but does the wrong thing. Three of the lab's five bugs are like this. For these, describe <b>behavior</b> precisely:"),
             example("\"When I delete the Food expense, the other three expenses disappear and only Food remains. Expected: only Food is removed.\" That's enough for the AI to spot a filter that keeps the wrong items."),

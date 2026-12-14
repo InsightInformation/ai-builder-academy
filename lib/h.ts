@@ -52,3 +52,7 @@ export const exercise = (title: string, items: string[], time?: string) =>
 // "Check your work" list of observable results.
 export const checklist = (items: string[]) =>
   `<aside class="checklist"><strong>Check your work</strong><ul>${items.map((i) => `<li>${i}</li>`).join("")}</ul></aside>`;
+
+// A filled-in example document (spec, bug log, report...): shown as a paper-style card.
+export const doc = (title: string, body: string) =>
+  `<figure class="doc"><div class="dochead"><span>Example</span>${title}</div><div class="docbody">${body}</div></figure>`;

@@ -214,7 +214,7 @@ const m01: Module = {
                 ["Outside services", "Email reminder at 8pm (email API) · Paid plan later (Stripe)"],
               ],
             ),
-            shot("Hand-drawn box-and-arrow map of the habit tracker"),
+            flow([["Screens", "Log in · Today · History · Settings"], ["Rules (backend)", "Only your own habits · one check-in a day"], ["Data (database)", "Users · Habits · Check-ins"], ["Outside services", "Email reminder · Stripe later"]], "The habit tracker mapped: four boxes you can fill in for any idea."),
             h("How data connects"),
             p("Notice that check-ins belong to a habit, and habits belong to a user. These connections are called <b>relations</b>, and they're how one user's data stays separate from another's. You'll build exactly this in Module 5."),
             example("Dog-walking service: <b>Screens:</b> home, book a walk, my bookings. <b>Data:</b> customers, dogs, bookings (each booking belongs to a customer). <b>Rules:</b> no double-booking a slot; customers only see their own bookings. <b>Services:</b> payment per walk, text reminder the night before."),

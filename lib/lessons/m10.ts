@@ -1,5 +1,5 @@
 import type { Module } from "../types";
-import { checklist, code, example, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, ul, warn } from "../h";
+import { img, doc, checklist, code, example, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, ul, warn } from "../h";
 
 const m10: Module = {
   t: "Capstone: launch and sell",
@@ -24,7 +24,7 @@ const m10: Module = {
               ],
             ),
             p("Add the four scores. <b>Under 12 out of 20:</b> rework the idea or pick another. <b>16 or more:</b> strong candidate."),
-            shot("A filled-in idea scorecard comparing three ideas"),
+            doc("Idea scorecard", `<table><thead><tr><th>Trait</th><th>Booking app for dog walkers</th><th>Recipe-sharing app</th><th>Invoice tool for house cleaners</th></tr></thead><tbody><tr><td>Pain</td><td>4</td><td>2</td><td>4</td></tr><tr><td>Frequency</td><td>5</td><td>3</td><td>4</td></tr><tr><td>Reach</td><td>4</td><td>2</td><td>3</td></tr><tr><td>Spend</td><td>4</td><td>1</td><td>3</td></tr><tr><td><b>Total</b></td><td><b>17 / 20</b></td><td><b>8 / 20</b></td><td><b>14 / 20</b></td></tr><tr><td><b>Decision</b></td><td><b>Build:</b> run 5 interviews first</td><td><b>Drop:</b> fun, but nobody pays</td><td><b>Maybe:</b> interview to raise Reach</td></tr></tbody></table>`),
             h("Talk to five people first"),
             steps([
               "Find five people who have the problem: your network, local businesses, online communities.",
@@ -117,7 +117,7 @@ const m10: Module = {
             code(`Build a landing page for [product] with: an outcome headline, who it's for,
 3 benefits using these customer quotes [paste], the price [$X/month with an
 early-user discount], and one button that goes to sign-up. Mobile first.`, "Prompt"),
-            shot("A finished capstone landing page on desktop and phone"),
+            img("m10-capstone-landing.png", "A capstone landing page with all five parts: outcome headline, who it is for, three benefits in customers' own words, a price, and one button. Same page on desktop and phone."),
             h("Pricing your first version"),
             table(
               ["Principle", "Why"],
@@ -157,7 +157,7 @@ early-user discount], and one button that goes to sign-up. Mobile first.`, "Prom
             code(`Hi [name], you mentioned [their problem] when we talked.
 I built something to fix it: [one sentence]. Here's early access with 40% off
 for the first 10 people: [link]. I'd love your honest feedback.`, "Outreach template"),
-            shot("An outreach message and a community post"),
+            doc("Outreach message and community post", `<h4>Direct message to an interviewee</h4><blockquote>Hi Maria, when we talked last month you said you spend Sunday nights rescheduling walks over text. I built something to fix that: clients book and pay on your own page, and reminders go out automatically. Here's early access with 40% off for the first 10 walkers: walkbook.app/early. I'd love your honest feedback, even if it's "not for me".</blockquote><h4>Post in a local dog walkers group (rules allow tools posts on Fridays)</h4><blockquote>Fellow walkers: how do you handle bookings? I was losing 2 to 3 hours a week to rescheduling texts, so I built a simple booking page with card payment and next-day reminders. It's free to try for 14 days and I'm looking for 10 walkers to tell me what's missing. Happy to set it up with you on a call. Not trying to spam, so I'll only post this once.</blockquote>`),
             h("After launch: the weekly routine"),
             table(
               ["When", "Do"],

@@ -1,5 +1,5 @@
 import type { Module } from "../types";
-import { img, checklist, code, example, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, ul, warn } from "../h";
+import { doc, img, checklist, code, example, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, ul, warn } from "../h";
 
 const m09: Module = {
   t: "Security, cost and quality checks",
@@ -34,7 +34,7 @@ const m09: Module = {
             code(`Act as a strict security reviewer. Audit this project against these 12 points:
 [paste the list]. For each, report PASS or FAIL with evidence (file and line).
 Don't fix anything yet.`, "Audit prompt"),
-            shot("The AI's audit report with pass/fail per point"),
+            doc("Audit report: 9 pass, 3 fail", `<table><thead><tr><th>#</th><th>Check</th><th>Result</th><th>Evidence</th></tr></thead><tbody><tr><td>1</td><td>Secret keys only in environment variables</td><td><span class="pass">PASS</span></td><td>No keys found in code; .env.local is in .gitignore</td></tr><tr><td>2</td><td>Every table has row-level security</td><td><span class="pass">PASS</span></td><td>bookings, profiles: RLS on, policies use auth.uid()</td></tr><tr><td>3</td><td>Users can only read their own data</td><td><span class="pass">PASS</span></td><td>Tested with second account: 0 rows returned</td></tr><tr><td>4</td><td>Paid features unlocked only by the webhook</td><td><span class="pass">PASS</span></td><td>app/api/stripe-webhook/route.ts verifies the signature</td></tr><tr><td>5</td><td>Forms validate on the backend too</td><td><span class="fail">FAIL</span></td><td>app/api/bookings/route.ts accepts a booking with no date</td></tr><tr><td>6</td><td>Error messages don't reveal internals</td><td><span class="fail">FAIL</span></td><td>Login error shows the raw database message</td></tr><tr><td>7</td><td>Admin pages require an admin role</td><td><span class="pass">PASS</span></td><td>middleware.ts checks role before /admin</td></tr><tr><td>8</td><td>File uploads limit type and size</td><td>N/A</td><td>No uploads in this app</td></tr><tr><td>9</td><td>Packages updated, no critical warnings</td><td><span class="pass">PASS</span></td><td>npm audit: 0 critical, 2 moderate</td></tr><tr><td>10</td><td>HTTPS everywhere</td><td><span class="pass">PASS</span></td><td>Vercel serves HTTPS on all pages</td></tr><tr><td>11</td><td>Spending limits on paid APIs</td><td><span class="fail">FAIL</span></td><td>No monthly limit set in the AI provider settings</td></tr><tr><td>12</td><td>Database backups enabled</td><td><span class="pass">PASS</span></td><td>Daily backups on in Supabase</td></tr></tbody></table><p class="docnote">Next step: fix the three FAILs one at a time, starting with #5 (anyone could create broken bookings), then re-run the audit.</p>`),
             p("Then fix failures one at a time, committing after each, and re-run the audit until all 12 pass."),
             warn("Points 2, 3 and 4 are non-negotiable. Failing any of them means real users could see each other's data or get your product free."),
             note("This list is in your Resources page as a printable checklist."),
@@ -66,7 +66,7 @@ Don't fix anything yet.`, "Audit prompt"),
 Your job is to find problems, not to be encouraging.
 Check security, data privacy, payments and error handling.
 For each issue: file, risk (high/medium/low), how to reproduce it, suggested fix.`, "Reviewer prompt"),
-            shot("Fresh-session review listing findings by risk"),
+            doc("Fresh-session review", `<h4><span class="fail">HIGH</span> A user can cancel another person's booking</h4><p><b>File:</b> app/api/bookings/[id]/route.ts. <b>Reproduce:</b> log in as user B and send DELETE for user A's booking id. <b>Fix:</b> check that the booking belongs to the logged-in user before deleting.</p><h4><span class="warn">MEDIUM</span> Webhook doesn't handle the same event twice</h4><p><b>File:</b> app/api/stripe-webhook/route.ts. <b>Reproduce:</b> resend a test event from Stripe. <b>Fix:</b> ignore event ids already processed.</p><h4><span class="low">LOW</span> No loading state on the booking button</h4><p><b>File:</b> components/BookingForm.tsx. <b>Reproduce:</b> double-click Book on a slow connection. <b>Fix:</b> disable the button while saving.</p>`),
             h("Triage the findings"),
             table(
               ["Risk", "Action"],
