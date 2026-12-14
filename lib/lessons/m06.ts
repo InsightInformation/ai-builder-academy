@@ -1,5 +1,5 @@
 import type { Module } from "../types";
-import { doc, checklist, code, example, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, warn } from "../h";
+import { img, doc, checklist, code, example, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, warn } from "../h";
 
 const m06: Module = {
   t: "Debugging without panic",
@@ -22,7 +22,7 @@ const m06: Module = {
                 ["<b>3. Network tab</b>", "Right-click → Inspect → <b>Network</b> tab", "Requests that failed, with a status code"],
               ],
             ),
-            shot("The same error seen in the terminal, the console and the Network tab"),
+            img("m06-same-error-three-places.png", "One bug, three views. The server terminal says why the save failed, the Network tab shows the request came back 500, and the console shows the frontend crashing because the data it expected never arrived."),
             h("Status codes tell you who's at fault"),
             table(
               ["Code", "Means", "Look at"],
@@ -76,7 +76,7 @@ npm run dev`, "Start the lab app"),
               ],
             ),
             p("Translation: on line 16 of Summary.tsx, the code tried to read the first category before any expenses existed. That's one of the five bugs in the lab app."),
-            shot("The browser console showing this error with the file and line circled"),
+            img("m06-console-error.png", "A real console error, read the same way: type (TypeError), message (reading 'name' of something undefined) and location, circled: app.js, line 14, character 50. Click the link to jump straight to that line."),
             h("Hand it to the AI properly"),
             code(`Error in the browser console when the app loads with no data:
 [paste the FULL error, all lines]

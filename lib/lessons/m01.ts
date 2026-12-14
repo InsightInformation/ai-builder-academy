@@ -86,7 +86,7 @@ const m01: Module = {
               "Search or click a button on the site. New lines appear: each is a request.",
               "Click one. <b>Headers</b> shows where it went and its status; <b>Response</b> shows what came back.",
             ]),
-            shot("Browser Network tab with one request selected, showing the response"),
+            img("m01-network-response.png", "The Network tab after loading a booking page. Three requests: the page, its script, and a fetch to /api/barber. Clicking barber and then Response shows exactly what the backend sent back."),
             h("Status codes: whose problem is it?"),
             table(
               ["Code", "Meaning", "Look at"],
