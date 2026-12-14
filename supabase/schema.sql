@@ -141,6 +141,7 @@ begin
   return 'ok';
 end $$;
 revoke all on function public.redeem_class_code(text, uuid) from public, anon, authenticated;
+grant execute on function public.redeem_class_code(text, uuid) to service_role;
 
 -- Quote requests from the /schools page.
 create table if not exists public.school_inquiries (
