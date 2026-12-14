@@ -1,5 +1,5 @@
 import type { Module } from "../types";
-import { img, doc, checklist, code, example, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, ul } from "../h";
+import { teen, img, doc, checklist, code, example, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, ul } from "../h";
 
 const m03: Module = {
   t: "Talking to AI like an engineer",
@@ -61,6 +61,7 @@ When we're done, give me the spec as a SPEC.md file.`, "Spec interview prompt"),
           b: join(
             lead("Claude Code reads a file called CLAUDE.md at the start of every session. It's your project's rulebook: everything you'd otherwise have to repeat goes here once."),
             goals(["Create a CLAUDE.md rulebook for your project", "Turn repeated corrections into permanent rules", "Keep secrets out of instruction files"]),
+            teen("Copilot reads its rulebook from <code>.github/copilot-instructions.md</code> in your project. Create that file (and the <code>.github</code> folder) and put the same rules in it. Everything this lesson says about CLAUDE.md applies to it."),
             h("What goes in CLAUDE.md"),
             ul([
               "<b>The stack:</b> which tools and languages to use (so it doesn't switch halfway).",

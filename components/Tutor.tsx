@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { api } from "@/lib/client";
+import { api, sb } from "@/lib/client";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
@@ -45,6 +45,18 @@ export default function Tutor({ lesson, title }: { lesson: string; title: string
   const [err, setErr] = useState("");
   const [remaining, setRemaining] = useState<number | null>(null);
   const end = useRef<HTMLDivElement>(null);
+  // Age group: asked once, saved on the account. "teen" gets extra tutor safeguards; under 13 can't use the tutor.
+  const [age, setAge] = useState<string | null | undefined>(undefined);
+  useEffect(() => {
+    if (!open || age !== undefined) return;
+    sb()?.auth.getUser().then(({ data }) => setAge((data.user?.user_metadata?.age_group as string) || null)).catch(() => setAge(null));
+  }, [open, age]);
+  async function chooseAge(group: "adult" | "teen" | "child") {
+    setErr("");
+    const { error } = (await sb()?.auth.updateUser({ data: { age_group: group } })) ?? { error: null };
+    if (error) return setErr("Couldn't save that. Try again in a moment.");
+    setAge(group);
+  }
 
   // New lesson, new conversation.
   useEffect(() => { setMsgs([]); setErr(""); }, [lesson]);
@@ -78,7 +90,19 @@ export default function Tutor({ lesson, title }: { lesson: string; title: string
         <button className="linkbtn" onClick={() => setOpen(false)} aria-label="Close tutor">Close</button>
       </header>
       <div className="tmsgs">
-        {!msgs.length && (
+        {age === null && (
+          <div className="tempty">
+            <p><strong>Before you start: how old are you?</strong></p>
+            <p className="small">We ask once so the tutor can give you the right setup steps and keep things appropriate.</p>
+            <div className="tstarters">
+              <button onClick={() => chooseAge("adult")}>18 or older</button>
+              <button onClick={() => chooseAge("teen")}>13 to 17</button>
+              <button onClick={() => chooseAge("child")}>Under 13</button>
+            </div>
+          </div>
+        )}
+        {age === "child" && <p className="small">The AI tutor is for students 13 and older. Ask a parent, guardian or teacher to help with the lesson instead.</p>}
+        {age && age !== "child" && !msgs.length && (
           <div className="tempty">
             <p className="small">Ask anything about this lesson. The tutor knows what's on this page and explains it step by step.</p>
             <div className="tstarters">{STARTERS.map((s) => <button key={s} onClick={() => ask(s)}>{s}</button>)}</div>
@@ -91,12 +115,12 @@ export default function Tutor({ lesson, title }: { lesson: string; title: string
         {err && <p className="err" role="alert">{err}</p>}
         <div ref={end} />
       </div>
-      <form onSubmit={(e) => { e.preventDefault(); ask(input); }}>
+      {age && age !== "child" && <form onSubmit={(e) => { e.preventDefault(); ask(input); }}>
         <textarea value={input} onChange={(e) => setInput(e.target.value)} rows={2} maxLength={1500} placeholder="Ask a question, or paste an error…"
           onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask(input); } }} />
         <button className="btn red" disabled={busy || !input.trim()}>Ask</button>
-      </form>
-      <p className="small tfoot">AI answers can be wrong; check them against the lesson.{remaining !== null && ` ${remaining} questions left today.`} Never paste passwords or secret keys.</p>
+      </form>}
+      <p className="small tfoot">You&apos;re chatting with an AI, not a person. AI answers can be wrong; check them against the lesson.{remaining !== null && ` ${remaining} questions left today.`} Never paste passwords or secret keys.</p>
     </section>
   );
 }

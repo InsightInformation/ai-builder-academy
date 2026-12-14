@@ -9,7 +9,7 @@ export default function Terms() {
       <p>These terms cover your use of {SITE.name} (&quot;we&quot;, &quot;us&quot;), operated by {SITE.legalName}. By creating an account or buying the course, you agree to them.</p>
 
       <h2>1. Your account</h2>
-      <p>You need an account to take the course. Keep your login private; accounts are for one person and may not be shared. You must be at least 18. The main AI tool taught in the course, Claude Code, also requires its users to be at least 18. Access through a school class code is covered by the school&apos;s arrangement with us, and refunds for it go through the school.</p>
+      <p>You need an account to take the course. Keep your login private; accounts are for one person and may not be shared. You must be at least 13. If you are under 18, you need permission from a parent, guardian or your school, and a parent or guardian must make any purchase. Claude Code, the main AI tool taught in the course, is only for people 18 and older, so students under 18 follow the course using Claude through GitHub Copilot, as the lessons explain. Access through a school class code is covered by the school&apos;s arrangement with us, and refunds for it go through the school.</p>
 
       <h2>2. What you buy</h2>
       <p>Each one-time purchase gives you personal, lifetime access to the content it includes, for as long as we operate the academy, including updates we publish. Module 0 is free for any registered account. The Starter plan includes Modules 1 and 2. The full academy includes every module, project file, unit test and the certificate. Starter students can upgrade to the full academy by paying the difference shown at checkout. Each purchase is covered by the refund policy separately.</p>

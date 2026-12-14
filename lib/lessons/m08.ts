@@ -1,5 +1,5 @@
 import type { Module } from "../types";
-import { doc, flow, checklist, code, example, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, ul, warn } from "../h";
+import { teen, doc, flow, checklist, code, example, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, ul, warn } from "../h";
 
 const m08: Module = {
   t: "Automations and AI features",
@@ -26,6 +26,7 @@ const m08: Module = {
             code(`Add a backend route /api/summarize that sends the user's text to the AI model
 using the API key in env AI_API_KEY. Reject input over 20,000 characters.
 Return 5 bullet points. Never expose the key to the browser.`, "Prompt"),
+            teen("Accounts for AI provider APIs are usually for people 18 and older. Use <b>GitHub Models</b> instead: every GitHub account gets free, rate-limited access. Create a GitHub token, put it in <code>.env.local</code> as <code>GITHUB_TOKEN</code>, and ask Copilot to use GitHub Models for this route. Everything else in this lesson (backend only, key in env, input limits, cost thinking) stays the same."),
             h("How costs work"),
             table(
               ["Factor", "Effect on cost"],
@@ -168,6 +169,7 @@ Log what it did, and email me if it fails.`, "Prompt"),
                 ["Docs and design tools", "\"Build this page to match the design file.\""],
               ],
             ),
+            teen("Copilot's Agent mode in VS Code can use MCP servers too. Open the Command Palette and search for <b>MCP: Add Server</b>, then follow the same safety rules below."),
             h("Adding one"),
             steps([
               "Find the official MCP server for the tool (its docs usually have a \"Claude Code\" or \"MCP\" page).",

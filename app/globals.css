@@ -238,6 +238,7 @@ p code,li code,td code{background:var(--soft);padding:1px 5px;border-radius:4px}
 .callout.note{background:var(--soft);border-color:var(--mute)}
 .callout.example{background:color-mix(in srgb,#2e6f8e 10%,var(--bg));border-color:#2e6f8e}
 .callout.mistakes{background:var(--soft);border-color:var(--ink)}
+.callout.teen{background:color-mix(in srgb,#7c5cff 9%,var(--bg));border-color:#7c5cff}
 .takeaways{margin:30px 0 8px;padding:20px 22px;border-radius:14px;background:var(--ink);color:var(--bg)}
 .takeaways strong{font-family:Geist,system-ui,sans-serif;font-size:17px}
 .takeaways ul{margin:8px 0 0;padding-left:20px}
@@ -579,6 +580,7 @@ h1,h2,h3{font-weight:500}
 .callout.note{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--mute)}
 .callout.example{background:#eef1ff;border-color:#5566ff}
 .callout.mistakes{background:var(--card);border:1px solid var(--line);border-left:3px solid #0c0d10}
+.callout.teen{background:#f4f0ff;border-color:#7c5cff}
 .takeaways{border-radius:12px;background:radial-gradient(80% 140% at 100% 0%,rgba(185,168,255,.28),transparent 60%),#0c0d10}
 pre{background:#0f1117;border:1px solid #1f2330;border-radius:10px}
 .check{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;box-shadow:var(--shadow);position:relative;overflow:hidden}

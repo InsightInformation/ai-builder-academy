@@ -1,5 +1,5 @@
 import type { Module } from "../types";
-import { img, checklist, code, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, ul, warn } from "../h";
+import { teen, img, checklist, code, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, ul, warn } from "../h";
 
 const m02: Module = {
   t: "Your AI dev setup",
@@ -30,6 +30,17 @@ const m02: Module = {
               "<b>Git:</b> on Mac, open Terminal and type <code>git --version</code>. If it offers to install developer tools, click Install. On Windows, download from git-scm.com and accept the defaults.",
               "<b>Claude Code:</b> follow the install command on the official page. It's one line you paste into the terminal. Then type <code>claude</code> and sign in with your Claude account when asked.",
             ]),
+            teen(join(
+              p("Claude Code and Claude accounts are for people 18 and older. You'll use Claude through <b>GitHub Copilot</b> instead, which runs inside VS Code. GitHub accounts are allowed from age 13. Install VS Code, Node.js and Git exactly as above, then:"),
+              steps([
+                "Create a free account at <b>github.com</b> (you need it for the next lesson anyway).",
+                "If you're a student, apply for <b>GitHub Education</b> at education.github.com with your school email or student ID. Verified students get Copilot free; on that plan Copilot chooses the AI model for you.",
+                "To pick Claude by name, a parent or guardian can add a paid <b>Copilot Pro</b> plan. Then choose a Claude model from the model menu in the chat box.",
+                "In VS Code, open Extensions, install <b>GitHub Copilot</b> and sign in with GitHub.",
+                "Open the Chat panel and switch its mode to <b>Agent</b>. Agent mode reads your project, edits files and asks before running commands, like Claude Code.",
+              ]),
+              p("For the rest of the course: wherever a lesson says <b>Claude Code</b>, use <b>Copilot in Agent mode</b> with the same prompt. Open your project with <b>File → Open Folder</b> instead of typing <code>claude</code>, and run commands in VS Code's own terminal (<b>Terminal → New Terminal</b>). Skip the <code>claude --version</code> check below; a signed-in Copilot icon in VS Code means you're ready."),
+            )),
             shot("Each installer's final \"done\" screen"),
             warn("Only install from the official sites above. Search ads sometimes point to look-alike download pages."),
             h("Check everything worked"),
@@ -46,7 +57,7 @@ claude --version`, "Type in the terminal"),
               "Re-run that tool's installer.",
               "Still stuck? Copy the exact message into Claude in your browser and ask what to do on your operating system.",
             ]),
-            note("Claude Code needs a paid Claude plan. If you'd rather try free tools first, see the next chapter's comparison; the course method works with any of them."),
+            note("Claude Code needs a paid Claude plan, and you must be 18 or older to use it. If you'd rather try free tools first, see the next chapter's comparison; the course method works with any of them."),
             h("What each tool actually does in a build"),
             p("When you ask Claude Code for a feature, it edits files (you review them in <b>VS Code</b>), runs your app with <b>Node.js</b>, and saves checkpoints with <b>Git</b>. Knowing which tool is doing what makes error messages far less mysterious: an error mentioning <code>npm</code> is a Node problem, one mentioning <code>commit</code> is a Git problem."),
             exercise("install and verify", ["Install VS Code, Node.js (LTS), Git and Claude Code in that order.", "Open a fresh terminal and run the four version commands above.", "Run <code>cd</code> into your <code>ai-builder</code> folder, then type <code>claude</code> and sign in.", "Ask Claude Code: <i>\"What folder are you in, and what files can you see?\"</i> Confirm the answer matches reality."], "30–45 min"),
@@ -130,7 +141,8 @@ git reset --hard HEAD    # throw away ALL uncommitted changes`, "Emergency undo"
             table(
               ["Tool", "What it is", "Best for", "Trade-off"],
               [
-                ["<b>Claude Code</b>", "An AI agent in your terminal that works on your project folder", "Real projects you own and keep growing", "Uses a terminal; needs a paid plan"],
+                ["<b>Claude Code</b>", "An AI agent in your terminal that works on your project folder", "Real projects you own and keep growing", "Uses a terminal; needs a paid plan; 18+"],
+                ["<b>GitHub Copilot (Agent mode)</b>", "An AI agent inside VS Code that can use Claude models", "Students under 18 following this course", "Picking Claude by name needs Copilot Pro"],
                 ["<b>Cursor</b>", "A code editor with AI built in", "Editing and understanding code with AI help", "You steer more by hand"],
                 ["<b>Lovable</b>", "Builds apps from a chat in your browser", "Fast visual prototypes", "Harder to customize deeply or move elsewhere"],
                 ["<b>Replit</b>", "Build and host apps in the browser", "Quick experiments without installing anything", "Less control over hosting and costs"],
@@ -183,6 +195,7 @@ git reset --hard HEAD    # throw away ALL uncommitted changes`, "Emergency undo"
             ),
             img("m02-permission-prompt.png", "A permission prompt. Claude Code says what the command is for and shows it in full. Read it, then choose Yes once, Yes for this kind of command, or No."),
             tip("Always start Claude Code from <b>inside your project folder</b>, never from your home folder. That keeps its work contained."),
+            teen("Copilot in Agent mode shows the command and waits for you to click <b>Continue</b> before running it. Use exactly the same rules from the table above. Open only your project folder in VS Code, so it works where you expect."),
             h("Keeping secrets secret"),
             p("Later you'll get <b>API keys</b>: long passwords that let your app use services like Stripe and Supabase. Some are safe to share; secret ones can cost you money or expose customer data if leaked."),
             steps([

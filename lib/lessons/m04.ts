@@ -1,5 +1,5 @@
 import type { Module } from "../types";
-import { img, checklist, code, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, ul, warn } from "../h";
+import { teen, img, checklist, code, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, ul, warn } from "../h";
 
 const m04: Module = {
   t: "Project 1: personal tool",
@@ -37,6 +37,7 @@ git add -A && git commit -m "Start"`, "Create the project"),
             img("m04-create-next-app.png", "create-next-app asks one question. Press Enter to accept \"Yes, use recommended defaults\"."),
             h("Get the plan"),
             code(`claude`, "Start Claude Code in the project folder"),
+            teen("Open the project folder in VS Code (<b>File → Open Folder</b>), open Copilot Chat in <b>Agent</b> mode, and send the planning prompt below. Mention <code>.github/copilot-instructions.md</code> where it says CLAUDE.md."),
             code(`Read SPEC.md and CLAUDE.md.
 Plan the build as a numbered list of small tasks, each testable in 5 minutes.
 Don't write code yet.`, "Planning prompt"),
@@ -63,6 +64,7 @@ Don't write code yet.`, "Planning prompt"),
             h("Run the app"),
             p("Open a <b>second</b> terminal tab in the project folder (keep Claude Code running in the first) and start the app:"),
             code(`npm run dev`, "Start the app locally"),
+            teen("Run <code>npm run dev</code> in VS Code's terminal (<b>Terminal → New Terminal</b>) and keep Copilot Chat open in the side panel. Same loop, one window."),
             p("Open <b>http://localhost:3000</b> in your browser. Leave this running; the page updates automatically as files change."),
             shot("Two terminal tabs: Claude Code in one, npm run dev in the other"),
             h("The loop for each task"),

@@ -27,7 +27,10 @@ export default function Privacy() {
       <p>If you earn a certificate, anyone with its ID can view the name on it and the issue date at the verification page. Nothing else about you is public.</p>
 
       <h2>Who we share it with</h2>
-      <p>We never sell your data. We use trusted providers to run the site: Supabase (accounts and database), Stripe (payments) and Vercel (hosting). They process data only to provide their service.</p>
+      <p>We never sell your data. We use trusted providers to run the site: Supabase (accounts and database), Stripe (payments), Vercel (hosting), Resend (email) and Anthropic (the AI tutor and email support, which receive the questions you send them). They process data only to provide their service.</p>
+
+      <h2>Students under 18</h2>
+      <p>The course is for ages 13 and up; we do not knowingly collect information from children under 13. Students aged 13 to 17 need permission from a parent, guardian or their school. The first time you open the AI tutor, it asks your age group so it can apply extra safety rules for students under 18 and point them to the right tools. Parents, guardians and schools can ask us to see or delete a student&apos;s data at {SITE.contactEmail}.</p>
 
       <h2>Your choices</h2>
       <p>You can ask us to see, correct or delete your data at any time by emailing {SITE.contactEmail}. Deleting your account removes your progress and certificate.</p>

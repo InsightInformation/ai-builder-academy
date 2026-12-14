@@ -1,5 +1,5 @@
 import type { Module } from "../types";
-import { flow, img, checklist, code, example, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, ul, warn } from "../h";
+import { teen, flow, img, checklist, code, example, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, ul, warn } from "../h";
 
 const m00: Module = {
   t: "Start here: ship in 60 minutes",
@@ -44,7 +44,7 @@ const m00: Module = {
               [
                 ["A computer", "Mac or Windows laptop or desktop. Chromebooks and tablets won't work from Module 2 on."],
                 ["About 5 hours a week", "Two or three focused sessions. Short daily sessions beat one long weekend session."],
-                ["An AI coding tool", "We use Claude Code, which needs a paid Claude plan (about the cost of a streaming subscription). Module 2 covers setup."],
+                ["An AI coding tool", "We use Claude Code, which needs a paid Claude plan (about the cost of a streaming subscription). Under 18? You use Claude through GitHub Copilot instead. Module 2 covers setup for both."],
                 ["Free accounts", "GitHub, Vercel, Supabase and Stripe all have free tiers. You'll create each one when a lesson needs it."],
               ],
             ),
@@ -137,6 +137,7 @@ const m00: Module = {
             p("Stuck? Use our sample: <i>a dog-walking service in your town, for people who work long hours</i>."),
             h("Step 2: Ask for the page"),
             p("Open Claude at <b>claude.ai</b>. Copy this prompt, replace the brackets, and send it:"),
+            teen("Claude accounts are for people 18 and older. Create a free GitHub account instead (allowed from age 13), open <b>github.com/copilot</b>, and send the same prompt there. It answers with the same kind of code; you'll see the page itself when you open the file in the next steps."),
             code(`Build a single-file HTML landing page for [your idea, e.g. a dog-walking service in Tampa].
 The customer is [who, e.g. busy professionals who work long hours].
 Include:

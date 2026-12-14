@@ -12,6 +12,8 @@ export const code = (s: string, label?: string) =>
   `<div class="codeblock">${label ? `<div class="codelabel">${esc(label)}</div>` : ""}<pre><code>${esc(s)}</code></pre></div>`;
 export const tip = (x: string, title = "Tip") => `<aside class="callout tip"><strong>${title}</strong><div>${x}</div></aside>`;
 export const warn = (x: string, title = "Watch out") => `<aside class="callout warn"><strong>${title}</strong><div>${x}</div></aside>`;
+// Callout for students under 18, who use Claude through GitHub Copilot instead of Claude Code.
+export const teen = (x: string) => `<aside class="callout teen"><strong>Under 18? Using GitHub Copilot</strong><div>${x}</div></aside>`;
 export const note = (x: string, title = "Good to know") => `<aside class="callout note"><strong>${title}</strong><div>${x}</div></aside>`;
 export const example = (x: string, title = "Example") => `<aside class="callout example"><strong>${title}</strong><div>${x}</div></aside>`;
 export const table = (head: string[], rows: string[][]) =>

@@ -1,5 +1,5 @@
 import type { Module } from "../types";
-import { img, doc, checklist, code, example, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, ul, warn } from "../h";
+import { teen, img, doc, checklist, code, example, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, ul, warn } from "../h";
 
 const m10: Module = {
   t: "Capstone: launch and sell",
@@ -105,6 +105,7 @@ const m10: Module = {
           t: "Landing page and pricing",
           b: join(
             lead("Your landing page has one job: help the right person understand what you do and take the next step. Five parts are enough."),
+            teen("You can build and launch your product at any age. To take real payments, a parent or guardian needs to own the Stripe account (Module 7), and they should be part of any decision about registering a business or signing agreements."),
             goals(["Build a landing page with the five essential parts", "Set an honest first price", "Avoid claims that break trust or the law"]),
             h("The five parts"),
             steps([
