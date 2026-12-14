@@ -49,7 +49,25 @@ export async function GET(req: Request) {
     .slice(0, 25)
     .map((u) => ({ email: u.email ?? "", created: u.created_at, provider: u.app_metadata?.provider ?? "email", paid: paidIds.has(u.id) }));
 
+  // Referral payouts: pending commissions grouped by referrer; "due" = past the 14-day refund window.
+  const { data: refs } = await db.from("referrals").select("referrer,commission_cents,status,created_at");
+  const { data: refBy } = await db.from("referrers").select("user_id,code,rate,payout_email");
+  const emailOf = new Map(users.map((u) => [u.id, u.email ?? ""]));
+  const cutoff = Date.now() - 14 * 864e5;
+  const payouts = (refBy ?? []).map((r) => {
+    const mine = (refs ?? []).filter((x) => x.referrer === r.user_id);
+    const sum = (f: (x: (typeof mine)[number]) => boolean) => mine.filter(f).reduce((n, x) => n + x.commission_cents, 0) / 100;
+    return {
+      userId: r.user_id, email: emailOf.get(r.user_id) ?? "", code: r.code, rate: r.rate, payoutEmail: r.payout_email,
+      sales: mine.filter((x) => x.status !== "refunded").length,
+      due: sum((x) => x.status === "pending" && new Date(x.created_at).getTime() < cutoff),
+      waiting: sum((x) => x.status === "pending" && new Date(x.created_at).getTime() >= cutoff),
+      paid: sum((x) => x.status === "paid"),
+    };
+  }).filter((p) => p.sales > 0 || p.paid > 0).sort((a, b) => b.due - a.due);
+
   return NextResponse.json({
+    payouts,
     students: users.length,
     enrolled: paidIds.size,
     certificates: certs ?? 0,

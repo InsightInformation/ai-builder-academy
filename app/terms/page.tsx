@@ -38,6 +38,15 @@ export default function Terms() {
       <h2>9. Limitation of liability</h2>
       <p>The course is provided &quot;as is&quot;. To the extent the law allows, our total liability for any claim is limited to the amount you paid us.</p>
 
+      <h2>9a. Referral program</h2>
+      <p>
+        Anyone with an account can share a personal referral link. When someone buys through your link within 30 days of clicking it, you earn the
+        commission rate shown in your dashboard (25% unless we agree otherwise in writing) on the amount they paid, excluding tax. Commissions are paid by
+        PayPal, usually monthly, once the purchase is past the {SITE.refundDays}-day refund window. Refunded purchases earn nothing. You can&apos;t earn
+        on your own purchases. Don&apos;t use spam, misleading claims (including promises of income or results), or paid ads that bid on our name; we may
+        withhold commissions and close referral accounts that break these rules. You&apos;re responsible for any taxes on what you earn. We may change or
+        end the program at any time; commissions already earned will still be paid.
+      </p>
       <h2>10. Changes and contact</h2>
       <p>We may update these terms and will post the new date above. These terms are governed by the laws of {SITE.state}, USA. Questions: {SITE.contactEmail}.</p>
     </Legal>

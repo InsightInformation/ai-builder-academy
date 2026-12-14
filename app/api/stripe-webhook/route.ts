@@ -37,6 +37,7 @@ export async function POST(req: Request) {
         ({ error } = await db.from("enrollments").upsert({ user_id: uid, paid: true, tier: "full", stripe_session_id: s.id }));
       }
       if (error) return NextResponse.json({ error: "Could not save enrollment" }, { status: 500 }); // Stripe retries
+      await recordReferral(db, s);
     }
   }
 
@@ -47,6 +48,7 @@ export async function POST(req: Request) {
     if (pi && charge.refunded) {
       const { data } = await stripe.checkout.sessions.list({ payment_intent: pi, limit: 1 });
       const userId = data[0]?.client_reference_id;
+      if (data[0]?.id) await db.from("referrals").update({ status: "refunded" }).eq("session_id", data[0].id).eq("status", "pending");
       const plan = data[0]?.metadata?.plan ?? "full";
       // Refunding the $77 upgrade puts them back on Starter; refunding $20 or $97 removes paid access.
       if (userId && plan === "starter") {
@@ -59,4 +61,22 @@ export async function POST(req: Request) {
   }
 
   return NextResponse.json({ received: true });
+}
+
+// Credits the person whose referral link led to this purchase. Never blocks the unlock.
+async function recordReferral(db: ReturnType<typeof admin>, s: Stripe.Checkout.Session) {
+  const code = s.metadata?.ref;
+  if (!code) return;
+  try {
+    const { data: r } = await db.from("referrers").select("user_id,rate").eq("code", code).maybeSingle();
+    if (!r || r.user_id === s.client_reference_id) return;
+    const amount = Math.max(0, (s.amount_total ?? 0) - (s.total_details?.amount_tax ?? 0));
+    if (!amount) return;
+    await db.from("referrals").upsert(
+      { session_id: s.id, referrer: r.user_id, buyer_email: s.customer_details?.email ?? s.customer_email ?? null, plan: s.metadata?.plan ?? null, amount_cents: amount, commission_cents: Math.round((amount * r.rate) / 100) },
+      { onConflict: "session_id", ignoreDuplicates: true },
+    );
+  } catch (e) {
+    console.error("referral not recorded:", (e as Error).message);
+  }
 }

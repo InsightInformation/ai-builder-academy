@@ -1,4 +1,5 @@
 import JsonLd from "@/components/JsonLd";
+import RefCapture from "@/components/RefCapture";
 import type { Metadata } from "next";
 import "./globals.css";
 import AuthRedirect from "@/components/AuthRedirect";
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           email: "hello@aibuilderacademy.app",
           sameAs: ["https://www.instagram.com/aibuilderacademy", "https://www.facebook.com/profile.php?id=1553406144513127"],
         }} />
+        <RefCapture />
         <AuthRedirect />
         {children}
         <Tracking />

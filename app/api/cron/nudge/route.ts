@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
-import { admin, M } from "@/lib/server";
+import { admin, isAdmin, M } from "@/lib/server";
+import { freeSequence, render, starterSequence } from "@/lib/emails";
 import { SITE } from "@/lib/config";
 import { unsubSig } from "@/lib/unsub";
 
@@ -26,6 +27,8 @@ export async function GET(req: Request) {
   const { data: progress } = await db.from("progress").select("user_id,data,updated_at");
   const { data: certs } = await db.from("certificates").select("user_id");
   const certified = new Set((certs ?? []).map((c) => c.user_id));
+  const { data: enr } = await db.from("enrollments").select("user_id,paid,tier,created_at");
+  const enrolled = new Map((enr ?? []).map((e) => [e.user_id, e]));
   const byUser = new Map((progress ?? []).map((p) => [p.user_id, p]));
   const totalPages = M.reduce((n, m) => n + m.ch.reduce((k, c) => k + c.pg.length, 0), 0);
 
@@ -33,11 +36,34 @@ export async function GET(req: Request) {
   let sent = 0;
   for (const u of users) {
     if (!u.email || !u.email_confirmed_at || certified.has(u.id) || u.user_metadata?.no_emails) continue;
+    if (isAdmin(u)) continue;
     const row = byUser.get(u.id);
+    const unsubUrl = `${SITE_URL}/api/unsubscribe?u=${u.id}&s=${unsubSig(u.id)}`;
+    const firstName = String(u.user_metadata?.full_name || u.user_metadata?.name || "").split(" ")[0];
+    const e = enrolled.get(u.id);
+    const tier = e?.paid ? "full" : e?.tier === "starter" ? "starter" : "free";
+    // Sales follow-ups first (at most one email per person per day).
+    const ageDays = Math.floor((now - new Date(u.created_at).getTime()) / DAY);
+    const doneKeys = Object.keys((row?.data as Prog)?.done ?? {});
+    const seq =
+      tier === "free"
+        ? freeSequence(ageDays, firstName, doneKeys.length > 0)
+        : tier === "starter" && e?.created_at
+          ? starterSequence(Math.floor((now - new Date(e.created_at).getTime()) / DAY), firstName)
+          : null;
+    if (seq) {
+      const { text, html } = render(seq, SITE_URL, unsubUrl);
+      const { error } = await resend.emails.send({
+        from: `${SITE.name} <noreply@aibuilderacademy.app>`, replyTo: SITE.contactEmail, to: u.email, subject: seq.subject, text, html,
+        headers: { "List-Unsubscribe": `<${unsubUrl}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" },
+      });
+      if (!error) sent++;
+      continue;
+    }
     const last = new Date(row?.updated_at ?? u.created_at).getTime();
     const idle = Math.floor((now - last) / DAY);
     const started = !!row && Object.keys((row.data as Prog)?.done ?? {}).length > 0;
-    const due = started ? idle === 3 || idle === 10 : idle === 1 || idle === 4;
+    const due = started ? idle === 3 || idle === 10 : tier === "free" ? idle === 1 : idle === 1 || idle === 4;
     if (!due) continue;
 
     const first = String(u.user_metadata?.full_name || u.user_metadata?.name || "").split(" ")[0];

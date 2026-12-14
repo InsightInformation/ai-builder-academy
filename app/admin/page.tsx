@@ -10,6 +10,7 @@ type Stats = {
   revenue: { amount: number; refunded: number; currency: string; payments: number } | null;
   modules: { module: number; title: string; takers: number; passed: number; attempts: number; avgBest: number }[];
   recent: { email: string; created: string; provider: string; paid: boolean }[];
+  payouts?: { userId: string; email: string; code: string; rate: number; payoutEmail: string | null; sales: number; due: number; waiting: number; paid: number }[];
 };
 
 export default function Admin() {
@@ -48,6 +49,20 @@ export default function Admin() {
               ))}</tbody>
             </table></div>
             <p className="small">A low pass rate or many attempts on one module usually means a lesson needs clearer explanation.</p>
+            <h2 style={{ fontSize: 22, marginTop: 30 }}>Referral payouts</h2>
+            {!s.payouts?.length ? <p className="small">No referral sales yet.</p> : (
+              <div className="tw"><table className="restable">
+                <thead><tr><th>Referrer</th><th>Code</th><th>Rate</th><th>Sales</th><th>Due now</th><th>In refund window</th><th>Paid</th><th>PayPal</th><th></th></tr></thead>
+                <tbody>{s.payouts.map((p) => (
+                  <tr key={p.userId}><td>{p.email}</td><td>{p.code}</td><td>{p.rate}%</td><td>{p.sales}</td><td>{money(p.due, "USD")}</td><td>{money(p.waiting, "USD")}</td><td>{money(p.paid, "USD")}</td><td>{p.payoutEmail || "—"}</td>
+                    <td>{p.due > 0 && <button className="btn ghost" onClick={async () => {
+                      if (!window.confirm(`Mark ${money(p.due, "USD")} as paid to ${p.payoutEmail || p.email}? Only do this after sending the PayPal payment.`)) return;
+                      try { await api("/api/admin/referrals", { referrer: p.userId }); setS(await api<Stats>("/api/admin/stats")); } catch (e) { setErr((e as Error).message); }
+                    }}>Mark paid</button>}</td></tr>
+                ))}</tbody>
+              </table></div>
+            )}
+            <p className="small">Pay commissions monthly by PayPal once they are past the 14-day refund window, then click Mark paid.</p>
             <h2 style={{ fontSize: 22, marginTop: 30 }}>Newest students</h2>
             <div className="tw"><table className="restable">
               <thead><tr><th>Email</th><th>Joined</th><th>Signed in with</th><th>Paid</th></tr></thead>

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
 import { getTier, userFrom } from "@/lib/server";
+import { referrerOf } from "@/lib/referral";
 
 // plan "starter" = $20 (Modules 1–2). plan "full" = $97, or the $77 upgrade if they already own Starter.
 export async function POST(req: Request) {
@@ -22,6 +23,11 @@ export async function POST(req: Request) {
   const key = process.env.STRIPE_SECRET_KEY?.trim();
   if (!key || !price) return NextResponse.json({ error: "Payments are not set up yet." }, { status: 500 });
 
+  // Referral credit: only a real code that isn't the buyer's own.
+  const ref = typeof body?.ref === "string" ? body.ref.toLowerCase() : "";
+  const referrer = ref ? await referrerOf(ref).catch(() => null) : null;
+  const refMeta: Record<string, string> = referrer && referrer.user_id !== user.id ? { ref } : {};
+
   const site = process.env.NEXT_PUBLIC_SITE_URL || new URL(req.url).origin;
   const stripe = new Stripe(key);
   if (!price.startsWith("price_")) {
@@ -33,7 +39,7 @@ export async function POST(req: Request) {
     mode: "payment",
     line_items: [{ price, quantity: 1 }],
     client_reference_id: user.id, // the webhook uses this to unlock the right account
-    metadata: { plan },
+    metadata: { plan, ...refMeta },
     customer_email: user.email,
     allow_promotion_codes: true,
     success_url: `${site}/learn?enrolled=${plan}&sid={CHECKOUT_SESSION_ID}`,

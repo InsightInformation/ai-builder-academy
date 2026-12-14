@@ -9,6 +9,8 @@ import type { PublicModule } from "@/lib/types";
 import { SITE } from "@/lib/config";
 import StudyPlan, { type Plan as StudyPlanT } from "@/components/StudyPlan";
 import ReviewCard from "@/components/ReviewCard";
+import InviteCard from "@/components/InviteCard";
+import { storedRef } from "@/components/RefCapture";
 import Tutor from "@/components/Tutor";
 import { trackCheckout, trackPurchase, trackSignup } from "@/lib/track";
 
@@ -87,7 +89,7 @@ export default function CourseApp() {
       const wantPlan: Plan | null = q.get("enroll") === "starter" ? "starter" : q.get("enroll") ? "full" : null;
       if (first && wantPlan && !(first.tier === "full" || (wantPlan === "starter" && first.tier === "starter"))) {
         try {
-          const { url } = await api<{ url: string }>("/api/checkout", { plan: wantPlan });
+          const { url } = await api<{ url: string }>("/api/checkout", { plan: wantPlan, ref: storedRef() });
           trackCheckout(wantPlan);
           window.location.href = url;
           return;
@@ -212,7 +214,7 @@ export default function CourseApp() {
     setBusy(true);
     setBuying(plan);
     try {
-      const { url } = await api<{ url: string }>("/api/checkout", { plan });
+      const { url } = await api<{ url: string }>("/api/checkout", { plan, ref: storedRef() });
       trackCheckout(tier === "starter" && plan === "full" ? "upgrade" : plan);
       window.location.href = url;
     } catch (e) {
@@ -273,6 +275,7 @@ export default function CourseApp() {
         </div>
         {prog.plan && !complete && <StudyPlan plan={prog.plan} onSave={(plan) => setProg((s) => ({ ...s, plan }))} />}
         <ReviewCard course={C} done={prog.done} current={nextStep} />
+        <InviteCard />
         {SITE.communityUrl && (
           <a className="community" href={SITE.communityUrl} target="_blank" rel="noopener noreferrer">
             <div><strong>Join the student community</strong><div className="small">Share your builds, get unstuck and meet other students.</div></div>

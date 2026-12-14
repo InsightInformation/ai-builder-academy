@@ -1,0 +1,94 @@
+import { SITE } from "@/lib/config";
+
+// Follow-up emails sent by the daily cron. Honest and specific: no income or success promises.
+export type Mail = { subject: string; lines: string[]; cta: { label: string; path: string } };
+
+const hi = (first: string) => (first ? `Hi ${first},` : "Hi,");
+
+// Free accounts that haven't bought, by days since sign-up. One email per day at most.
+export function freeSequence(day: number, first: string, startedM0: boolean): Mail | null {
+  switch (day) {
+    case 3:
+      return {
+        subject: startedM0 ? "What comes after your first page" : "Your first live page takes about an hour",
+        lines: [
+          hi(first),
+          startedM0
+            ? "Nice work getting into Module 0. Once your page is live, the next step is the setup real builders use."
+            : "Module 0 is free and walks you through publishing a real web page with AI, step by step. Most people finish it in under an hour.",
+          `Modules 1 and 2 (the ${SITE.starterPrice} Starter) show you how software actually works and set up your full AI dev environment: the same tools you'll use to build every project after that.`,
+          `If you move on to the full course later, your ${SITE.starterPrice} counts toward the ${SITE.foundingPrice} price.`,
+        ],
+        cta: startedM0 ? { label: `Get Starter for ${SITE.starterPrice}`, path: "/learn?enroll=starter" } : { label: "Start Module 0", path: "/learn" },
+      };
+    case 5:
+      return {
+        subject: "From idea to launched product: what the full course covers",
+        lines: [
+          hi(first),
+          "Here's the path the full academy takes you through, one short lesson at a time:",
+          "• A personal tool you use yourself\n• An app with accounts and a database\n• Payments, so you can charge for what you build\n• AI features and automations\n• Security, cost and quality checks\n• A capstone: your own idea, launched",
+          "Every step is written out, there's an AI tutor inside each lesson, and a unit test after each module so you know you've got it.",
+        ],
+        cta: { label: "See the full course", path: "/#curriculum" },
+      };
+    case 7:
+      return {
+        subject: "\"I'm not technical.\" That's who this is for",
+        lines: [
+          hi(first),
+          "The most common worry we hear: \"I've never coded.\" The course assumes that. You learn to describe what you want, have AI write the code, then test and fix it. The skill is directing the AI, and that's what each lesson practices.",
+          `If it isn't for you, you can get a full refund within ${SITE.refundDays} days as long as you've completed less than ${SITE.refundMaxPct}% of the course.`,
+          "Questions? Just reply to this email.",
+        ],
+        cta: { label: `Start with Starter (${SITE.starterPrice})`, path: "/learn?enroll=starter" },
+      };
+    case 10:
+      return {
+        subject: "The founding price",
+        lines: [
+          hi(first),
+          `The full academy is ${SITE.foundingPrice} for the first ${SITE.foundingSeats} students. After that it goes to ${SITE.regularPrice}.`,
+          `That's all 11 modules, five projects plus your own capstone, the AI tutor, unit tests and a verifiable certificate, with lifetime access. Or start smaller with Starter for ${SITE.starterPrice}.`,
+          "This is the last email in this series. Your free Module 0 stays yours either way.",
+        ],
+        cta: { label: `Enroll for ${SITE.foundingPrice}`, path: "/learn?enroll=1" },
+      };
+  }
+  return null;
+}
+
+// Starter students, by days since buying Starter.
+export function starterSequence(day: number, first: string): Mail | null {
+  if (day === 4)
+    return {
+      subject: "Ready for your first real project?",
+      lines: [
+        hi(first),
+        "Once your AI dev setup is done (Module 2), Module 4 is where you build your first real project: a personal tool you'll actually use.",
+        `Upgrade for ${SITE.upgradePrice}: your ${SITE.starterPrice} already counts toward the full ${SITE.foundingPrice}.`,
+      ],
+      cta: { label: `Upgrade for ${SITE.upgradePrice}`, path: "/learn?enroll=1" },
+    };
+  if (day === 9)
+    return {
+      subject: "Accounts, payments, and your own idea",
+      lines: [
+        hi(first),
+        "The full course takes you from your setup to an app with user accounts and a database, then payments, AI features, and finally launching your own idea in the capstone.",
+        `The founding price is for the first ${SITE.foundingSeats} students. Upgrade for ${SITE.upgradePrice} any time.`,
+      ],
+      cta: { label: `Upgrade for ${SITE.upgradePrice}`, path: "/learn?enroll=1" },
+    };
+  return null;
+}
+
+export function render(mail: Mail, siteUrl: string, unsub: string) {
+  const url = `${siteUrl}${mail.cta.path}`;
+  const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const text = `${mail.lines.join("\n\n")}\n\n${mail.cta.label}: ${url}\n\n— AI Builder Academy\n\nDon't want these emails? Unsubscribe: ${unsub}`;
+  const html = `<div style="font:15px/1.6 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#0c0d10;max-width:560px">${mail.lines
+    .map((l) => `<p>${esc(l).replace(/\n/g, "<br>")}</p>`)
+    .join("")}<p><a href="${url}" style="display:inline-block;background:#0c0d10;color:#fff;padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:600">${esc(mail.cta.label)}</a></p><p>— AI Builder Academy</p><p style="font-size:12px;color:#5d6672">You're getting this because you have an AI Builder Academy account. <a href="${unsub}" style="color:#5d6672">Unsubscribe</a>.</p></div>`;
+  return { text, html };
+}
