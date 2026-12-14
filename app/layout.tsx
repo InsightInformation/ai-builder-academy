@@ -14,6 +14,7 @@ export const metadata: Metadata = {
   openGraph: { type: "website", siteName: "AI Builder Academy", url: SITE, title: "AI Builder Academy — Turn your idea into real software", description: DESC },
   twitter: { card: "summary_large_image", title: "AI Builder Academy — Turn your idea into real software", description: DESC },
   description: DESC,
+  other: { "facebook-domain-verification": "02tbwmxiomy98h6kwouvhw4ghychvb" },
 };
 
 export const viewport = { themeColor: "#fafaf8", colorScheme: "light" as const };
