@@ -60,7 +60,7 @@ const m07: Module = {
               "Open the product and copy the <b>price ID</b> (starts with <code>price_</code>).",
               "<b>Developers → API keys</b>: copy the <b>secret key</b> (<code>sk_test_…</code>).",
             ]),
-            shot("Stripe product page in sandbox with the price ID visible"),
+            img("m07-stripe-price-id.png", "A test product in your Stripe sandbox (note the Sandbox bar at the top). On the price row, click ⋯ then Copy price ID: that price_… value goes in your .env.local."),
             code(`STRIPE_SECRET_KEY=sk_test_...
 STRIPE_PRICE_ID=price_...`, ".env.local"),
             h("Step 2: Build checkout and the webhook"),
