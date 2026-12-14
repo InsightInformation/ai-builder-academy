@@ -11,6 +11,7 @@ export default function Footer() {
           <Link href="/guides">Free guides</Link>
           <Link href="/about">About</Link>
           <Link href="/gift">Give as a gift</Link>
+          <Link href="/schools">For schools</Link>
           <Link href="/contact">Contact</Link>
           <Link href="/refunds">Refund policy</Link>
           <Link href="/terms">Terms</Link>

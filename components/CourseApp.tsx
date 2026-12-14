@@ -51,6 +51,7 @@ export default function CourseApp() {
   const [buying, setBuying] = useState<Plan | null>(null);
   const [msg, setMsg] = useState("");
   const [welcome, setWelcome] = useState(false);
+  const [joined, setJoined] = useState(false);
   // A wrong knowledge-check answer locks the options briefly, then reshuffles them.
   const [miss, setMiss] = useState<{ id: string; n: number; locked: boolean } | null>(null);
   const loadedProg = useRef(false);
@@ -84,13 +85,27 @@ export default function CourseApp() {
       try {
         const g = new URLSearchParams(window.location.search).get("gift")?.toUpperCase();
         if (g && /^GIFT-[A-Z0-9]{10}$/.test(g)) localStorage.setItem("aiba_gift", g);
+        const k = new URLSearchParams(window.location.search).get("class")?.toUpperCase();
+        if (k && /^CLASS-[A-HJ-NP-Z2-9]{8}$/.test(k)) localStorage.setItem("aiba_class", k);
       } catch {}
       if (!s.session) {
         const e = new URLSearchParams(window.location.search).get("enroll");
         return router.replace(e === "starter" ? "/login?next=starter" : e ? "/login?next=enroll" : "/login");
       }
-      const first = await api<CourseRes>("/api/course").catch((e) => { setError((e as Error).message); return null; });
+      let first = await api<CourseRes>("/api/course").catch((e) => { setError((e as Error).message); return null; });
       if (first) setData(first);
+      // Joining a class: redeem the stored class code once, then reload the course.
+      const classCode = (() => { try { return localStorage.getItem("aiba_class"); } catch { return null; } })();
+      if (classCode) {
+        try {
+          const r = await api<{ status: string; message: string }>("/api/redeem", { code: classCode });
+          const fresh = await api<CourseRes>("/api/course").catch(() => null);
+          if (fresh) { first = fresh; setData(fresh); }
+          if (r.status === "ok") setJoined(true); else setMsg(r.message);
+        } catch (e) { setMsg((e as Error).message); }
+        try { localStorage.removeItem("aiba_class"); } catch {}
+        if (window.location.search.includes("class=")) history.replaceState(null, "", "/learn");
+      }
       const q = new URLSearchParams(window.location.search);
       const wantPlan: Plan | null = q.get("enroll") === "starter" ? "starter" : q.get("enroll") ? "full" : null;
       if (first && wantPlan && !(first.tier === "full" || (wantPlan === "starter" && first.tier === "starter"))) {
@@ -202,6 +217,7 @@ export default function CourseApp() {
           <span className="small">{SITE.refundShort}.</span>
         </div>
       </div>
+      <p className="small" style={{ marginTop: 12 }}>Have a class code from your teacher? <a href="/join">Enter it here</a>.</p>
     </div>
   );
 
@@ -270,6 +286,7 @@ export default function CourseApp() {
         <h1 style={{ fontSize: "clamp(28px,4vw,42px)" }}>{started ? `Welcome back${firstName ? `, ${firstName}` : ""}.` : `Welcome${firstName ? `, ${firstName}` : ""}. Let's build.`}</h1>
         <p style={{ color: "var(--mute)", marginTop: 0 }}>{complete ? "You've completed every module. Your certificate is ready." : started ? "Pick up right where you left off." : "Start with Module 0 and you'll publish a real web page in under an hour."}</p>
         {!prog.plan && !complete && <StudyPlan onSave={(plan) => setProg((s) => ({ ...s, plan }))} />}
+        {joined && <div className="banner pass"><strong>You&apos;re in your class.</strong> Modules 1–10, all project files and your certificate path are unlocked.</div>}
         {welcome && <div className="banner pass"><strong>{starter ? "You're in." : "You're enrolled."}</strong> {starter ? "Modules 1 and 2 are unlocked." : "Modules 1–10, all project files and your certificate path are unlocked."} A receipt is on its way to your email.</div>}
         <div className="continue">
           <div>

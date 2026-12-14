@@ -36,6 +36,13 @@ export async function POST(req: Request) {
   const since = new Date(Date.now() - 864e5).toISOString();
   const { count } = await db.from("tutor_log").select("id", { count: "exact", head: true }).eq("user_id", user.id).gte("created_at", since);
   const used = count ?? 0;
+  // Site-wide safety cap on AI spend: TUTOR_DAILY_CAP questions per rolling 24 hours (default 1500, roughly $30–40/day).
+  const cap = Number(process.env.TUTOR_DAILY_CAP) || 1500;
+  const { count: all } = await db.from("tutor_log").select("id", { count: "exact", head: true }).gte("created_at", since);
+  if ((all ?? 0) >= cap && !isAdmin(user)) {
+    console.error(`tutor: site-wide daily cap of ${cap} reached`);
+    return NextResponse.json({ error: "The tutor is very busy today and is paused for a few hours. Keep going with the lesson; it will be back soon." }, { status: 429 });
+  }
   if (used >= limit) return NextResponse.json({ error: `You've used today's ${limit} tutor questions. More unlock in 24 hours; in the meantime, the lesson's exercise and checklist are the best next step.`, remaining: 0 }, { status: 429 });
 
   // Keep the conversation short and clean.

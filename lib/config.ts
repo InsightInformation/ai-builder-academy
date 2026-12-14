@@ -15,5 +15,5 @@ export const SITE = {
   refundShort: "14-day refund if under 25% complete",
   legalName: "AI Builder Academy", // trade name; no LLC yet
   state: "Florida", // governing law
-  updated: "December 13, 2026",
+  updated: "December 14, 2026",
 };

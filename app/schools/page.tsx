@@ -1,0 +1,58 @@
+import Link from "next/link";
+import Legal from "@/components/Legal";
+import { SITE } from "@/lib/config";
+import SchoolForm from "./SchoolForm";
+
+export const metadata = {
+  title: "AI Builder Academy for schools: free class pilot",
+  description:
+    "A self-paced course where students use AI tools to plan, build and launch a real web app. Free pilot for one class; school pricing by quote.",
+  alternates: { canonical: "/schools" },
+};
+
+export default function Schools() {
+  return (
+    <Legal dated={false} title="AI Builder Academy for schools">
+      <p>
+        Most students have used AI to answer questions. Very few have used it to build something real. {SITE.name} is a self-paced online
+        course where students use AI tools to plan, build, test and launch their own web app, step by step. No coding background is needed,
+        so it fits any program, not only computer classes.
+      </p>
+
+      <h2>What students get</h2>
+      <ul>
+        <li>11 modules and 44 short lessons, from a first live web page to launching a project of their own</li>
+        <li>Five hands-on projects with starter and finished code</li>
+        <li>A knowledge check on every lesson, a graded unit test for every module, and a verifiable certificate of completion</li>
+        <li>A built-in AI tutor in every lesson that explains and coaches instead of doing the work for them</li>
+        <li>Self-paced: works as a class unit, an elective, enrichment or independent study</li>
+      </ul>
+
+      <h2>How it works for a class</h2>
+      <ol>
+        <li>We send you one class code with a seat for each student.</li>
+        <li>Students open <strong>aibuilderacademy.app/join</strong>, create a free account and enter the code. The full course unlocks.</li>
+        <li>They work at their own pace. Every lesson and test saves automatically.</li>
+      </ol>
+
+      <h2>Start with a free pilot</h2>
+      <p>
+        We offer one free class pilot per school so you can see how students do before you commit. After the pilot, school pricing is per
+        student and quoted for your school. We can invoice your school or accept a purchase order.
+      </p>
+
+      <h2>Request a pilot or a quote</h2>
+      <SchoolForm />
+
+      <h2>Questions</h2>
+      <p>
+        <strong>Do students need to know how to code?</strong> No. The course starts from zero.<br />
+        <strong>What do students need?</strong> A Mac or Windows computer where they can install software, and internet access.
+        School-managed Chromebooks and locked-down laptops usually can't install the build tools used from Module 1 on, so check with your IT team first.<br />
+        <strong>How old do students need to be?</strong> 13 or older. Students under 18 need permission from a parent, guardian or their school.<br />
+        <strong>Can I try it first?</strong> Yes. Module 0 is free for anyone: <Link href="/learn">try it here</Link>, or ask us for full review access.
+      </p>
+      <p className="small">Prefer email? Write to {SITE.contactEmail}.</p>
+    </Legal>
+  );
+}
