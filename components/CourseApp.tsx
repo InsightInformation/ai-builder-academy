@@ -106,7 +106,9 @@ export default function CourseApp() {
         setGuest(true);
         setData(free);
         const saved = readGuest();
-        if (saved) setProg((p) => ({ ...p, ...saved, cur: "home" }));
+        // From a poster QR code (?start=1): first-time visitors land straight in lesson 1.
+        const jump = q0.get("start") && !saved?.done?.m0c0p0 ? "m0c0p0" : "home";
+        setProg((p) => ({ ...p, ...(saved || {}), cur: jump, seen: jump === "home" ? saved?.seen : { ...(saved?.seen || {}), m0c0p0: true } }));
         loadedProg.current = true;
         return;
       }
@@ -342,7 +344,7 @@ export default function CourseApp() {
           {complete ? <Link className="btn red" href="/certificate">View certificate</Link>
             : <button className="btn red" onClick={() => go(nextStep === "done" ? "m0c0p0" : nextStep)}>{started ? "Continue" : "Start Module 0"}</button>}
         </div>
-        {(prog.plan || guest) && !complete && <StudyPlan plan={prog.plan} onSave={(plan) => setProg((s) => ({ ...s, plan }))} />}
+        {(prog.plan || (guest && doneCount > 0)) && !complete && <StudyPlan plan={prog.plan} onSave={(plan) => setProg((s) => ({ ...s, plan }))} />}
         {!guest && <ReviewCard course={C} done={prog.done} current={nextStep} />}
         {!guest && <InviteCard />}
         {SITE.communityUrl && (
