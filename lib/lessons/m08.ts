@@ -114,6 +114,7 @@ Limits: Use only facts in the notes. Never invent details.`, "Model instructions
           b: join(
             lead("Some of the most valuable software runs while you sleep: a morning sales summary, a weekly cleanup, a reminder email the night before an appointment. These are scheduled jobs."),
             goals(["Run code automatically on a schedule", "Read and write cron expressions", "Protect, log and monitor every job"]),
+            flow([["Schedule fires", "cron, e.g. 8am daily"], ["Protected route", "checks the secret"], ["Job does one task", "e.g. counts bookings"], ["Log and alert", "emails you if it fails"]], "What happens every time a scheduled job runs."),
             h("Where to run them"),
             table(
               ["Option", "Good for", "Notes"],
@@ -144,6 +145,7 @@ Log what it did, and email me if it fails.`, "Prompt"),
             note("A silent automation that quietly stopped last month is worse than none. Alerts are not optional."),
             h("Make jobs safe to run twice"),
             p("Schedulers sometimes run a job twice or retry after a failure. Design each job so a second run doesn't double the effect: for example, send a reminder only if <code>reminder_sent</code> is still false, then set it to true. Professionals call this <b>idempotent</b>."),
+            flow([["Job starts"], ["Already sent?", "check reminder_sent"], ["No: send it", "then mark it sent"], ["Yes: skip it", "no duplicate email"]], "Safe to run twice: check before you act, mark it done after."),
             exercise("schedule a daily job", ["Ask Claude Code for a protected route that emails you a daily summary (or logs one).", "Protect it with a secret so only your scheduler can call it.", "Schedule it with a cron expression for a time 5 minutes from now and watch it run.", "Call the route without the secret and confirm it's refused."], "30 min"),
             checklist(["The job ran on schedule", "Calling it without the secret is refused", "It logs what it did each run"]),
             takeaways([
@@ -160,6 +162,7 @@ Log what it did, and email me if it fails.`, "Prompt"),
             lead("MCP (Model Context Protocol) is a standard way to plug AI agents into other tools: your database, GitHub, a browser, business apps. It turns Claude Code from a code writer into an assistant that can check things for you."),
             goals(["Explain what MCP adds to an AI agent", "Connect one MCP server to Claude Code", "Apply least-privilege safety rules"]),
             h("What it unlocks"),
+            flow([["You ask", "in plain English"], ["Claude Code", "picks the right tool"], ["MCP server", "the plug for one tool"], ["Your tool", "database, GitHub, browser"]], "MCP sits between Claude Code and your other tools. Answers come back the same way."),
             table(
               ["Connect", "Then you can ask"],
               [

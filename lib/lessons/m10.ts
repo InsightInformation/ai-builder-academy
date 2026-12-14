@@ -1,5 +1,5 @@
 import type { Module } from "../types";
-import { teen, img, doc, checklist, code, example, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, ul, warn } from "../h";
+import { flow, teen, img, doc, checklist, code, example, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, ul, warn } from "../h";
 
 const m10: Module = {
   t: "Capstone: launch and sell",
@@ -13,7 +13,8 @@ const m10: Module = {
           b: join(
             lead("You can now build almost anything. The question becomes: what's worth building? The ideas that earn money fastest share a few traits, and you can test for them before writing a line of code."),
             goals(["Score an idea on the traits that predict people will pay", "Run five problem interviews before you build", "Decide whether to build, rework or drop an idea"]),
-            h("Score your idea"),
+            
+            flow([["Idea"], ["Score it", "aim for 16 out of 20"], ["Talk to five people", "about their problem"], ["Smallest version", "one core feature"], ["First 10 users", "direct outreach"]], "The capstone path, from idea to paying users."),h("Score your idea"),
             table(
               ["Trait", "Question", "1 (weak) → 5 (strong)"],
               [
@@ -108,6 +109,7 @@ const m10: Module = {
             teen("You can build and launch your product at any age. To take real payments, a parent or guardian needs to own the Stripe account (Module 7), and they should be part of any decision about registering a business or signing agreements."),
             goals(["Build a landing page with the five essential parts", "Set an honest first price", "Avoid claims that break trust or the law"]),
             h("The five parts"),
+            flow([["Headline", "the outcome"], ["Who it's for"], ["Three benefits", "in customers' words"], ["Price", "or a waitlist"], ["One button"]], "A landing page, top to bottom. Five parts are enough."),
             steps([
               "<b>Headline:</b> the outcome, not the features. \"Never lose track of a booking again\" beats \"Booking management software\".",
               "<b>Who it's for:</b> \"For independent dog walkers and pet sitters.\"",
@@ -160,6 +162,7 @@ I built something to fix it: [one sentence]. Here's early access with 40% off
 for the first 10 people: [link]. I'd love your honest feedback.`, "Outreach template"),
             doc("Outreach message and community post", `<h4>Direct message to an interviewee</h4><blockquote>Hi Maria, when we talked last month you said you spend Sunday nights rescheduling walks over text. I built something to fix that: clients book and pay on your own page, and reminders go out automatically. Here's early access with 40% off for the first 10 walkers: walkbook.app/early. I'd love your honest feedback, even if it's "not for me".</blockquote><h4>Post in a local dog walkers group (rules allow tools posts on Fridays)</h4><blockquote>Fellow walkers: how do you handle bookings? I was losing 2 to 3 hours a week to rescheduling texts, so I built a simple booking page with card payment and next-day reminders. It's free to try for 14 days and I'm looking for 10 walkers to tell me what's missing. Happy to set it up with you on a call. Not trying to spam, so I'll only post this once.</blockquote>`),
             h("After launch: the weekly routine"),
+            flow([["Talk to one user"], ["Fix what they report"], ["Check errors and costs"], ["Ship a small improvement"]], "Every week after launch.", "Repeat every week"),
             table(
               ["When", "Do"],
               [

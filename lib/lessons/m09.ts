@@ -1,5 +1,5 @@
 import type { Module } from "../types";
-import { doc, img, checklist, code, example, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, ul, warn } from "../h";
+import { flow, doc, img, checklist, code, example, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, ul, warn } from "../h";
 
 const m09: Module = {
   t: "Security, cost and quality checks",
@@ -36,6 +36,7 @@ const m09: Module = {
 Don't fix anything yet.`, "Audit prompt"),
             doc("Audit report: 9 pass, 3 fail", `<table><thead><tr><th>#</th><th>Check</th><th>Result</th><th>Evidence</th></tr></thead><tbody><tr><td>1</td><td>Secret keys only in environment variables</td><td><span class="pass">PASS</span></td><td>No keys found in code; .env.local is in .gitignore</td></tr><tr><td>2</td><td>Every table has row-level security</td><td><span class="pass">PASS</span></td><td>bookings, profiles: RLS on, policies use auth.uid()</td></tr><tr><td>3</td><td>Users can only read their own data</td><td><span class="pass">PASS</span></td><td>Tested with second account: 0 rows returned</td></tr><tr><td>4</td><td>Paid features unlocked only by the webhook</td><td><span class="pass">PASS</span></td><td>app/api/stripe-webhook/route.ts verifies the signature</td></tr><tr><td>5</td><td>Forms validate on the backend too</td><td><span class="fail">FAIL</span></td><td>app/api/bookings/route.ts accepts a booking with no date</td></tr><tr><td>6</td><td>Error messages don't reveal internals</td><td><span class="fail">FAIL</span></td><td>Login error shows the raw database message</td></tr><tr><td>7</td><td>Admin pages require an admin role</td><td><span class="pass">PASS</span></td><td>middleware.ts checks role before /admin</td></tr><tr><td>8</td><td>File uploads limit type and size</td><td>N/A</td><td>No uploads in this app</td></tr><tr><td>9</td><td>Packages updated, no critical warnings</td><td><span class="pass">PASS</span></td><td>npm audit: 0 critical, 2 moderate</td></tr><tr><td>10</td><td>HTTPS everywhere</td><td><span class="pass">PASS</span></td><td>Vercel serves HTTPS on all pages</td></tr><tr><td>11</td><td>Spending limits on paid APIs</td><td><span class="fail">FAIL</span></td><td>No monthly limit set in the AI provider settings</td></tr><tr><td>12</td><td>Database backups enabled</td><td><span class="pass">PASS</span></td><td>Daily backups on in Supabase</td></tr></tbody></table><p class="docnote">Next step: fix the three FAILs one at a time, starting with #5 (anyone could create broken bookings), then re-run the audit.</p>`),
             p("Then fix failures one at a time, committing after each, and re-run the audit until all 12 pass."),
+            flow([["AI audit", "pass or fail, with evidence"], ["You verify", "check three points yourself"], ["Fix one failure", "commit after each"]], "The security loop: audit, verify, fix, then audit again until all 12 pass.", "Repeat until all 12 pass"),
             warn("Points 2, 3 and 4 are non-negotiable. Failing any of them means real users could see each other's data or get your product free."),
             note("This list is in your Resources page as a printable checklist."),
             h("How to verify a point yourself"),
@@ -56,6 +57,7 @@ Don't fix anything yet.`, "Audit prompt"),
             lead("An AI reviewing its own work tends to approve it, just like people do. The fix is simple: get a fresh reviewer with no attachment to the code."),
             goals(["Run a review in a fresh AI session", "Triage findings by risk", "Fix high-risk issues before launch"]),
             h("The fresh-session review"),
+            flow([["Build session", "wrote the code"], ["New session", "no memory of building it"], ["Review", "risks rated high, medium, low"], ["Fix high first", "back in the build session"]], "A fresh session reviews without the urge to approve its own work."),
             steps([
               "Exit Claude Code and start a <b>new session</b>, so it has no memory of building the app.",
               "Give it the reviewer role and ask it to find problems, not confirm success.",
@@ -113,6 +115,7 @@ webhook unlocking access. Run them and show me the results.
 Then temporarily break the booking feature to prove the test fails, and undo it.`, "Prompt"),
             img("m09-tests.png", "Top: the double-booking check was removed on purpose, and exactly one test catches it. Bottom: the check is restored and all six tests pass."),
             h("A test that never fails proves nothing"),
+            flow([["Write the test"], ["Break the feature", "the test must fail"], ["Undo the break", "the test passes"], ["Run before deploys", "npm test"]], "How to know a test is checking something real."),
             p("The last line of that prompt matters. If you break the feature and the test still passes, the test isn't checking anything real. Always see a test fail once."),
             h("Make it a habit"),
             steps([
@@ -152,6 +155,7 @@ Then temporarily break the booking feature to prove the test fails, and undo it.
             ),
             h("Caching: the biggest saver"),
             p("If many users ask the same question, or you summarize the same document twice, save the first answer and reuse it. Caching can cut AI costs dramatically for repeated requests."),
+            flow([["User asks"], ["Check saved answers"], ["New question", "call the AI, save the answer"], ["Repeat question", "reuse it: instant and free"]], "Caching: pay for an answer once, reuse it after that."),
             code(`Look at how this app calls paid APIs. Where could costs spike?
 Add caching for repeated AI requests and a per-user daily limit.`, "Cost review prompt"),
             h("Weekly check (5 minutes)"),

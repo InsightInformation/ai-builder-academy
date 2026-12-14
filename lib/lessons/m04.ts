@@ -1,5 +1,5 @@
 import type { Module } from "../types";
-import { teen, img, checklist, code, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, ul, warn } from "../h";
+import { clip, teen, img, checklist, code, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, ul, warn } from "../h";
 
 const m04: Module = {
   t: "Project 1: personal tool",
@@ -119,6 +119,7 @@ Find the cause before changing code.`, "Example bug report"),
           b: join(
             lead("Your app works on your computer. Now you'll put it on the internet with automatic updates: every time you push to GitHub, the live site updates within a minute."),
             goals(["Make sure your app builds before deploying", "Connect GitHub to Vercel for automatic deploys", "Read and fix a failed deploy"]),
+            clip("m04-deploy-to-vercel", "Putting your app online with Vercel"),
             h("Step 1: Check it builds"),
             code(`npm run build`, "Production build check"),
             p("This creates the version that runs online. If it shows errors, paste them to Claude Code and fix them first; Vercel would fail the same way."),

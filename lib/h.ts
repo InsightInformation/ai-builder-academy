@@ -32,16 +32,20 @@ export const takeaways = (items: string[]) =>
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 export const shot = (caption: string) => "";
 // Simple step diagram: boxes joined by arrows; wraps to a vertical stack on phones. loop=true adds a "repeat" marker.
-export const flow = (steps: [string, string?][], caption: string, loop = false) =>
+export const flow = (steps: [string, string?][], caption: string, loop: boolean | string = false) =>
   `<figure class="flow"><div class="flowrow${steps.length > 4 ? " many" : ""}">${steps
     .map(([t, d], i) => `${i ? '<span class="flowarrow" aria-hidden="true">→</span>' : ""}<div class="flowbox"><b>${t}</b>${d ? `<span>${d}</span>` : ""}</div>`)
-    .join("")}${loop ? '<span class="flowarrow" aria-hidden="true">↺</span><div class="flowloop">Repeat until it works</div>' : ""}</div><figcaption>${caption}</figcaption></figure>`;
+    .join("")}${loop ? `<span class="flowarrow" aria-hidden="true">↺</span><div class="flowloop">${typeof loop === "string" ? loop : "Repeat until it works"}</div>` : ""}</div><figcaption>${caption}</figcaption></figure>`;
 // Real screenshot: put the file in public/lessons/ and swap shot("…") for img("file.png", "…").
 export const img = (file: string, caption: string) =>
   `<figure><img src="/lessons/${file}" alt="${caption.replace(/"/g, "&quot;")}" loading="lazy"><figcaption>${caption}</figcaption></figure>`;
 // Video: paste the YouTube or Vimeo embed URL.
 export const video = (src: string, title: string) =>
   `<div class="video"><iframe src="${src}" title="${title.replace(/"/g, "&quot;")}" allowfullscreen loading="lazy"></iframe></div>`;
+
+// Walkthrough video hosted with the site: file in public/videos/ (poster image with the same name, .jpg).
+export const clip = (name: string, title: string) =>
+  `<figure class="clip"><video controls playsinline preload="none" poster="/videos/${name}.jpg" aria-label="${title.replace(/"/g, "&quot;")}"><source src="/videos/${name}.mp4" type="video/mp4"></video><figcaption>Watch: ${title} (about 1 minute, captions built in)</figcaption></figure>`;
 
 export const join = (...parts: string[]) => parts.join("");
 

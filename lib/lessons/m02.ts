@@ -1,5 +1,5 @@
 import type { Module } from "../types";
-import { teen, img, checklist, code, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, ul, warn } from "../h";
+import { clip, teen, img, checklist, code, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, ul, warn } from "../h";
 
 const m02: Module = {
   t: "Your AI dev setup",
@@ -13,6 +13,7 @@ const m02: Module = {
           b: join(
             lead("This is the only lesson that feels like \"setting up a computer\". Do it once, carefully, and you're ready for every project after. Budget 30 to 45 minutes."),
             goals(["Install the four tools every project in this course uses", "Verify each install from the terminal", "Fix the most common install problems on your own"]),
+            clip("m02-install-and-check", "Installing and checking your tools"),
             h("What you're installing and why"),
             table(
               ["Tool", "What it's for", "Get it from"],

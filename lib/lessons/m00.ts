@@ -1,5 +1,5 @@
 import type { Module } from "../types";
-import { teen, flow, img, checklist, code, example, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, ul, warn } from "../h";
+import { clip, teen, flow, img, checklist, code, example, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, ul, warn } from "../h";
 
 const m00: Module = {
   t: "Start here: ship in 60 minutes",
@@ -132,6 +132,7 @@ const m00: Module = {
               "Improve the copy by describing your real customer",
               "Test the page like a visitor, on desktop and phone",
             ]),
+            clip("m00-first-live-page", "Your first live page, start to finish"),
             h("Step 1: Pick an idea and a customer"),
             p("Choose anything: a side business, a service you could offer, a club, a product you wish existed. Then name one specific customer. \"Busy nurses who work 12-hour shifts\" beats \"pet owners\"."),
             p("Stuck? Use our sample: <i>a dog-walking service in your town, for people who work long hours</i>."),

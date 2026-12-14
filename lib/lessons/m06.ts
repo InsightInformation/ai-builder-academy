@@ -1,5 +1,5 @@
 import type { Module } from "../types";
-import { img, doc, checklist, code, example, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, warn } from "../h";
+import { clip, img, doc, checklist, code, example, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, warn } from "../h";
 
 const m06: Module = {
   t: "Debugging without panic",
@@ -154,6 +154,7 @@ Find the cause before changing code.`, "Error report prompt"),
           b: join(
             lead("Sometimes the AI tries fix after fix and makes things worse. Recognizing this early, and resetting, is one of the most valuable habits you'll build."),
             goals(["Spot the warning signs of an AI fix loop early", "Reset cleanly with Git and a fresh session", "Ask for diagnosis before more code"]),
+            clip("m06-debug-without-panic", "Debugging without panic"),
             h("Warning signs"),
             table(
               ["Sign", "What's happening"],
