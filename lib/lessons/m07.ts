@@ -1,5 +1,5 @@
 import type { Module } from "../types";
-import { flow, checklist, code, example, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, warn } from "../h";
+import { img, flow, checklist, code, example, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, warn } from "../h";
 
 const m07: Module = {
   t: "Payments and going live",
@@ -135,7 +135,7 @@ stripe listen --forward-to localhost:3000/api/stripe-webhook`, "Stripe CLI"),
               ],
             ),
             warn("Anything starting with <code>NEXT_PUBLIC_</code> is visible to every visitor. Never put a secret key in a variable with that prefix."),
-            shot("Vercel Environment Variables page (values hidden)"),
+            img("m07-vercel-env-add.png", "Adding a key in Vercel: paste the name and value, and choose Secret so nobody can read the value again after saving.") + img("m07-vercel-env.png", "Saved keys show only their name, never the value (the lock). Vercel reminds you to Redeploy: a new key only takes effect after the next deployment."),
             h("After changing variables"),
             p("Vercel only reads environment variables when it builds. After adding or changing one: <b>Deployments → ⋯ → Redeploy</b>. Locally, restart <code>npm run dev</code>."),
             h("If a key leaks"),
