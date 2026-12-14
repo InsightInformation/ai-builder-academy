@@ -18,7 +18,7 @@ export const resend = () => new Resend(process.env.RESEND_API_KEY);
 export const stripe = () => new Stripe(process.env.STRIPE_SECRET_KEY!.trim());
 
 // Senders whose mail goes straight to the owner (verification codes, billing notices), never answered by AI.
-const SYSTEM_DOMAINS = ["zoho.com", "zohomail.com", "zohocorp.com", "stripe.com", "vercel.com", "supabase.com", "supabase.io", "resend.com", "resend.dev", "google.com", "apple.com", "github.com"];
+const SYSTEM_DOMAINS = ["zoho.com", "zohomail.com", "zohocorp.com", "stripe.com", "vercel.com", "supabase.com", "supabase.io", "resend.com", "resend.dev", "google.com", "apple.com", "github.com", "instagram.com", "facebook.com", "facebookmail.com", "meta.com", "metamail.com"];
 
 export function parseAddress(raw: string): { name: string; email: string } {
   const m = raw.match(/^\s*"?([^"<]*)"?\s*<([^>]+)>\s*$/);
