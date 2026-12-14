@@ -11,6 +11,8 @@ import StudyPlan, { type Plan as StudyPlanT } from "@/components/StudyPlan";
 import ReviewCard from "@/components/ReviewCard";
 import InviteCard from "@/components/InviteCard";
 import { storedRef } from "@/components/RefCapture";
+
+const storedGift = () => { try { return localStorage.getItem("aiba_gift"); } catch { return null; } };
 import Tutor from "@/components/Tutor";
 import { trackCheckout, trackPurchase, trackSignup } from "@/lib/track";
 
@@ -79,6 +81,10 @@ export default function CourseApp() {
         return;
       }
       const { data: s } = await client.auth.getSession();
+      try {
+        const g = new URLSearchParams(window.location.search).get("gift")?.toUpperCase();
+        if (g && /^GIFT-[A-Z0-9]{10}$/.test(g)) localStorage.setItem("aiba_gift", g);
+      } catch {}
       if (!s.session) {
         const e = new URLSearchParams(window.location.search).get("enroll");
         return router.replace(e === "starter" ? "/login?next=starter" : e ? "/login?next=enroll" : "/login");
@@ -89,7 +95,7 @@ export default function CourseApp() {
       const wantPlan: Plan | null = q.get("enroll") === "starter" ? "starter" : q.get("enroll") ? "full" : null;
       if (first && wantPlan && !(first.tier === "full" || (wantPlan === "starter" && first.tier === "starter"))) {
         try {
-          const { url } = await api<{ url: string }>("/api/checkout", { plan: wantPlan, ref: storedRef() });
+          const { url } = await api<{ url: string }>("/api/checkout", { plan: wantPlan, ref: storedRef(), gift: storedGift() });
           trackCheckout(wantPlan);
           window.location.href = url;
           return;
@@ -113,14 +119,14 @@ export default function CourseApp() {
       const email = s.session.user.email || null;
       if (bought && gotIt(first)) {
         trackPurchase(plan, sid, email);
-        setWelcome(true);
+        setWelcome(true); try { localStorage.removeItem("aiba_gift"); } catch {}
         history.replaceState(null, "", "/learn");
       } else if (bought) {
         setMsg("Confirming your payment… this takes a few seconds.");
         for (let i = 0; i < 8; i++) {
           await new Promise((r) => setTimeout(r, 2500));
           const fresh = await api<CourseRes>("/api/course").catch(() => null);
-          if (gotIt(fresh)) { trackPurchase(plan, sid, email); setData(fresh); setMsg(""); setWelcome(true); history.replaceState(null, "", "/learn"); break; }
+          if (gotIt(fresh)) { trackPurchase(plan, sid, email); setData(fresh); setMsg(""); setWelcome(true); try { localStorage.removeItem("aiba_gift"); } catch {} history.replaceState(null, "", "/learn"); break; }
         }
         setMsg((m) => (m.startsWith("Confirming") ? "Payment received but still processing. Refresh in a minute; if your modules are still locked, email us and we'll fix it right away." : m));
       }
@@ -214,7 +220,7 @@ export default function CourseApp() {
     setBusy(true);
     setBuying(plan);
     try {
-      const { url } = await api<{ url: string }>("/api/checkout", { plan, ref: storedRef() });
+      const { url } = await api<{ url: string }>("/api/checkout", { plan, ref: storedRef(), gift: storedGift() });
       trackCheckout(tier === "starter" && plan === "full" ? "upgrade" : plan);
       window.location.href = url;
     } catch (e) {

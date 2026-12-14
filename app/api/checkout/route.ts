@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import Stripe from "stripe";
 import { getTier, userFrom } from "@/lib/server";
 import { referrerOf } from "@/lib/referral";
+import { findGift, validGift } from "@/lib/gift";
 
 // plan "starter" = $20 (Modules 1–2). plan "full" = $97, or the $77 upgrade if they already own Starter.
 export async function POST(req: Request) {
@@ -34,14 +35,17 @@ export async function POST(req: Request) {
     console.error(`checkout: the ${plan} price ID does not start with price_ (check Vercel env vars)`);
     return NextResponse.json({ error: "Checkout is misconfigured. Please try again shortly." }, { status: 500 });
   }
+  // Redeeming a gift: apply its code automatically (full course or the Starter upgrade only).
+  const giftCode = typeof body?.gift === "string" ? body.gift.toUpperCase() : "";
+  const promo = plan !== "starter" && validGift(giftCode) ? await findGift(stripe, giftCode).catch(() => null) : null;
   try {
     const session = await stripe.checkout.sessions.create({
+    ...(promo ? { discounts: [{ promotion_code: promo.id }] } : { allow_promotion_codes: true }),
     mode: "payment",
     line_items: [{ price, quantity: 1 }],
     client_reference_id: user.id, // the webhook uses this to unlock the right account
     metadata: { plan, ...refMeta },
     customer_email: user.email,
-    allow_promotion_codes: true,
     success_url: `${site}/learn?enrolled=${plan}&sid={CHECKOUT_SESSION_ID}`,
     cancel_url: `${site}/learn`,
   });

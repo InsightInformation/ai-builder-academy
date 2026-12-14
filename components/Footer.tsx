@@ -9,6 +9,7 @@ export default function Footer() {
           <Link href="/#curriculum">Curriculum</Link>
           <Link href="/#pricing">Pricing</Link>
           <Link href="/about">About</Link>
+          <Link href="/gift">Give as a gift</Link>
           <Link href="/contact">Contact</Link>
           <Link href="/refunds">Refund policy</Link>
           <Link href="/terms">Terms</Link>

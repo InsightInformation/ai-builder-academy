@@ -1,6 +1,9 @@
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
+import { Resend } from "resend";
 import { admin } from "@/lib/server";
+import { findGift, issueGift } from "@/lib/gift";
+import { SITE } from "@/lib/config";
 
 // Stripe calls this after payment events. Only a verified webhook can unlock (or re-lock) the course.
 // Events to send from Stripe: checkout.session.completed, checkout.session.async_payment_succeeded, charge.refunded
@@ -23,6 +26,19 @@ export async function POST(req: Request) {
 
   if (event.type === "checkout.session.completed" || event.type === "checkout.session.async_payment_succeeded") {
     const s = event.data.object as Stripe.Checkout.Session;
+    // Gift purchase: create a one-use code for the full course and email it to the buyer.
+    if (s.metadata?.plan === "gift") {
+      if (s.payment_status !== "paid") return NextResponse.json({ received: true });
+      try {
+        const { code, created } = await issueGift(stripe, s);
+        if (created) await emailGift(s, code);
+        await recordReferral(db, s);
+      } catch (e) {
+        console.error("gift not issued:", (e as Error).message);
+        return NextResponse.json({ error: "Could not issue gift" }, { status: 500 }); // Stripe retries
+      }
+      return NextResponse.json({ received: true });
+    }
     // "no_payment_required" = a 100%-off promotion code, which should still unlock the course.
     if (s.client_reference_id && (s.payment_status === "paid" || s.payment_status === "no_payment_required")) {
       const plan = s.metadata?.plan ?? "full";
@@ -47,6 +63,12 @@ export async function POST(req: Request) {
     const pi = typeof charge.payment_intent === "string" ? charge.payment_intent : charge.payment_intent?.id;
     if (pi && charge.refunded) {
       const { data } = await stripe.checkout.sessions.list({ payment_intent: pi, limit: 1 });
+      // A refunded gift: switch its code off so it can't be redeemed.
+      if (data[0]?.metadata?.plan === "gift") {
+        const piObj = await stripe.paymentIntents.retrieve(pi).catch(() => null);
+        const promo = piObj?.metadata?.gift_code ? await findGift(stripe, piObj.metadata.gift_code) : null;
+        if (promo) await stripe.promotionCodes.update(promo.id, { active: false });
+      }
       const userId = data[0]?.client_reference_id;
       if (data[0]?.id) await db.from("referrals").update({ status: "refunded" }).eq("session_id", data[0].id).eq("status", "pending");
       const plan = data[0]?.metadata?.plan ?? "full";
@@ -79,4 +101,14 @@ async function recordReferral(db: ReturnType<typeof admin>, s: Stripe.Checkout.S
   } catch (e) {
     console.error("referral not recorded:", (e as Error).message);
   }
+}
+
+async function emailGift(s: Stripe.Checkout.Session, code: string) {
+  const to = s.customer_details?.email;
+  if (!to || !process.env.RESEND_API_KEY) return;
+  const site = process.env.NEXT_PUBLIC_SITE_URL || "https://www.aibuilderacademy.app";
+  const link = `${site}/learn?enroll=1&gift=${code}`;
+  const text = `Thank you for giving AI Builder Academy.\n\nGift code: ${code}\n\nForward this email, or share this link with the person you're giving it to:\n${link}\n\nThey create a free account and the full course unlocks at no charge. The code works once and never expires.\n\nRefunds: within ${SITE.refundDays} days if the code hasn't been used. Just reply to this email.\n\n— AI Builder Academy`;
+  const html = `<div style="font:15px/1.6 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#0c0d10;max-width:560px"><p>Thank you for giving AI Builder Academy.</p><div style="border:1px solid #e3e5e8;border-radius:14px;padding:22px;text-align:center;margin:18px 0"><div style="font-size:13px;color:#5d6672;letter-spacing:.05em">GIFT CODE</div><div style="font:600 26px ui-monospace,Menlo,monospace;letter-spacing:.06em;margin:6px 0 14px">${code}</div><a href="${link}" style="display:inline-block;background:#0c0d10;color:#fff;padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:600">Redeem the gift</a></div><p>Forward this email or share the button link with the person you're giving it to. They create a free account and the full course unlocks at no charge. The code works once and never expires.</p><p style="font-size:13px;color:#5d6672">Refunds: within ${SITE.refundDays} days if the code hasn't been used. Just reply to this email.</p><p>— AI Builder Academy</p></div>`;
+  await new Resend(process.env.RESEND_API_KEY).emails.send({ from: `${SITE.name} <noreply@aibuilderacademy.app>`, replyTo: SITE.contactEmail, to, subject: "Your AI Builder Academy gift code", text, html });
 }

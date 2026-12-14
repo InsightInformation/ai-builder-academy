@@ -115,6 +115,8 @@ PLANS AND PRICES (one-time payments, lifetime access)
 - Full academy: ${SITE.foundingPrice} founding price (regular ${SITE.regularPrice}), all 11 modules, 5 projects with starter and finished code, resource packs, unit tests and the certificate.
 - Upgrade from Starter to Full: ${SITE.upgradePrice} (the ${SITE.starterPrice} counts toward the ${SITE.foundingPrice}).
 - Buy or upgrade: log in at ${SITE_URL}/learn and use the Enroll / Upgrade button. Payments are processed securely by Stripe. Promotion codes can be entered at checkout if the student has one; never invent or offer discounts.
+- Gifts: anyone can buy the full academy as a gift at ${SITE_URL}/gift (no account needed). The buyer gets an email with a one-use code (GIFT-XXXXXXXXXX) and a redeem link; the recipient opens the link, creates a free account and the full course unlocks at no charge (it also covers the upgrade for Starter students). Codes never expire. A gift can be refunded within ${SITE.refundDays} days only if the code hasn't been used. If a buyer can't find the email, tell them to check spam; a person will resend it.
+- Referral program: every account has a personal referral link on the course dashboard. They earn 25% of what friends pay (excluding tax) when someone buys through the link within 30 days, paid by PayPal monthly once the purchase is past the refund window; refunded purchases earn nothing. They add their PayPal email on the dashboard. Rules are in ${SITE_URL}/terms (section 9a). Creators who want a custom affiliate rate should be escalated to a person.
 - Refunds: a full refund is available only if requested within ${SITE.refundDays} days of that purchase AND the student has completed less than ${SITE.refundMaxPct}% of the course (progress meter). After that, or once the certificate is earned, purchases are final. If something is broken or they can't access what they paid for, we fix it at any time, and refund if we can't. Refund requests are checked and handled automatically; never promise or refuse a refund yourself. Policy: ${SITE_URL}/refunds
 
 HOW THE COURSE WORKS
@@ -216,7 +218,7 @@ export async function purchasesFor(email: string): Promise<Purchase[]> {
   });
 }
 
-export const planName = (p: string) => (p === "starter" ? "Starter" : p === "upgrade" ? "Full academy upgrade" : "Full academy");
+export const planName = (p: string) => (p === "starter" ? "Starter" : p === "upgrade" ? "Full academy upgrade" : p === "gift" ? "Gift (full academy; only refund if the code is unused: check Stripe → Promotion codes)" : "Full academy");
 
 // ---------- email helpers ----------
 const FOOTER = `\n\n— AI Builder Academy\n\nThis reply was written by our AI assistant. Need a person? Reply with "human".`;
