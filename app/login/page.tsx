@@ -17,7 +17,7 @@ export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
-  const [usePassword, setUsePassword] = useState(false);
+  const [usePassword, setUsePassword] = useState(true);
   const [mode, setMode] = useState<"signup" | "login">("signup");
   const [msg, setMsg] = useState<{ ok?: boolean; text: string } | null>(null);
   const [busy, setBusy] = useState(false);
@@ -65,7 +65,7 @@ export default function Login() {
       setBusy(false);
       if (error) return setMsg({ text: error.message });
       if (data.session) return router.push(next);
-      return setMsg({ ok: true, text: "Check your email to confirm your account." });
+      return setMsg({ ok: true, text: `Almost done: open the email we just sent to ${email} and tap Confirm. You'll land right back in your course.` });
     }
     const { error } = await client.auth.signInWithPassword({ email, password });
     setBusy(false);
@@ -84,7 +84,7 @@ export default function Login() {
         <span className="eyebrow">{starterPlan ? "STARTER PLAN" : enrolling ? "FOUNDING ENROLLMENT" : "MODULE 0 IS FREE"}</span>
         <h1 style={{ fontSize: "clamp(28px,4vw,40px)" }}>{enrolling ? "Create your account to enroll" : "Start learning free"}</h1>
         <p style={{ color: "var(--mute)", marginTop: 0 }}>
-          {enrolling ? "One step, then you'll go straight to secure checkout." : "Module 0 is free. Your progress saves automatically."}
+          {enrolling ? "One step, then you'll go straight to secure checkout." : "Module 0 is free. Your progress saves automatically, and anything you did in the preview comes with you."}
         </p>
 
         {(ENABLED.includes("google") || ENABLED.includes("apple")) && <div className="oauth">
@@ -120,7 +120,7 @@ export default function Login() {
           </form>
         )}
         <button className="linkbtn" onClick={() => { setUsePassword(!usePassword); setMsg(null); }}>
-          {usePassword ? "Use an email link instead" : "Use a password instead"}
+          {usePassword ? "Prefer no password? Email me a sign-in link" : "Use a password instead"}
         </button>
         <p className="small" style={{ marginTop: 18 }}>
           By continuing you agree to the <Link href="/terms">Terms</Link> and <Link href="/privacy">Privacy policy</Link>.

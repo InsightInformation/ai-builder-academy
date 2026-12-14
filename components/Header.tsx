@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { sb } from "@/lib/client";
 import LogoMark from "@/components/LogoMark";
 
-export default function Header({ pct }: { pct?: number }) {
+export default function Header({ pct, guest }: { pct?: number; guest?: boolean }) {
   const [signedIn, setSignedIn] = useState(false);
   useEffect(() => {
     const client = sb();
@@ -27,8 +27,8 @@ export default function Header({ pct }: { pct?: number }) {
         <nav>
           {pct !== undefined ? (
             <>
-              <span className="pill">{pct}% complete</span>
-              <Link className="btn ghost hide-s" href="/resources">Resources</Link>
+              <span className={`pill ${guest ? "hide-s" : ""}`}>{pct}% complete</span>
+              {guest ? <Link className="btn red" href="/login">Save progress</Link> : <Link className="btn ghost hide-s" href="/resources">Resources</Link>}
             </>
           ) : (
             <>

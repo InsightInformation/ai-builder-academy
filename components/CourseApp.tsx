@@ -15,9 +15,14 @@ import { storedRef } from "@/components/RefCapture";
 const storedGift = () => { try { return localStorage.getItem("aiba_gift"); } catch { return null; } };
 import Tutor from "@/components/Tutor";
 import { trackCheckout, trackPurchase, trackSignup } from "@/lib/track";
+import { splitLesson } from "@/lib/steps";
+
+// Visitors without an account can try Module 0; their progress is kept on this device until they sign up.
+const GUEST_KEY = "aiba_guest_prog";
+const readGuest = (): Progress | null => { try { const x = localStorage.getItem(GUEST_KEY); return x ? JSON.parse(x) : null; } catch { return null; } };
 
 type Results = Record<number, { best: number; passed: boolean }>;
-type Progress = { done: Record<string, true>; ans: Record<string, number>; cur: string; seen?: Record<string, true>; plan?: StudyPlanT };
+type Progress = { done: Record<string, true>; ans: Record<string, number>; cur: string; seen?: Record<string, true>; plan?: StudyPlanT; view?: "guided" | "full" };
 type Tier = "free" | "starter" | "full";
 type Plan = "starter" | "full";
 type CourseRes = { course: PublicModule[]; enrolled: boolean; tier: Tier; admin: boolean; results: Results; certificate: { id: string } | null };
@@ -54,6 +59,9 @@ export default function CourseApp() {
   const [joined, setJoined] = useState(false);
   // A wrong knowledge-check answer locks the options briefly, then reshuffles them.
   const [miss, setMiss] = useState<{ id: string; n: number; locked: boolean } | null>(null);
+  const [guest, setGuest] = useState(false);
+  const [step, setStep] = useState(0);
+  const [tutorAsk, setTutorAsk] = useState(0);
   const loadedProg = useRef(false);
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -89,8 +97,18 @@ export default function CourseApp() {
         if (k && /^CLASS-[A-HJ-NP-Z2-9]{8}$/.test(k)) localStorage.setItem("aiba_class", k);
       } catch {}
       if (!s.session) {
-        const e = new URLSearchParams(window.location.search).get("enroll");
-        return router.replace(e === "starter" ? "/login?next=starter" : e ? "/login?next=enroll" : "/login");
+        const q0 = new URLSearchParams(window.location.search);
+        const e = q0.get("enroll");
+        // Buying or joining a class needs an account first; everyone else can try Module 0 right away.
+        if (e || q0.get("class") || q0.get("gift")) return router.replace(e === "starter" ? "/login?next=starter" : e ? "/login?next=enroll" : "/login");
+        const free = await api<CourseRes>("/api/course").catch((err) => { setError((err as Error).message); return null; });
+        if (!free) return;
+        setGuest(true);
+        setData(free);
+        const saved = readGuest();
+        if (saved) setProg((p) => ({ ...p, ...saved, cur: "home" }));
+        loadedProg.current = true;
+        return;
       }
       let first = await api<CourseRes>("/api/course").catch((e) => { setError((e as Error).message); return null; });
       if (first) setData(first);
@@ -117,7 +135,16 @@ export default function CourseApp() {
         } catch (e) { setMsg((e as Error).message); }
       }
       const { data: row } = await client.from("progress").select("data").maybeSingle();
-      if (row?.data) setProg((p) => ({ ...p, ...(row.data as Progress), cur: "home" }));
+      // Carry over anything done in the free preview before the account existed.
+      const g = readGuest();
+      const acct = (row?.data as Progress | undefined) || null;
+      if (acct || g) setProg((p) => ({
+        ...p, ...(g || {}), ...(acct || {}), cur: "home",
+        done: { ...(g?.done || {}), ...(acct?.done || {}) },
+        ans: { ...(g?.ans || {}), ...(acct?.ans || {}) },
+        seen: { ...(g?.seen || {}), ...(acct?.seen || {}) },
+      }));
+      try { localStorage.removeItem(GUEST_KEY); } catch {}
       const meta = s.session.user.user_metadata || {};
       // New account (created in the last 15 minutes): count a sign-up once per browser.
       try {
@@ -153,17 +180,25 @@ export default function CourseApp() {
     if (!loadedProg.current) return;
     if (saveTimer.current) clearTimeout(saveTimer.current);
     saveTimer.current = setTimeout(async () => {
+      if (guest) { try { localStorage.setItem(GUEST_KEY, JSON.stringify(prog)); } catch {} return; }
       const client = sb();
       const { data: s } = (await client?.auth.getSession()) ?? { data: { session: null } };
       if (client && s.session) await client.from("progress").upsert({ user_id: s.session.user.id, data: prog, updated_at: new Date().toISOString() });
     }, 700);
-  }, [prog]);
+  }, [prog, guest]);
 
   const pages = useMemo(() => {
     const out: { id: string; mi: number; ci: number; pi: number }[] = [];
     data?.course.forEach((m, mi) => m.ch.forEach((c, ci) => c.pg.forEach((_, pi) => out.push({ id: `m${mi}c${ci}p${pi}`, mi, ci, pi }))));
     return out;
   }, [data]);
+
+  // The current lesson, broken into short guided steps.
+  const lessonSteps = useMemo(() => {
+    const id = prog.cur.match(/^m(\d+)c(\d+)p(\d+)$/);
+    const pg = id && data?.course[+id[1]]?.ch[+id[2]]?.pg[+id[3]];
+    return pg && pg.b ? splitLesson(pg.b) : [];
+  }, [data, prog.cur]);
 
   if (error) return (<><Header /><div className="notice"><h2>Something needs attention</h2><p>{error}</p></div></>);
   if (!data) return (<><Header /><p style={{ padding: 40, color: "var(--mute)" }}><span className="spin" />Loading your course…</p></>);
@@ -221,6 +256,14 @@ export default function CourseApp() {
     </div>
   );
 
+  // Shown to preview visitors wherever an account is needed.
+  const saveCard = (why: string) => (
+    <div className="savecard">
+      <div><strong>{why}</strong><div className="small">Free, takes 30 seconds. Everything you&apos;ve done so far comes with you.</div></div>
+      <Link className="btn red" href="/login">Create free account</Link>
+    </div>
+  );
+
   const go = (id: string) => {
     setMsg("");
     // "seen" records every lesson page opened (used for the refund policy's progress check).
@@ -228,11 +271,13 @@ export default function CourseApp() {
     setTestAns({});
     setGraded(null);
     setMiss(null);
+    setStep(0);
     setNavOpen(false);
     window.scrollTo({ top: 0 });
   };
 
   async function enroll(plan: Plan = "full") {
+    if (guest) return router.push(plan === "starter" ? "/login?next=starter" : "/login?next=enroll");
     setBusy(true);
     setBuying(plan);
     try {
@@ -285,7 +330,8 @@ export default function CourseApp() {
       <div className="dash">
         <h1 style={{ fontSize: "clamp(28px,4vw,42px)" }}>{started ? `Welcome back${firstName ? `, ${firstName}` : ""}.` : `Welcome${firstName ? `, ${firstName}` : ""}. Let's build.`}</h1>
         <p style={{ color: "var(--mute)", marginTop: 0 }}>{complete ? "You've completed every module. Your certificate is ready." : started ? "Pick up right where you left off." : "Start with Module 0 and you'll publish a real web page in under an hour."}</p>
-        {!prog.plan && !complete && <StudyPlan onSave={(plan) => setProg((s) => ({ ...s, plan }))} />}
+        {guest && <div className="banner guest"><strong>You&apos;re trying Module 0 free, no account needed.</strong> Your progress is saved on this device. <Link href="/login">Create a free account</Link> to keep it everywhere and take the Module 0 test.</div>}
+        {!guest && !prog.plan && !complete && <StudyPlan onSave={(plan) => setProg((s) => ({ ...s, plan }))} />}
         {joined && <div className="banner pass"><strong>You&apos;re in your class.</strong> Modules 1–10, all project files and your certificate path are now yours. Each module opens as soon as you pass the test before it.</div>}
         {welcome && <div className="banner pass"><strong>{starter ? "You're in." : "You're enrolled."}</strong> {starter ? "Modules 1 and 2 are now yours. Each module opens as soon as you pass the test before it." : "Modules 1–10, all project files and your certificate path are now yours. Each module opens as soon as you pass the test before it."} A receipt is on its way to your email.</div>}
         <div className="continue">
@@ -296,9 +342,9 @@ export default function CourseApp() {
           {complete ? <Link className="btn red" href="/certificate">View certificate</Link>
             : <button className="btn red" onClick={() => go(nextStep === "done" ? "m0c0p0" : nextStep)}>{started ? "Continue" : "Start Module 0"}</button>}
         </div>
-        {prog.plan && !complete && <StudyPlan plan={prog.plan} onSave={(plan) => setProg((s) => ({ ...s, plan }))} />}
-        <ReviewCard course={C} done={prog.done} current={nextStep} />
-        <InviteCard />
+        {(prog.plan || guest) && !complete && <StudyPlan plan={prog.plan} onSave={(plan) => setProg((s) => ({ ...s, plan }))} />}
+        {!guest && <ReviewCard course={C} done={prog.done} current={nextStep} />}
+        {!guest && <InviteCard />}
         {SITE.communityUrl && (
           <a className="community" href={SITE.communityUrl} target="_blank" rel="noopener noreferrer">
             <div><strong>Join the student community</strong><div className="small">Share your builds, get unstuck and meet other students.</div></div>
@@ -333,7 +379,16 @@ export default function CourseApp() {
   } else if (cur.startsWith("t")) {
     const mi = Number(cur.slice(1));
     const m = C[mi];
-    if (!unlocked(mi) || (!modDone(mi) && !data.admin)) {
+    if (guest) {
+      main = (
+        <>
+          <div className="crumbs">Module {mi} · {m.t}</div>
+          <h1 style={{ fontSize: "clamp(28px,4vw,42px)" }}>Module {mi} unit test</h1>
+          {saveCard("Create your free account to take the test")}
+          <p className="small">Tests are graded and saved on your account, so you can earn your certificate later.</p>
+        </>
+      );
+    } else if (!unlocked(mi) || (!modDone(mi) && !data.admin)) {
       main = <p>Finish every page in Module {mi} to unlock its unit test.</p>;
     } else if (graded) {
       const next = mi + 1 < C.length;
@@ -412,55 +467,105 @@ export default function CourseApp() {
       const solved = !!prog.done[P.id];
       const next = pages[k + 1];
       const last = !next || next.mi !== P.mi;
+      const full = prog.view === "full" || lessonSteps.length < 2;
+      const S = lessonSteps;
+      const si = Math.min(step, Math.max(0, S.length - 1));
+      const st = S[si];
+      const atWrap = full || st?.kind === "wrap";
+      const lessonNo = m.ch.slice(0, P.ci).reduce((n, c) => n + c.pg.length, 0) + P.pi + 1;
+      const fix = (h: string) => h.replace(/<table>/g, '<div class="tw"><table>').replace(/<\/table>/g, "</table></div>");
+      // Tap an exercise or checklist item to tick it off.
+      const tick = (e: React.MouseEvent) => {
+        const li = (e.target as HTMLElement).closest(".exercise li, .checklist li");
+        if (li && !(e.target as HTMLElement).closest("a,code,button")) li.classList.toggle("ticked");
+      };
+      const toStep = (n: number) => { setStep(n); window.scrollTo({ top: 0, behavior: "smooth" }); };
+      const check = (
+        <div className="check">
+          <h3>Quick check</h3>
+          <div style={{ fontWeight: 600 }}>{p.q.q}</div>
+          {order(p.q.o.length, hash(P.id + (miss?.id === P.id ? miss.n : 0))).map((i) => {
+            const cls = solved ? (i === p.q.a ? "right" : "") : "";
+            return (
+              <button key={i} className={`opt ${cls}`} disabled={solved || (miss?.id === P.id && miss.locked)}
+                onClick={() => {
+                  if (i === p.q.a) {
+                    setMiss(null);
+                    setProg((s) => ({ ...s, ans: { ...s.ans, [P.id]: i }, done: { ...s.done, [P.id]: true } }));
+                  } else {
+                    const n = (miss?.id === P.id ? miss.n : 0) + 1;
+                    setMiss({ id: P.id, n, locked: true });
+                    setTimeout(() => setMiss((m) => (m && m.id === P.id && m.n === n ? { ...m, locked: false } : m)), 3000);
+                  }
+                }}>
+                {p.q.o[i]}
+              </button>
+            );
+          })}
+          {solved && <div className="why"><strong>Correct.</strong> {p.q.w}</div>}
+          {!solved && miss?.id === P.id && (
+            <div className="why miss"><strong>Not quite.</strong> {p.q.w} {miss.locked ? "Read that, then pick again in a moment." : "Now pick the answer that matches."}</div>
+          )}
+        </div>
+      );
       main = (
         <>
           <div className="crumbs">Module {P.mi} · {m.t} · Chapter {P.ci + 1}: {c.t}</div>
           <h1 style={{ fontSize: "clamp(28px,4vw,42px)" }}>{p.t}</h1>
           <div className="lessonmeta">
-            <span>Lesson {m.ch.slice(0, P.ci).reduce((n, c) => n + c.pg.length, 0) + P.pi + 1} of {m.ch.reduce((n, c) => n + c.pg.length, 0)}</span>
-            <span>About {Math.max(3, Math.round(p.b.replace(/<[^>]+>/g, " ").split(/\s+/).length / 200))} min read</span>
+            <span>Lesson {lessonNo} of {m.ch.reduce((n, c) => n + c.pg.length, 0)}</span>
+            {!full && <span>Step {si + 1} of {S.length}</span>}
+            {lessonSteps.length > 1 && (
+              <button className="linkbtn viewtoggle" onClick={() => { setProg((s) => ({ ...s, view: full ? "guided" : "full" })); setStep(0); }}>
+                {full ? "Go step by step" : "Show the whole lesson"}
+              </button>
+            )}
           </div>
-          {P.ci === 0 && P.pi === 0 && (
+          {!full && (
+            <nav className="stepbar" aria-label="Lesson steps">
+              {S.map((x, i) => (
+                <button key={i} className={`sb ${i === si ? "on" : i < si ? "past" : ""}`} onClick={() => toStep(i)} aria-current={i === si} title={x.title}>
+                  <i /><span>{x.kind === "do" ? "Do it" : x.kind === "wrap" ? "Check" : x.kind === "intro" ? "Start" : `Part ${S.slice(0, i + 1).filter((y) => y.kind === "read").length}`}</span>
+                </button>
+              ))}
+            </nav>
+          )}
+          {P.ci === 0 && P.pi === 0 && (full || si === 0) && (
             <div className="modintro">
               <h3>In this module</h3>
               <ol>{m.ch.flatMap((c) => c.pg.map((pg) => <li key={pg.t}>{pg.t}</li>))}<li>Unit test ({SITE.passPct}% to pass)</li></ol>
             </div>
           )}
-          <div className="body" dangerouslySetInnerHTML={{ __html: p.b.replace(/<table>/g, '<div class="tw"><table>').replace(/<\/table>/g, "</table></div>") }} />
-          <div className="check">
-            <h3>Knowledge check</h3>
-            <div style={{ fontWeight: 600 }}>{p.q.q}</div>
-            {order(p.q.o.length, hash(P.id + (miss?.id === P.id ? miss.n : 0))).map((i) => {
-              const cls = solved ? (i === p.q.a ? "right" : "") : "";
-              return (
-                <button key={i} className={`opt ${cls}`} disabled={solved || (miss?.id === P.id && miss.locked)}
-                  onClick={() => {
-                    if (i === p.q.a) {
-                      setMiss(null);
-                      setProg((s) => ({ ...s, ans: { ...s.ans, [P.id]: i }, done: { ...s.done, [P.id]: true } }));
-                    } else {
-                      const n = (miss?.id === P.id ? miss.n : 0) + 1;
-                      setMiss({ id: P.id, n, locked: true });
-                      setTimeout(() => setMiss((m) => (m && m.id === P.id && m.n === n ? { ...m, locked: false } : m)), 3000);
-                    }
-                  }}>
-                  {p.q.o[i]}
-                </button>
-              );
-            })}
-            {solved && <div className="why"><strong>Correct.</strong> {p.q.w}</div>}
-            {!solved && miss?.id === P.id && (
-              <div className="why miss"><strong>Not quite.</strong> {p.q.w} {miss.locked ? "Read that, then pick again in a moment." : "Now pick the answer that matches."}</div>
-            )}
-          </div>
-          <div className="pager">
-            {k > 0 ? <button className="btn ghost" onClick={() => go(pages[k - 1].id)}>Previous</button> : <span />}
-            {last
-              ? <button className="btn red" disabled={!solved} onClick={() => go(`t${P.mi}`)}>Take the Module {P.mi} unit test</button>
-              : <button className="btn" disabled={!solved} onClick={() => go(next.id)}>Next page</button>}
-          </div>
-          {!solved && <p className="small">Answer the knowledge check correctly to continue.</p>}
-          <Tutor lesson={P.id} title={p.t} />
+          {full ? (
+            <div className="body" onClick={tick} dangerouslySetInnerHTML={{ __html: fix(p.b) }} />
+          ) : (
+            <section className={`stepcard k-${st.kind}`} key={`${P.id}-${si}`}>
+              {st.kind === "do" && <p className="stephint">Your turn. Do each item on your computer, then tap it to tick it off.</p>}
+              {st.kind === "wrap" && <p className="stephint">{st.html ? "Here's what to remember. Then answer one question to finish the lesson." : "Answer one question to finish the lesson."}</p>}
+              {st.html && <div className="body" onClick={tick} dangerouslySetInnerHTML={{ __html: fix(st.html) }} />}
+            </section>
+          )}
+          {atWrap && check}
+          {!atWrap && (
+            <div className="stepnav">
+              {si > 0 ? <button className="btn ghost" onClick={() => toStep(si - 1)}>Back</button> : <span />}
+              <button className="btn red" onClick={() => toStep(si + 1)}>
+                {st.kind === "do" ? "I did it, next" : S[si + 1]?.kind === "wrap" ? "Finish the lesson" : "Next"}
+              </button>
+            </div>
+          )}
+          {!atWrap && <button className="linkbtn stuck" onClick={() => setTutorAsk((n) => n + 1)}>Stuck on this step? Ask the tutor</button>}
+          {atWrap && (
+            <div className="pager">
+              {!full && si > 0 ? <button className="btn ghost" onClick={() => toStep(si - 1)}>Back</button>
+                : k > 0 ? <button className="btn ghost" onClick={() => go(pages[k - 1].id)}>Previous lesson</button> : <span />}
+              {last
+                ? <button className="btn red" disabled={!solved} onClick={() => go(`t${P.mi}`)}>Take the Module {P.mi} unit test</button>
+                : <button className="btn red" disabled={!solved} onClick={() => go(next.id)}>Next lesson</button>}
+            </div>
+          )}
+          {atWrap && !solved && <p className="small">Answer the question correctly to continue.</p>}
+          <Tutor lesson={P.id} title={p.t} guest={guest} openSignal={tutorAsk} />
         </>
       );
     }
@@ -468,7 +573,7 @@ export default function CourseApp() {
 
   return (
     <>
-      <Header pct={pct} />
+      <Header pct={pct} guest={guest} />
       <div className="learn">
         <aside className={`nav ${navOpen ? "open" : ""}`} aria-label="Course modules">
           <button className="pg homebtn" aria-current={cur === "home"} onClick={() => go("home")}>Course home</button>
@@ -535,7 +640,8 @@ export default function CourseApp() {
               <div style={{ marginTop: 14 }}>
                 {data.enrolled && <><Link className="linkbtn" href="/resources">Resource packs</Link><br /></>}
                 {data.admin && <><Link className="linkbtn" href="/admin">Admin dashboard</Link><br /></>}
-                <button className="linkbtn" onClick={async () => { await sb()?.auth.signOut(); router.push("/"); }}>Log out</button>
+                {guest ? <><Link className="linkbtn" href="/login">Create a free account</Link><br /><Link className="linkbtn" href="/login?mode=login">Log in</Link></>
+                  : <button className="linkbtn" onClick={async () => { await sb()?.auth.signOut(); router.push("/"); }}>Log out</button>}
               </div>
             </div>
           </div>

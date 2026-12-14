@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { api, sb } from "@/lib/client";
 
 type Msg = { role: "user" | "assistant"; content: string };
@@ -37,8 +38,10 @@ function Formatted({ text }: { text: string }) {
   );
 }
 
-export default function Tutor({ lesson, title }: { lesson: string; title: string }) {
+export default function Tutor({ lesson, title, guest, openSignal }: { lesson: string; title: string; guest?: boolean; openSignal?: number }) {
   const [open, setOpen] = useState(false);
+  // "Stuck on this step?" opens the tutor.
+  useEffect(() => { if (openSignal) setOpen(true); }, [openSignal]);
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
@@ -48,7 +51,7 @@ export default function Tutor({ lesson, title }: { lesson: string; title: string
   // Age group: asked once, saved on the account. "teen" gets extra tutor safeguards; under 13 can't use the tutor.
   const [age, setAge] = useState<string | null | undefined>(undefined);
   useEffect(() => {
-    if (!open || age !== undefined) return;
+    if (!open || age !== undefined || guest) return;
     sb()?.auth.getUser().then(({ data }) => setAge((data.user?.user_metadata?.age_group as string) || null)).catch(() => setAge(null));
   }, [open, age]);
   async function chooseAge(group: "adult" | "teen" | "child") {
@@ -90,7 +93,14 @@ export default function Tutor({ lesson, title }: { lesson: string; title: string
         <button className="linkbtn" onClick={() => setOpen(false)} aria-label="Close tutor">Close</button>
       </header>
       <div className="tmsgs">
-        {age === null && (
+        {guest && (
+          <div className="tempty">
+            <p><strong>The AI tutor comes with a free account.</strong></p>
+            <p className="small">It knows this lesson and walks you through anything you&apos;re stuck on, one step at a time. Your progress so far comes with you.</p>
+            <Link className="btn red" href="/login">Create free account</Link>
+          </div>
+        )}
+        {!guest && age === null && (
           <div className="tempty">
             <p><strong>Before you start: how old are you?</strong></p>
             <p className="small">We ask once so the tutor can give you the right setup steps and keep things appropriate.</p>
@@ -115,7 +125,7 @@ export default function Tutor({ lesson, title }: { lesson: string; title: string
         {err && <p className="err" role="alert">{err}</p>}
         <div ref={end} />
       </div>
-      {age && age !== "child" && <form onSubmit={(e) => { e.preventDefault(); ask(input); }}>
+      {!guest && age && age !== "child" && <form onSubmit={(e) => { e.preventDefault(); ask(input); }}>
         <textarea value={input} onChange={(e) => setInput(e.target.value)} rows={2} maxLength={1500} placeholder="Ask a question, or paste an error…"
           onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask(input); } }} />
         <button className="btn red" disabled={busy || !input.trim()}>Ask</button>
