@@ -3,7 +3,7 @@ import Script from "next/script";
 // Ad tracking. Loads nothing unless the IDs are set in Vercel:
 // NEXT_PUBLIC_META_PIXEL_ID (Meta Pixel) and NEXT_PUBLIC_GOOGLE_ADS_ID (AW-XXXXXXXXX).
 const PIXEL = (process.env.NEXT_PUBLIC_META_PIXEL_ID || "").replace(/\D/g, "");
-const GADS = (process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || "").replace(/[^A-Z0-9-]/gi, "");
+const GADS = (process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || "AW-18633734244").replace(/[^A-Z0-9-]/gi, "");
 
 export default function Tracking() {
   return (
@@ -14,7 +14,7 @@ export default function Tracking() {
       {GADS && (
         <>
           <Script src={`https://www.googletagmanager.com/gtag/js?id=${GADS}`} strategy="afterInteractive" />
-          <Script id="gads" strategy="afterInteractive">{`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${GADS}');`}</Script>
+          <Script id="gads" strategy="afterInteractive">{`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${GADS}',{allow_enhanced_conversions:true});`}</Script>
         </>
       )}
     </>

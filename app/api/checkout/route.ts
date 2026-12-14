@@ -36,7 +36,7 @@ export async function POST(req: Request) {
     metadata: { plan },
     customer_email: user.email,
     allow_promotion_codes: true,
-    success_url: `${site}/learn?enrolled=${plan}`,
+    success_url: `${site}/learn?enrolled=${plan}&sid={CHECKOUT_SESSION_ID}`,
     cancel_url: `${site}/learn`,
   });
     return NextResponse.json({ url: session.url });

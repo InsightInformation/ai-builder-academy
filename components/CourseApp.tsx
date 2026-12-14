@@ -107,8 +107,10 @@ export default function CourseApp() {
       const bought = new URLSearchParams(window.location.search).get("enrolled");
       const gotIt = (d: CourseRes | null) => !!d && (d.tier === "full" || (bought === "starter" && d.tier === "starter"));
       const plan = bought === "starter" ? "starter" : bought === "upgrade" ? "upgrade" : "full";
+      const sid = new URLSearchParams(window.location.search).get("sid");
+      const email = s.session.user.email || null;
       if (bought && gotIt(first)) {
-        trackPurchase(plan);
+        trackPurchase(plan, sid, email);
         setWelcome(true);
         history.replaceState(null, "", "/learn");
       } else if (bought) {
@@ -116,7 +118,7 @@ export default function CourseApp() {
         for (let i = 0; i < 8; i++) {
           await new Promise((r) => setTimeout(r, 2500));
           const fresh = await api<CourseRes>("/api/course").catch(() => null);
-          if (gotIt(fresh)) { trackPurchase(plan); setData(fresh); setMsg(""); setWelcome(true); history.replaceState(null, "", "/learn"); break; }
+          if (gotIt(fresh)) { trackPurchase(plan, sid, email); setData(fresh); setMsg(""); setWelcome(true); history.replaceState(null, "", "/learn"); break; }
         }
         setMsg((m) => (m.startsWith("Confirming") ? "Payment received but still processing. Refresh in a minute; if your modules are still locked, email us and we'll fix it right away." : m));
       }
