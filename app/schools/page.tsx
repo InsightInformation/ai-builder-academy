@@ -37,8 +37,14 @@ export default function Schools() {
 
       <h2>Start with a free pilot</h2>
       <p>
-        We offer one free class pilot per school so you can see how students do before you commit. After the pilot, school pricing is per
-        student and quoted for your school. We can invoice your school or accept a purchase order.
+        We offer one free class pilot per school so you can see how students do before you commit. After that:
+      </p>
+      <ul>
+        <li><strong>$39 per student</strong> (10 students minimum), one time, with lifetime access for each student</li>
+        <li><strong>$29 per student</strong> for 100 students or more</li>
+        <li>Compared with $97 for an individual student. We can invoice your school or accept a purchase order.</li>
+      </ul>
+      <p>
       </p>
 
       <h2>Request a pilot or a quote</h2>

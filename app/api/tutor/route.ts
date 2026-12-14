@@ -42,12 +42,17 @@ export async function POST(req: Request) {
   const since = new Date(Date.now() - 864e5).toISOString();
   const { count } = await db.from("tutor_log").select("id", { count: "exact", head: true }).eq("user_id", user.id).gte("created_at", since);
   const used = count ?? 0;
-  // Site-wide safety cap on AI spend: TUTOR_DAILY_CAP questions per rolling 24 hours (default 1500, roughly $30–40/day).
-  const cap = Number(process.env.TUTOR_DAILY_CAP) || 1500;
-  const { count: all } = await db.from("tutor_log").select("id", { count: "exact", head: true }).gte("created_at", since);
-  if ((all ?? 0) >= cap && !isAdmin(user)) {
-    console.error(`tutor: site-wide daily cap of ${cap} reached`);
-    return NextResponse.json({ error: "The tutor is very busy today and is paused for a few hours. Keep going with the lesson; it will be back soon." }, { status: 429 });
+  // Site-wide caps on AI spend (about 2–3 cents per question): TUTOR_DAILY_CAP per rolling 24 hours (default 600, ~$15/day max)
+  // and TUTOR_MONTHLY_CAP per rolling 30 days (default 6000, ~$150/month max). Raise them in Vercel env vars as the academy grows.
+  const cap = Number(process.env.TUTOR_DAILY_CAP) || 600;
+  const monthCap = Number(process.env.TUTOR_MONTHLY_CAP) || 6000;
+  const [{ count: day }, { count: month }] = await Promise.all([
+    db.from("tutor_log").select("id", { count: "exact", head: true }).gte("created_at", since),
+    db.from("tutor_log").select("id", { count: "exact", head: true }).gte("created_at", new Date(Date.now() - 30 * 864e5).toISOString()),
+  ]);
+  if (((day ?? 0) >= cap || (month ?? 0) >= monthCap) && !isAdmin(user)) {
+    console.error(`tutor: site-wide cap reached (day ${day}/${cap}, 30 days ${month}/${monthCap})`);
+    return NextResponse.json({ error: "The tutor is paused for now because it's very busy. Keep going with the lesson; it will be back soon." }, { status: 429 });
   }
   if (used >= limit) return NextResponse.json({ error: `You've used today's ${limit} tutor questions. More unlock in 24 hours; in the meantime, the lesson's exercise and checklist are the best next step.`, remaining: 0 }, { status: 429 });
 
@@ -83,7 +88,7 @@ Knowledge check on this page: ${page.q.q}`;
   const res = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
     headers: { "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-    body: JSON.stringify({ model: process.env.TUTOR_MODEL || process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5", max_tokens: 700, system, messages: convo }),
+    body: JSON.stringify({ model: process.env.TUTOR_MODEL || process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5", max_tokens: 600, system, messages: convo }),
   });
   if (!res.ok) {
     console.error("tutor: Anthropic API error", res.status, (await res.text()).slice(0, 300));
