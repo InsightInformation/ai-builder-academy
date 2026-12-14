@@ -54,6 +54,14 @@ export async function POST(req: Request) {
     }
     if (shouldIgnore(sender.email, mail.headers)) return NextResponse.json(await done({ status: "ignored-auto" }));
 
+    // Only hello@ gets AI replies. Mail sent to another address on our domain (e.g. outreach@, where
+    // schools reply to the owner's personal outreach) stays in Zoho for a human; no bot answer.
+    const h = (mail.headers || {}) as Record<string, string | string[] | undefined>;
+    const rcpt = [h.to, h.To, h.cc, h.Cc].flat().filter(Boolean).join(",").toLowerCase();
+    if (rcpt.includes("@aibuilderacademy.app") && !rcpt.includes("hello@aibuilderacademy.app")) {
+      return NextResponse.json(await done({ status: "ignored-not-hello" }));
+    }
+
     // Cap AI replies per sender per day.
     const since = new Date(Date.now() - 864e5).toISOString();
     const { count } = await db.from("support_emails").select("id", { count: "exact", head: true })
