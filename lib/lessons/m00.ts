@@ -148,7 +148,7 @@ Include:
 - a footer with the business name
 Style: clean and modern with one strong color. No external images or libraries.
 Done means: the form shows the thank-you message and the page looks right on a phone.`, "Prompt to copy"),
-            shot("The prompt pasted into Claude"),
+            img("m00-prompt.png", "The prompt filled in with the sample idea, ready to send. Swap in your own idea and customer."),
             p("Claude replies with code and usually a live preview. Look at the preview, not the code."),
             tip("Ask for <b>one file</b>. A single HTML file is easy to save, open and publish. Multi-file projects come in Module 4, once your tools are set up."),
             h("Step 3: Make the words sell"),
