@@ -1,5 +1,5 @@
 import type { Module } from "../types";
-import { checklist, code, example, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, ul, warn } from "../h";
+import { img, checklist, code, example, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, ul, warn } from "../h";
 
 const m09: Module = {
   t: "Security, cost and quality checks",
@@ -111,7 +111,7 @@ For each issue: file, risk (high/medium/low), how to reproduce it, suggested fix
             code(`Write automated tests for: sign-up/login, creating a booking, and the payment
 webhook unlocking access. Run them and show me the results.
 Then temporarily break the booking feature to prove the test fails, and undo it.`, "Prompt"),
-            shot("Test run output: one failing test, then all passing"),
+            img("m09-tests.png", "Top: the double-booking check was removed on purpose, and exactly one test catches it. Bottom: the check is restored and all six tests pass."),
             h("A test that never fails proves nothing"),
             p("The last line of that prompt matters. If you break the feature and the test still passes, the test isn't checking anything real. Always see a test fail once."),
             h("Make it a habit"),

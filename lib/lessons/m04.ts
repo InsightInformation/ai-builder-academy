@@ -1,5 +1,5 @@
 import type { Module } from "../types";
-import { checklist, code, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, ul, warn } from "../h";
+import { img, checklist, code, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, ul, warn } from "../h";
 
 const m04: Module = {
   t: "Project 1: personal tool",
@@ -33,8 +33,8 @@ npx create-next-app@latest budget-tracker
 cd budget-tracker
 git init
 git add -A && git commit -m "Start"`, "Create the project"),
-            p("When <code>create-next-app</code> asks questions, accept the recommended defaults. Then copy <code>SPEC.md</code> and <code>CLAUDE.md</code> into the new folder."),
-            shot("create-next-app questions in the terminal with defaults selected"),
+            p("<code>create-next-app</code> asks <b>Would you like to use the recommended Next.js defaults?</b> Press Enter to choose <b>Yes, use recommended defaults</b>. It takes a minute to install. Then copy <code>SPEC.md</code> and <code>CLAUDE.md</code> into the new <code>budget-tracker</code> folder."),
+            img("m04-create-next-app.png", "create-next-app asks one question. Press Enter to accept \"Yes, use recommended defaults\"."),
             h("Get the plan"),
             code(`claude`, "Start Claude Code in the project folder"),
             code(`Read SPEC.md and CLAUDE.md.
@@ -79,7 +79,7 @@ Don't write code yet.`, "Planning prompt"),
 Expected: the expense is still in the list.
 Actual: the list is empty.
 Find the cause before changing code.`, "Example bug report"),
-            shot("The budget tracker after the add-transaction task works"),
+            img("m04-budget-tracker.png", "The budget tracker running at localhost:3000: adding a transaction updates the summary, the category bars and the list."),
             h("When the AI gets stuck"),
             table(
               ["Sign", "What to do"],
@@ -186,7 +186,7 @@ Find the cause before changing code.`, "Example bug report"),
                 ["Spelling", "Read every word on every screen"],
               ],
             ),
-            shot("The budget tracker's empty state on a phone"),
+            img("m04-empty-state-phone.png", "A good empty state on a phone: no data yet, so it tells a new user exactly what to do next."),
             code(`Walk through a polish check: phone layout at 360px, empty states,
 error messages, page title, favicon. Fix anything that fails and report.`, "Polish prompt"),
             h("Submit your project"),

@@ -1,5 +1,5 @@
 import type { Module } from "../types";
-import { checklist, code, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, ul, warn } from "../h";
+import { img, checklist, code, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, ul, warn } from "../h";
 
 const m02: Module = {
   t: "Your AI dev setup",
@@ -38,7 +38,7 @@ const m02: Module = {
 npm -v
 git --version
 claude --version`, "Type in the terminal"),
-            shot("Terminal showing all four version numbers"),
+            img("m02-versions.png", "All four tools installed: each command prints a version number. Yours may be newer; any number means it worked."),
             h("If something says \"command not found\""),
             steps([
               "Close the terminal completely and open a new one. This fixes it most of the time, because new installs only appear in fresh windows.",
@@ -74,13 +74,17 @@ claude --version`, "Type in the terminal"),
               ],
             ),
             h("Your first commits"),
-            p("Open the terminal in your <code>my-first-site</code> folder from Module 0 (in VS Code: <b>Terminal → New Terminal</b>) and run:"),
+            p("First, tell Git who you are. You only do this once per computer, and it labels your snapshots. Use the same email you'll use for GitHub:"),
+            code(`git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+git config --global init.defaultBranch main`, "One-time setup"),
+            p("Now open the terminal in your <code>my-first-site</code> folder from Module 0 (in VS Code: <b>Terminal → New Terminal</b>) and run:"),
             code(`git init
 git add -A
 git commit -m "First version of my landing page"`, "Save your first snapshot"),
             p("Now change the headline in <code>index.html</code> to something silly and save. Then undo it:"),
             code(`git restore index.html`, "Throw away changes since the last commit"),
-            shot("Terminal showing git commit output, then git restore"),
+            img("m02-git-commit-restore.png", "Your first commit, then an unwanted change (M = modified) thrown away with git restore. \"Working tree clean\" means you are back to the saved snapshot."),
             h("Back it up to GitHub"),
             steps([
               "Create a free account at github.com.",

@@ -1,5 +1,5 @@
 import type { Module } from "../types";
-import { flow, checklist, code, example, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, ul, warn } from "../h";
+import { img, flow, checklist, code, example, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, ul, warn } from "../h";
 
 const m01: Module = {
   t: "How software actually works",
@@ -163,7 +163,7 @@ const m01: Module = {
               "Type <code>mkdir practice</code>, then <code>cd practice</code>, then <code>pwd</code>.",
               "Type <code>cd ..</code> to go back up, then <code>ls</code> to see <code>practice</code> listed.",
             ], "5 min"),
-            shot("Terminal after running pwd, cd, mkdir practice and ls"),
+            img("m01-terminal-basics.png", "The exercise in a real terminal: pwd shows where you are, cd moves, mkdir makes a folder, ls lists what is there."),
             h("Reading a command before you approve it"),
             table(
               ["Looks like", "Risk", "What to do"],

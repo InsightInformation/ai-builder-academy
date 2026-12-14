@@ -156,7 +156,7 @@ Done means: the form shows the thank-you message and the page looks right on a p
 Their biggest worry is [e.g. their dog alone all day].
 They care most about [e.g. reliability, photo updates, not having to think about it].
 Make the button say "[e.g. Book a free first walk]". Keep it short and plain.`, "Follow-up prompt"),
-            shot("Before and after: generic copy vs improved copy"),
+            img("m00-before-after.png", "Same page, two prompts. Left: generic copy. Right: copy written for a specific customer and their worry."),
             h("Step 4: Test it like a visitor"),
             exercise("test your page", [
               "Click the main button. Does it scroll to the form?",
@@ -195,7 +195,7 @@ Make the button say "[e.g. Book a free first walk]". Keep it short and plain.`, 
               "Paste the code. Save it as <code>index.html</code> inside a new folder called <code>my-first-site</code> in your <code>ai-builder</code> folder.",
               "Double-click <code>index.html</code>. It opens in your browser. That's your page running <b>locally</b>, on your computer only.",
             ]),
-            shot("index.html saved in the my-first-site folder and open in a browser"),
+            img("m00-page-in-browser.png", "Your page opened from the my-first-site folder. The address starts with file://, meaning it is only on your computer so far."),
             note("The name <code>index.html</code> matters. Web hosts look for exactly that file name to use as the home page."),
             h("Step 2: Publish with Netlify Drop"),
             steps([
