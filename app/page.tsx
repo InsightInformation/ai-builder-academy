@@ -10,7 +10,7 @@ import M from "@/lib/content";
 import { SITE } from "@/lib/config";
 
 const STATS = [
-  ["44", "Short lessons, each with step-by-step screenshots"],
+  ["44", "Short lessons, each with clear step-by-step instructions"],
   ["5", "Live projects you build and publish"],
   ["11", "Unit tests, 80% to advance"],
   ["6", "Weeks to finish at about 5 hours a week, self-paced"],
@@ -39,7 +39,7 @@ const DOUBTS: [string, string][] = [
   ["“I'm not a tech person.”", "You don't need to be. Lesson one explains software in plain English, and you publish a real page in your first hour."],
   ["“I've never written code.”", "Good. You'll learn to direct AI to write it, then test and fix it. That's the skill that matters now."],
   ["“I don't have much time.”", "Lessons take 10 to 15 minutes. About 5 hours a week gets you through in six weeks."],
-  ["“What if I get stuck?”", "Every lesson has screenshots and starter files, every module a walkthrough video, and every test can be retaken."],
+  ["“What if I get stuck?”", "Every lesson has step-by-step instructions and starter files, an AI tutor answers questions inside the course, and every test can be retaken."],
 ];
 
 export default function Home() {
@@ -186,7 +186,7 @@ export default function Home() {
               </div>
             </div>
             <ul className="lp-incl">
-              {["All 11 modules and 44 lessons", "Step-by-step screenshots on every lesson", "A walkthrough video in every module", "5 projects with starter and finished code", "Knowledge checks and server-graded unit tests", "Verifiable certificate of completion", "Prompt templates, checklists and cheat sheets", "Lifetime access and updates"].map((x) => <li key={x}>{x}</li>)}
+              {["All 11 modules and 44 lessons", "Step-by-step instructions on every lesson", "A built-in AI tutor for when you get stuck", "5 projects with starter and finished code", "Knowledge checks and server-graded unit tests", "Verifiable certificate of completion", "Prompt templates, checklists and cheat sheets", "Lifetime access and updates"].map((x) => <li key={x}>{x}</li>)}
             </ul>
           </div>
         </div>

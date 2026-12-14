@@ -130,7 +130,7 @@ export default function Login() {
         <h2>From idea to real software.</h2>
         <ul>
           <li>Publish your first real web page in under an hour</li>
-          <li>Build 5 real projects, step by step, with screenshots</li>
+          <li>Build 5 real projects, step by step</li>
           <li>Pass unit tests and earn a verifiable certificate</li>
           <li>No coding background needed. Your progress saves automatically</li>
         </ul>

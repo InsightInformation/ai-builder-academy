@@ -177,7 +177,7 @@ List 3 possible causes, how likely each is, and a quick test to confirm each one
             shot("Claude listing three possible causes with a test for each"),
             p("Run the quick tests, tell it which cause was confirmed, <i>then</i> ask for the fix. This one habit saves more time than anything else in this module."),
             warn("Don't keep piling fixes on a broken state hoping the next one works. Rolling back takes seconds; untangling ten bad fixes takes hours."),
-            note("Finished the lab? Compare your bug log with the instructor walkthrough video. All five bugs: broken import, crash on empty data, amount saved as text, wrong month filter, delete removing the wrong items."),
+            note("Finished the lab? Compare your bug log with the answer key. All five bugs: broken import, crash on empty data, amount saved as text, wrong month filter, delete removing the wrong items."),
             h("The reset prompt"),
             code("We've tried several fixes that didn't work, so I've reverted them.\nDon't write code yet. Read the relevant files and explain:\n1. what this feature is supposed to do,\n2. where the data flows,\n3. the two most likely causes of: [the bug].\nThen propose the smallest change to test the most likely cause.", "Use after a rollback"),
             exercise("practice a reset", ["Take any bug that needed more than two attempts.", "Run <code>git restore .</code> to drop the failed attempts.", "Exit Claude Code and start a fresh session.", "Send the reset prompt and compare how direct the new answer is."], "15 min"),
