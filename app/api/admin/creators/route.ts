@@ -16,5 +16,5 @@ export async function POST(req: Request) {
   if (!(rate >= 1 && rate <= 60)) return NextResponse.json({ error: "Commission must be 1 to 60%." }, { status: 400 });
   const { data: taken } = await admin().from("referrers").select("user_id").eq("code", code).maybeSingle();
   if (taken) return NextResponse.json({ error: `Someone already has the link name "${code}".` }, { status: 409 });
-  return NextResponse.json({ code, rate, invite: `${SITE_URL}/creators?invite=${inviteToken(code, rate)}`, share: `${SITE_URL}/?ref=${code}` });
+  return NextResponse.json({ code, rate, invite: `${SITE_URL}/creators?invite=${inviteToken(code, rate)}`, share: `aibuilderacademy.app/r/${code}` });
 }

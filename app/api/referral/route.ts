@@ -15,7 +15,7 @@ export async function GET(req: Request) {
   const { data: rows } = await admin().from("referrals").select("commission_cents,status").eq("referrer", user.id);
   const sum = (s: string) => (rows ?? []).filter((x) => x.status === s).reduce((n, x) => n + x.commission_cents, 0) / 100;
   return NextResponse.json({
-    link: `${SITE_URL}/?ref=${r.code}`,
+    link: `${SITE_URL.replace(/^https?:\/\/(www\.)?/, "")}/r/${r.code}`,
     rate: r.rate,
     payoutEmail: r.payout_email,
     sales: (rows ?? []).filter((x) => x.status !== "refunded").length,

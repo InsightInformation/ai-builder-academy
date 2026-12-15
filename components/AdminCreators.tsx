@@ -16,7 +16,7 @@ export default function AdminCreators() {
     try { setMade(await api<Made>("/api/admin/creators", { handle, rate })); } catch (e) { setErr((e as Error).message); }
   };
   const dm = made
-    ? `Hey! I run AI Builder Academy, an online course that teaches people to build and launch real apps with AI from zero (Module 0 is free). Your content fits it really well, so we'd love to have you as a partner.\n\nYou'd get your own link (aibuilderacademy.app/?ref=${made.code}) and earn ${made.rate}% of every sale that comes through it, paid monthly by PayPal.\n\nClaim your link and dashboard here:\n${made.invite}\n\nNo minimum posts, no contract. Happy to answer any questions!`
+    ? `yo! been watching your stuff, you'd be perfect for this. I built AI Builder Academy, it's a course that teaches people to build real apps with AI from scratch. first module is free so it's an easy thing to send people to\n\nI'd love to have you on as a partner. you get ${made.rate}% of every sale through your link, I pay out every month on PayPal\n\nhere's your invite, takes like a minute:\n${made.invite}\n\nonce you're in you get your own link (${made.share}), a few videos you can just repost, and captions ready to go. sales track automatically so you don't have to do anything but post\n\nno contract, no minimum. lmk if you have any questions 🙏`
     : "";
   const copy = async (t: string, what: string) => { try { await navigator.clipboard.writeText(t); setCopied(what); setTimeout(() => setCopied(""), 2000); } catch {} };
   return (
