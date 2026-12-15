@@ -7,6 +7,7 @@ import Footer from "@/components/Footer";
 import Faq from "@/components/Faq";
 import { QA } from "@/lib/faq";
 import { PROOF } from "@/lib/proof";
+import { WORTH } from "@/lib/worth";
 import StickyCta from "@/components/StickyCta";
 import M from "@/lib/content";
 import { SITE } from "@/lib/config";
@@ -42,12 +43,6 @@ const DOUBTS: [string, string][] = [
   ["“I've never written code.”", "Good. You'll learn to direct AI to write it, then test and fix it. That's the skill that matters now."],
   ["“I don't have much time.”", "Lessons take 10 to 15 minutes. About 5 hours a week gets you through in six weeks."],
   ["“What if I get stuck?”", "Every lesson has step-by-step instructions, the build projects come with starter and finished code, an AI tutor answers questions inside the course, and every test can be retaken."],
-];
-
-const WORTH: [string, string, string, string][] = [
-  ["$1,500–$8,000", "Typical price of a basic website for a small business", "Fiverr cost guide, 2025", "https://www.fiverr.com/resources/costs/website-development"],
-  ["$10,000–$49,999", "Typical price of a custom software project reviewed on Clutch", "Clutch pricing guide, 2026", "https://clutch.co/developers/pricing"],
-  ["$92,650", "Median yearly pay for U.S. web developers", "U.S. Bureau of Labor Statistics, May 2025", "https://www.bls.gov/ooh/computer-and-information-technology/web-developers.htm"],
 ];
 
 export default function Home() {

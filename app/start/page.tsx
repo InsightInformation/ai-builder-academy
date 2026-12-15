@@ -12,6 +12,7 @@ export const metadata: Metadata = {
 };
 
 import { PROOF } from "@/lib/proof";
+import { WORTH, WORTH_NOTE } from "@/lib/worth";
 
 const BASE = "/learn?start=1&utm_source=poster&utm_medium=qr";
 
@@ -39,7 +40,25 @@ export default async function Start({ searchParams }: { searchParams: Promise<{ 
         <a className="st-more" href="#why">What is this?</a>
       </section>
 
-      <section className="st-block" id="why">
+      <section className="st-worth" id="why">
+        <h2>Businesses pay thousands for what you&apos;ll learn to build.</h2>
+        <div className="st-worth-list">
+          {WORTH.map(([n, t, src, href]) => (
+            <div key={t}>
+              <b>{n}</b>
+              <span>{t}</span>
+              <a href={href} target="_blank" rel="noopener noreferrer">Source: {src}</a>
+            </div>
+          ))}
+          <div className="st-worth-you">
+            <b>Free</b>
+            <span>to start learning it. The full course is {SITE.foundingPrice}, one time.</span>
+          </div>
+        </div>
+        <p>{WORTH_NOTE}</p>
+      </section>
+
+      <section className="st-block">
         <h2>One person can now build what used to take a team.</h2>
         <p>AI writes the code. You learn to direct it: plan the idea, build it step by step, test it, and put it online. These were built that way:</p>
         <div className="st-proof" role="list">
