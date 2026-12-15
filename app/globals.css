@@ -860,3 +860,19 @@ body{min-height:100vh;min-height:100dvh}
 .lp-proof img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left;border-bottom:1px solid var(--lp-line)}
 .lp-proof figcaption{padding:12px 14px;display:flex;flex-direction:column;gap:2px}.lp-proof figcaption span{color:var(--lp-mute);font-size:14px}
 @media(max-width:760px){.lp-proof{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.lp-proof figure{scroll-snap-align:start}}
+/* Homepage: market value of the skill (dark band, near the top) */
+.lp-worthband{background:#0a0c10;color:#f2f4f7}
+.lp-worthband .lp-eyebrow{border-color:#2a2f36;background:#14171b;color:#9aa4b0}
+.lp-worthband .lp-h2{color:#f2f4f7;max-width:16em}
+.lp-worthband .lp-small{color:#9aa4b0;margin-top:20px}
+.lp-worth{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:32px}
+.lp-worth>div{border:1px solid #262b31;border-radius:16px;padding:26px 22px;background:#12151a;display:flex;flex-direction:column;gap:10px}
+.lp-worth b{font-size:clamp(34px,3.6vw,52px);letter-spacing:-.03em;line-height:.98;font-weight:700;color:#fff}
+.lp-worth span{font-size:16px;line-height:1.4;color:#d5dae1}
+.lp-worth a{color:#8b95a2;font-size:13px;margin-top:auto}
+.lp-worth .lp-worth-you{background:#5566ff;border-color:#5566ff}
+.lp-worth .lp-worth-you b{font-size:clamp(48px,5vw,72px)}
+.lp-worth .lp-worth-you span,.lp-worth .lp-worth-you a{color:#fff}
+.lp-worth .lp-worth-you a{font-weight:600;font-size:15px;text-decoration:underline}
+@media(max-width:980px){.lp-worth{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.lp-worth{grid-template-columns:minmax(0,1fr)}}

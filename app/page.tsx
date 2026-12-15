@@ -44,6 +44,12 @@ const DOUBTS: [string, string][] = [
   ["“What if I get stuck?”", "Every lesson has step-by-step instructions, the build projects come with starter and finished code, an AI tutor answers questions inside the course, and every test can be retaken."],
 ];
 
+const WORTH: [string, string, string, string][] = [
+  ["$1,500–$8,000", "Typical price of a basic website for a small business", "Fiverr cost guide, 2025", "https://www.fiverr.com/resources/costs/website-development"],
+  ["$10,000–$49,999", "Typical price of a custom software project reviewed on Clutch", "Clutch pricing guide, 2026", "https://clutch.co/developers/pricing"],
+  ["$92,650", "Median yearly pay for U.S. web developers", "U.S. Bureau of Labor Statistics, May 2025", "https://www.bls.gov/ooh/computer-and-information-technology/web-developers.htm"],
+];
+
 export default function Home() {
   return (
     <>
@@ -86,6 +92,28 @@ export default function Home() {
               <div key={t}><b>{n}</b><span>{t}</span></div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="lp-section lp-worthband">
+        <div className="lp-wrap">
+          <div className="lp-eyebrow">&gt; WHAT THIS SKILL IS WORTH</div>
+          <h2 className="lp-h2">Businesses pay thousands for what you&apos;ll learn to build.</h2>
+          <div className="lp-worth">
+            {WORTH.map(([n, t, src, href]) => (
+              <div key={t}>
+                <b>{n}</b>
+                <span>{t}</span>
+                <a href={href} target="_blank" rel="noopener noreferrer">Source: {src}</a>
+              </div>
+            ))}
+            <div className="lp-worth-you">
+              <b>{SITE.foundingPrice}</b>
+              <span>Learn to build it yourself. The full course, one time.</span>
+              <Link href="/start">Start the free module first</Link>
+            </div>
+          </div>
+          <p className="lp-small">Market prices for this kind of work, not a prediction of what you will earn. Results depend on your skills, your clients and your effort.</p>
         </div>
       </section>
 
