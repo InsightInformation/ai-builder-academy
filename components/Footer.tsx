@@ -16,6 +16,7 @@ export default function Footer() {
           <Link href="/refunds">Refund policy</Link>
           <Link href="/terms">Terms</Link>
           <Link href="/privacy">Privacy</Link>
+          <a href="https://www.youtube.com/@aibuilderacademyapp" target="_blank" rel="noopener">YouTube</a>
         </nav>
         <p><strong style={{ color: "var(--ink)" }}>{SITE.name}</strong> · Self-paced course in AI-assisted software development · {SITE.contactEmail}</p>
         <p>

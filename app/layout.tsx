@@ -41,7 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           url: SITE,
           logo: `${SITE}/aiba-logo-512.png`,
           email: "hello@aibuilderacademy.app",
-          sameAs: ["https://www.instagram.com/aibuilderacademy", "https://www.facebook.com/profile.php?id=1553406144513127"],
+          sameAs: ["https://www.youtube.com/@aibuilderacademyapp", "https://www.instagram.com/aibuilderacademy", "https://www.facebook.com/profile.php?id=1553406144513127"],
         }} />
         <RefCapture />
         <AuthRedirect />
