@@ -7,6 +7,7 @@ import { api, sb } from "@/lib/client";
 import AdminSchools from "@/components/AdminSchools";
 import AdminFlags from "@/components/AdminFlags";
 import AdminInvoices from "@/components/AdminInvoices";
+import AdminCreators from "@/components/AdminCreators";
 
 type Stats = {
   students: number; enrolled: number; certificates: number; conversion: number;
@@ -52,6 +53,8 @@ export default function Admin() {
               ))}</tbody>
             </table></div>
             <p className="small">A low pass rate or many attempts on one module usually means a lesson needs clearer explanation.</p>
+            <h2 style={{ fontSize: 22, marginTop: 30 }}>Creator partners</h2>
+            <AdminCreators />
             <h2 style={{ fontSize: 22, marginTop: 30 }}>Referral payouts</h2>
             {!s.payouts?.length ? <p className="small">No referral sales yet.</p> : (
               <div className="tw"><table className="restable">

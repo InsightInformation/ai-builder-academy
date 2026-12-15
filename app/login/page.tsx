@@ -25,7 +25,8 @@ export default function Login() {
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     const n = q.get("next");
-    const target = n === "enroll" ? "/learn?enroll=1" : n === "starter" ? "/learn?enroll=starter" : n === "teacher" ? "/teacher" : "/learn";
+    const target = n === "enroll" ? "/learn?enroll=1" : n === "starter" ? "/learn?enroll=starter" : n === "teacher" ? "/teacher"
+      : n && /^\/(refer|work|creators)(\?[\w=.%-]*)?$/.test(n) ? n : "/learn"; // a few safe pages on this site only
     setNext(target);
     if (q.get("mode") === "login") setMode("login");
     sb()?.auth.getSession().then(({ data }) => { if (data.session) router.replace(target); });
