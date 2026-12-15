@@ -40,6 +40,11 @@ export async function POST(req: Request) {
       }
       return NextResponse.json({ received: true });
     }
+    // $15 mini-course: access is read from Stripe itself (lib/job.ts). Never touch course enrollment.
+    if (s.metadata?.plan === "job") {
+      if (s.payment_status === "paid") await recordReferral(db, s);
+      return NextResponse.json({ received: true });
+    }
     // "no_payment_required" = a 100%-off promotion code, which should still unlock the course.
     if (s.client_reference_id && (s.payment_status === "paid" || s.payment_status === "no_payment_required")) {
       const plan = s.metadata?.plan ?? "full";
@@ -81,6 +86,8 @@ export async function POST(req: Request) {
         const promo = piObj?.metadata?.gift_code ? await findGift(stripe, piObj.metadata.gift_code) : null;
         if (promo) await stripe.promotionCodes.update(promo.id, { active: false });
       }
+      if (data[0]?.id) await db.from("referrals").update({ status: "refunded" }).eq("session_id", data[0].id).eq("status", "pending");
+      if (data[0]?.metadata?.plan === "job") return NextResponse.json({ received: true }); // mini-course: Stripe is the record
       const userId = data[0]?.client_reference_id;
       if (data[0]?.id) await db.from("referrals").update({ status: "refunded" }).eq("session_id", data[0].id).eq("status", "pending");
       const plan = data[0]?.metadata?.plan ?? "full";

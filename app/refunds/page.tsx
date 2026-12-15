@@ -17,6 +17,9 @@ export default function Refunds() {
         you&apos;ve received a substantial part of what you paid for, so the purchase is final. If you earn the certificate, the purchase is also final.
       </p>
 
+      <p>
+        <strong>AI for Your Job ($15 mini-course):</strong> full refund within 14 days of purchase, for any reason, however much of it you&apos;ve read.
+      </p>
       <h2>How to request one</h2>
       <ul>
         <li>Email <strong>{SITE.contactEmail}</strong> from the email address you bought with and ask for a refund.</li>
