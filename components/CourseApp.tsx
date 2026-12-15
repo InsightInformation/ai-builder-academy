@@ -569,6 +569,7 @@ export default function CourseApp() {
             </div>
           )}
           {atWrap && !solved && <p className="small">Answer the question correctly to continue.</p>}
+          {guest && atWrap && solved && saveCard("Nice work. Save your progress so you don't lose it")}
           <Tutor lesson={P.id} title={p.t} guest={guest} openSignal={tutorAsk} />
         </>
       );
