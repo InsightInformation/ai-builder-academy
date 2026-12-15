@@ -139,6 +139,7 @@ stripe listen --forward-to localhost:3000/api/stripe-webhook`, "Stripe CLI"),
             warn("Anything starting with <code>NEXT_PUBLIC_</code> is visible to every visitor. Never put a secret key in a variable with that prefix."),
             img("m07-vercel-env-add.png", "Adding a key in Vercel: paste the name and value, and choose Secret so nobody can read the value again after saving.") + img("m07-vercel-env.png", "Saved keys show only their name, never the value (the lock). Vercel reminds you to Redeploy: a new key only takes effect after the next deployment."),
             h("After changing variables"),
+            teen("On Netlify (if you're under 16), add keys under <b>Project configuration → Environment variables</b>, then redeploy from <b>Deploys → Trigger deploy</b>. Same rules: secret keys never start with <code>NEXT_PUBLIC_</code>."),
             p("Vercel only reads environment variables when it builds. After adding or changing one: <b>Deployments → ⋯ → Redeploy</b>. Locally, restart <code>npm run dev</code>."),
             h("If a key leaks"),
             steps([

@@ -1,5 +1,5 @@
 import type { Module } from "../types";
-import { flow, doc, img, checklist, code, example, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, ul, warn } from "../h";
+import { teen, flow, doc, img, checklist, code, example, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, ul, warn } from "../h";
 
 const m09: Module = {
   t: "Security, cost and quality checks",
@@ -42,6 +42,7 @@ Don't fix anything yet.`, "Audit prompt"),
             h("How to verify a point yourself"),
             p("For each point the AI marks as passing, ask for <b>evidence</b>: the file and line that enforces it, or a test that proves it. \"RLS is on\" should come with the policy text; \"admin pages are protected\" should come with what happens when a normal user visits them."),
             exercise("run the check on your app", ["Ask Claude Code to go through all 12 points for your Project 3 app and report pass/fail with evidence.", "Personally verify three points it marked as passing.", "Fix every failing point, one per commit.", "Re-run the check and keep the final report in your project as <code>SECURITY.md</code>."], "45 min"),
+            teen("In Copilot Chat (<b>Agent</b> mode), type <code>#codebase</code> before the request so it reads your whole project, for example: <i>\"#codebase Go through all 12 points of this security checklist and report pass or fail for each, with the file and line as evidence.\"</i> Paste the checklist in the same message."),
             checklist(["All 12 points pass with evidence", "You personally verified at least three", "The report is saved in SECURITY.md"]),
             takeaways([
               "12 checks before any launch; most take a minute each.",
@@ -85,6 +86,7 @@ For each issue: file, risk (high/medium/low), how to reproduce it, suggested fix
               "Forms that accept anything, like empty names or a price of zero.",
             ]),
             p("If your review finds none of these, run it once more with a different angle: <i>\"Pretend you're a user trying to get the paid features for free. How would you do it?\"</i>"),
+            teen("For a fresh reviewer, start a <b>new chat</b> in Copilot (the <b>+</b> button at the top of the chat panel). If your plan lets you pick models, choose a <b>different</b> model for the review than the one you built with. A second model catches things the first one missed."),
             exercise("get your app reviewed", ["Exit Claude Code and start a fresh session in your project.", "Send the reviewer prompt from this lesson.", "Sort the findings into high, medium and low risk.", "Fix every high-risk finding before moving on, committing after each."], "40 min"),
             checklist(["The review ran in a fresh session", "Every finding is triaged by risk", "No high-risk findings remain"]),
             takeaways([

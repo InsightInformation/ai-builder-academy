@@ -7,6 +7,18 @@ import type { Page } from "@/lib/types";
 
 type Data = { t: string; s: string; ch: { t: string; pg: Page[] }[]; access: boolean; signedIn: boolean };
 const KEY = "aiba_work_done";
+// Same shuffle as the main course, so the right answer isn't always in the same spot.
+function order(n: number, seed: number) {
+  const a = [...Array(n).keys()];
+  let s = seed;
+  for (let i = n - 1; i > 0; i--) {
+    s = (s * 9301 + 49297) % 233280;
+    const j = Math.floor((s / 233280) * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+const hash = (str: string) => [...str].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
 const fix = (h: string) => h.replace(/<table>/g, '<div class="tw"><table>').replace(/<\/table>/g, "</table></div>");
 
 // The "AI for Your Job" mini-course: a simple lesson list, one lesson at a time, with its quick check.
@@ -63,8 +75,8 @@ export default function WorkCourse() {
           <div className="check">
             <h3>Quick check</h3>
             <div style={{ fontWeight: 600 }}>{p.q.q}</div>
-            {p.q.o.map((o, i) => (
-              <button key={i} className={`opt ${solved && i === p.q.a ? "right" : ""}`} disabled={solved} onClick={() => answer(i)}>{o}</button>
+            {order(p.q.o.length, hash(p.t)).map((i) => (
+              <button key={i} className={`opt ${solved && i === p.q.a ? "right" : ""}`} disabled={solved} onClick={() => answer(i)}>{p.q.o[i]}</button>
             ))}
             {solved && <div className="why"><strong>Correct.</strong> {p.q.w}</div>}
             {!solved && pick !== null && <div className="why miss"><strong>Not quite.</strong> {p.q.w}</div>}

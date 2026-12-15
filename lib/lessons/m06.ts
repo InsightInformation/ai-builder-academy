@@ -1,5 +1,5 @@
 import type { Module } from "../types";
-import { clip, img, doc, checklist, code, example, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, warn } from "../h";
+import { teen, clip, img, doc, checklist, code, example, exercise, goals, h, join, lead, mistakes, note, p, shot, steps, table, takeaways, tip, warn } from "../h";
 
 const m06: Module = {
   t: "Debugging without panic",
@@ -182,6 +182,7 @@ List 3 possible causes, how likely each is, and a quick test to confirm each one
             h("The reset prompt"),
             code("We've tried several fixes that didn't work, so I've reverted them.\nDon't write code yet. Read the relevant files and explain:\n1. what this feature is supposed to do,\n2. where the data flows,\n3. the two most likely causes of: [the bug].\nThen propose the smallest change to test the most likely cause.", "Use after a rollback"),
             exercise("practice a reset", ["Take any bug that needed more than two attempts.", "Run <code>git restore .</code> to drop the failed attempts.", "Exit Claude Code and start a fresh session.", "Send the reset prompt and compare how direct the new answer is."], "15 min"),
+            teen("A fresh session in Copilot means a <b>new chat</b>: click the <b>+</b> (New Chat) button at the top of the Copilot Chat panel. Keep <b>Agent</b> mode on and send the reset prompt there. The old chat stays in the history if you need it."),
             checklist(["You recognize the warning signs listed above", "You've done at least one clean rollback", "The fresh session diagnosed before changing code"]),
             takeaways([
               "Two failed fixes = stop and reset.",
