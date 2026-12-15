@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { sb, api } from "@/lib/client";
 
-type Ref = { link: string; rate: number; payoutEmail: string | null; sales: number; pending: number; paid: number };
+type Ref = { link: string; rate: number; bonusAfter: number; bonusRate: number; payoutEmail: string | null; sales: number; pending: number; paid: number };
 const VIDEOS = [
   ["first", "Your app idea has an expiration date"],
   ["gap", "Most people use AI to write emails"],
@@ -52,8 +52,30 @@ export default function ReferBox() {
         <span><b>{usd(r.pending)}</b> pending</span>
         <span><b>{usd(r.paid)}</b> paid</span>
       </div>
-      <strong>Post kit</strong>
-      <div className="small">Grab a video, paste a caption, put your link in your bio. Every sale through your link shows up above automatically. You don&apos;t have to do anything to claim it.</div>
+      {r.bonusRate > r.rate && (
+        <div className="small">
+          {r.sales >= r.bonusAfter ? <b>Bonus unlocked: you now earn {r.bonusRate}% on every sale.</b>
+            : <>You earn {r.rate}% now. After {r.bonusAfter} sales, every sale after that pays <b>{r.bonusRate}%</b>. {r.bonusAfter - r.sales} to go.</>}
+        </div>
+      )}
+      <strong>Post it your way</strong>
+      <div className="small">Make it your own: your face, your voice, your style. The only must-haves are your link and saying it&apos;s an ad (#ad). Sales through your link show up above automatically, so there&apos;s nothing to claim.</div>
+      <div className="invite-link">
+        <button className="btn" onClick={async () => { try { if (navigator.share) await navigator.share({ title: "AI Builder Academy", text: "Learn to build real apps with AI. First module is free.", url: `https://${r.link.replace(/^https?:\/\//, "")}` }); else { await navigator.clipboard.writeText(r.link); setMsg("Link copied."); } } catch {} }}>Share my link</button>
+      </div>
+      <details>
+        <summary className="small" style={{ cursor: "pointer" }}><b>Things you can say</b> (facts, in any words you like)</summary>
+        <ul className="small">
+          <li>Teaches you to build real apps with AI tools, starting from zero. No coding background needed.</li>
+          <li>Goes all the way: your first live web page, then logins, a database and real payments with Stripe.</li>
+          <li>Short lessons with a quick check on every page, so you actually learn it.</li>
+          <li>Module 0 is free. The full course is $97 right now (founding price), and there&apos;s a $20 starter option.</li>
+          <li>14-day refund if you&apos;ve done under 25% of it.</li>
+          <li>There&apos;s also a $15 mini-course for using AI at your job (no coding).</li>
+          <li>Please don&apos;t promise income or results.</li>
+        </ul>
+      </details>
+      <div className="small"><b>Or use ours:</b> download a video and copy a caption.</div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
         {VIDEOS.map(([f, t]) => <a key={f} className="btn ghost" style={{ minHeight: 36 }} href={`/kit/${f}.mp4`} download>{t}</a>)}
       </div>

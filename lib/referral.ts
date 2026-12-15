@@ -2,7 +2,9 @@ import "server-only";
 import { randomBytes } from "crypto";
 import { admin } from "@/lib/server";
 
-export const REF_DAYS = 30; // how long a referral link is remembered in the visitor's browser
+export const REF_DAYS = 30;
+export const BONUS_AFTER = 15; // sales before the bonus rate kicks in
+export const BONUS_RATE = 40; // percent, from the 16th sale on (never lowers a higher rate) // how long a referral link is remembered in the visitor's browser
 export const validCode = (c: unknown): c is string => typeof c === "string" && /^[a-z0-9]{4,24}$/.test(c);
 
 // The person's referral code, created the first time they ask for it.

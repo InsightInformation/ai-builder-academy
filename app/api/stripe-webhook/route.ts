@@ -5,6 +5,7 @@ import { admin } from "@/lib/server";
 import { findGift, issueGift } from "@/lib/gift";
 import { fulfillSchoolInvoice } from "@/lib/schoolcode";
 import { SITE } from "@/lib/config";
+import { BONUS_AFTER, BONUS_RATE } from "@/lib/referral";
 
 // Stripe calls this after payment events. Only a verified webhook can unlock (or re-lock) the course.
 // Events to send from Stripe: checkout.session.completed, checkout.session.async_payment_succeeded, charge.refunded, invoice.paid
@@ -113,8 +114,11 @@ async function recordReferral(db: ReturnType<typeof admin>, s: Stripe.Checkout.S
     if (!r || r.user_id === s.client_reference_id) return;
     const amount = Math.max(0, (s.amount_total ?? 0) - (s.total_details?.amount_tax ?? 0));
     if (!amount) return;
+    // Bonus: after BONUS_AFTER unrefunded sales, every later sale earns at least BONUS_RATE.
+    const { count } = await db.from("referrals").select("session_id", { count: "exact", head: true }).eq("referrer", r.user_id).neq("status", "refunded");
+    const rate = (count ?? 0) >= BONUS_AFTER ? Math.max(r.rate, BONUS_RATE) : r.rate;
     await db.from("referrals").upsert(
-      { session_id: s.id, referrer: r.user_id, buyer_email: s.customer_details?.email ?? s.customer_email ?? null, plan: s.metadata?.plan ?? null, amount_cents: amount, commission_cents: Math.round((amount * r.rate) / 100) },
+      { session_id: s.id, referrer: r.user_id, buyer_email: s.customer_details?.email ?? s.customer_email ?? null, plan: s.metadata?.plan ?? null, amount_cents: amount, commission_cents: Math.round((amount * rate) / 100) },
       { onConflict: "session_id", ignoreDuplicates: true },
     );
   } catch (e) {

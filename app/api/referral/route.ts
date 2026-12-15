@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { admin, userFrom } from "@/lib/server";
-import { codeFor } from "@/lib/referral";
+import { codeFor, BONUS_AFTER, BONUS_RATE } from "@/lib/referral";
 import { claimInvite, readInvite } from "@/lib/creator";
 
 export const dynamic = "force-dynamic";
@@ -17,6 +17,8 @@ export async function GET(req: Request) {
   return NextResponse.json({
     link: `${SITE_URL.replace(/^https?:\/\/(www\.)?/, "")}/r/${r.code}`,
     rate: r.rate,
+    bonusAfter: BONUS_AFTER,
+    bonusRate: Math.max(r.rate, BONUS_RATE),
     payoutEmail: r.payout_email,
     sales: (rows ?? []).filter((x) => x.status !== "refunded").length,
     pending: sum("pending"),

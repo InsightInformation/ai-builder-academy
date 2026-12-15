@@ -18,7 +18,7 @@ export default function Creators() {
       <h2>How it works</h2>
       <ul>
         <li>You get your own short link, like aibuilderacademy.app/r/yourname, plus ready-to-post videos and captions. Put the link in your bio, captions or comments.</li>
-        <li>Every time someone buys through your link, you earn your commission on what they pay. That includes the full course, gift purchases and the $15 mini-course.</li>
+        <li>Every time someone buys through your link, you earn your commission (and after your 15th sale, at least 40% on every sale after that) on what they pay. That includes the full course, gift purchases and the $15 mini-course.</li>
         <li>A sale is yours if the buyer used your link within 30 days before paying. If they clicked someone else&apos;s link more recently, that person gets it.</li>
         <li>Your dashboard shows every sale and what you&apos;re owed. Payouts go out by PayPal each month, once the buyer&apos;s 14-day refund window has passed. Refunded sales don&apos;t earn a commission.</li>
       </ul>
