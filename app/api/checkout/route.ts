@@ -1,3 +1,4 @@
+import { SITE } from "@/lib/config";
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
 import { getTier, userFrom } from "@/lib/server";
@@ -48,6 +49,7 @@ export async function POST(req: Request) {
     customer_email: user.email,
     success_url: `${site}/learn?enrolled=${plan}&sid={CHECKOUT_SESSION_ID}`,
     cancel_url: `${site}/learn`,
+    custom_text: { submit: { message: `Full refund within ${SITE.refundDays} days if you've completed less than ${SITE.refundMaxPct}% of the course. Policy: ${site}/refunds` } },
   });
     return NextResponse.json({ url: session.url });
   } catch (e) {

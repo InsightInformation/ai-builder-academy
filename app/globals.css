@@ -888,3 +888,6 @@ body{min-height:100vh;min-height:100dvh}
 .st-worth .st-worth-you{background:#5566ff;border-color:#5566ff}
 .st-worth .st-worth-you span{color:#fff}
 .st-worth>p{font-size:13px;color:#8b95a2;line-height:1.5;margin-top:16px;margin-bottom:0}
+
+.trustrow{display:flex;flex-wrap:wrap;gap:6px 18px;margin:14px 0 0;padding:10px 12px;border:1px solid var(--line,#ddd);border-radius:8px;font-size:13px;color:var(--muted,#555)}
+.trustrow span::before{content:"✓ ";color:#1a7f37;font-weight:700}

@@ -234,6 +234,7 @@ export default function CourseApp() {
         <button className="btn red" disabled={busy} onClick={() => enroll("full")}>{buying === "full" ? "Opening checkout…" : `Upgrade for ${SITE.upgradePrice}`}</button>
         <span className="small">Your {SITE.starterPrice} counts toward the full {SITE.foundingPrice} price. {SITE.refundShort}.</span>
       </div>
+      <p className="trustrow"><span>Secure checkout by Stripe. We never see your card number.</span><span><a href="/refunds">Refund policy</a></span></p>
     </div>
   ) : (
     <div className={`offer at-${where}`}>
@@ -254,6 +255,7 @@ export default function CourseApp() {
           <span className="small">{SITE.refundShort}.</span>
         </div>
       </div>
+      <p className="trustrow"><span>Secure checkout by Stripe. We never see your card number.</span><span>{SITE.refundShort}. <a href="/refunds">Refund policy</a></span></p>
       <p className="small" style={{ marginTop: 12 }}>Have a class code from your teacher? <a href="/join">Enter it here</a>. Under 18? A parent or guardian can <a href="/gift?for=teen">buy it for you as a gift</a>.</p>
     </div>
   );
