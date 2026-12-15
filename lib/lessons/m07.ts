@@ -52,7 +52,7 @@ const m07: Module = {
           t: "Build it in test mode",
           b: join(
             lead("Stripe gives you a sandbox (test mode) with fake money and test cards. You'll build and test the full payment flow there before a single real dollar moves."),
-            teen("You can open a Stripe account from age 13 and build everything in this module in the sandbox. Before an account can take <b>real</b> payments, Stripe requires a parent or legal guardian to become the account owner. Do that with them when you're ready to sell."),
+            teen("You can open a Stripe account from age 13 and build everything in this module in the sandbox. Before an account can take <b>real</b> payments, Stripe requires a parent or legal guardian to become the account owner. Stripe will ask for their name, date of birth, address, the last 4 digits of their Social Security number and their consent, so do that step with them when you're ready to sell. Use Stripe in your web browser: its phone app is 18+."),
             goals(["Create a product and price in Stripe's sandbox", "Build checkout and a verified webhook", "Test the full flow with test cards and the Stripe CLI"]),
             clip("m07-test-payments", "Setting up payments safely"),
             h("Step 1: Create a product"),
