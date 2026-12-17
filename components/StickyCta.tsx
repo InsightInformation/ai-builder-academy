@@ -5,7 +5,7 @@ import { SITE } from "@/lib/config";
 export default function StickyCta() {
   return (
     <div className="stickycta">
-      <div><strong>First lesson free</strong> <span>full course {SITE.foundingPrice}</span></div>
+      <div><strong>First lesson free</strong> <span>then {SITE.starterPrice} to keep going</span></div>
       <Link className="btn red" href="/learn" style={{ whiteSpace: "nowrap" }}>Start free</Link>
     </div>
   );

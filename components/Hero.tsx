@@ -15,11 +15,11 @@ export default function Hero() {
         </p>
         <div className="lp-ctas">
           <Link className="lp-btn lp-btn-white" href="/learn">Start the free lesson <span aria-hidden="true">→</span></Link>
-          <Link className="lp-btn lp-btn-glass" href="/learn?enroll=1">Enroll for {SITE.foundingPrice}</Link>
+          <Link className="lp-btn lp-btn-glass" href="/learn?enroll=starter">Start for {SITE.starterPrice}</Link>
         </div>
         <ul className="lp-trust">
           <li>Free lesson, no card, no account needed to start</li>
-          <li>11 modules, 5 real projects, a certificate</li>
+          <li>{SITE.starterPrice} unlocks Modules 1–2; full course {SITE.foundingPrice}</li>
           <li>{SITE.refundShort}</li>
         </ul>
         <figure className="lp-hero-shot">
