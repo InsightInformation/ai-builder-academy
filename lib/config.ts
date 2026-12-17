@@ -5,6 +5,8 @@ export const SITE = {
   foundingPrice: "$97",
   regularPrice: "$297",
   foundingSeats: 100,
+  // Postal address shown in marketing-email footers (CAN-SPAM). Set to the PO box / virtual mailbox once it exists.
+  mailingAddress: process.env.NEXT_PUBLIC_MAILING_ADDRESS || "",
   starterPrice: "$20", // Modules 1–2. Keep in sync with STRIPE_STARTER_PRICE_ID
   upgradePrice: "$77", // Starter → full academy. Keep in sync with STRIPE_UPGRADE_PRICE_ID
   communityUrl: "", // e.g. a Discord invite link; leave empty to hide

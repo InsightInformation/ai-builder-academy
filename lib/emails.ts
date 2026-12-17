@@ -8,6 +8,19 @@ const hi = (first: string) => (first ? `Hi ${first},` : "Hi,");
 // Free accounts that haven't bought, by days since sign-up. One email per day at most.
 export function freeSequence(day: number, first: string, startedM0: boolean): Mail | null {
   switch (day) {
+    case 0:
+      return {
+        subject: "Welcome: your first lesson is ready",
+        lines: [
+          hi(first),
+          "Thanks for joining AI Builder Academy. Your free first module is ready whenever you are.",
+          startedM0
+            ? "You've already started, nice. Keep going: by the end of Module 0 you'll have a real web page live on the internet."
+            : "Module 0 takes about an hour. You'll describe a web page to AI, get the code, and publish it live, step by step. No coding experience needed.",
+          "Stuck anywhere? Every lesson has an AI tutor, and you can reply to this email to reach us.",
+        ],
+        cta: { label: startedM0 ? "Continue Module 0" : "Start Module 0", path: "/learn" },
+      };
     case 3:
       return {
         subject: startedM0 ? "What comes after your first page" : "Your first live page takes about an hour",
@@ -86,9 +99,9 @@ export function starterSequence(day: number, first: string): Mail | null {
 export function render(mail: Mail, siteUrl: string, unsub: string) {
   const url = `${siteUrl}${mail.cta.path}`;
   const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  const text = `${mail.lines.join("\n\n")}\n\n${mail.cta.label}: ${url}\n\n— AI Builder Academy\n\nDon't want these emails? Unsubscribe: ${unsub}`;
+  const text = `${mail.lines.join("\n\n")}\n\n${mail.cta.label}: ${url}\n\n— AI Builder Academy\n\nDon't want these emails? Unsubscribe: ${unsub}${SITE.mailingAddress ? `\nAI Builder Academy · ${SITE.mailingAddress}` : ""}`;
   const html = `<div style="font:15px/1.6 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#0c0d10;max-width:560px">${mail.lines
     .map((l) => `<p>${esc(l).replace(/\n/g, "<br>")}</p>`)
-    .join("")}<p><a href="${url}" style="display:inline-block;background:#0c0d10;color:#fff;padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:600">${esc(mail.cta.label)}</a></p><p>— AI Builder Academy</p><p style="font-size:12px;color:#5d6672">You're getting this because you have an AI Builder Academy account. <a href="${unsub}" style="color:#5d6672">Unsubscribe</a>.</p></div>`;
+    .join("")}<p><a href="${url}" style="display:inline-block;background:#0c0d10;color:#fff;padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:600">${esc(mail.cta.label)}</a></p><p>— AI Builder Academy</p><p style="font-size:12px;color:#5d6672">You're getting this because you have an AI Builder Academy account. <a href="${unsub}" style="color:#5d6672">Unsubscribe</a>.${SITE.mailingAddress ? `<br>AI Builder Academy · ${esc(SITE.mailingAddress)}` : ""}</p></div>`;
   return { text, html };
 }
