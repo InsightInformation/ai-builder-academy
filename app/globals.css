@@ -891,3 +891,6 @@ body{min-height:100vh;min-height:100dvh}
 
 .trustrow{display:flex;flex-wrap:wrap;gap:6px 18px;margin:14px 0 0;padding:10px 12px;border:1px solid var(--line,#ddd);border-radius:8px;font-size:13px;color:var(--muted,#555)}
 .trustrow span::before{content:"✓ ";color:#1a7f37;font-weight:700}
+.lp-hero-shot{margin:36px 0 0;border-radius:14px;overflow:hidden;border:1px solid rgba(0,0,0,.08);background:#fff;box-shadow:0 20px 50px -24px rgba(20,20,40,.35);max-width:760px}
+.lp-hero-shot img{display:block;width:100%;height:auto}
+.lp-hero-shot figcaption{font-size:14px;color:#5b6270;padding:10px 14px;border-top:1px solid rgba(0,0,0,.06)}

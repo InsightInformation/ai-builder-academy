@@ -1,42 +1,31 @@
-"use client";
-
 import Link from "next/link";
-import { useState } from "react";
+import Image from "next/image";
 import { SITE } from "@/lib/config";
 
-const COPY = {
-  idea: {
-    h: <>Build the software<br /> people pay for</>,
-    p: "AI just turned software building into a skill anyone can learn. In six weeks you go from zero to launching real products with logins, payments and AI features, plus the playbook to sell them. Get ahead while most people are still watching."
-  },
-  pro: {
-    h: <>Become the <span className="lp-nowrap">AI builder</span> everyone needs</>,
-    p: "Businesses want people who can turn ideas into working software with AI. Learn the full workflow, prove it with five live projects and a verifiable certificate, and become the person your team, clients and customers come to."
-  },
-};
-
+// Built for cold traffic from ads: say what it is in one line, make the free start the obvious next step,
+// and show the kind of app they'll build.
 export default function Hero() {
-  const [k, setK] = useState<"idea" | "pro">("idea");
-  const c = COPY[k];
   return (
     <section className="lp-hero">
       <div className="lp-wrap">
-        <div className="lp-eyebrow">&gt; SELF-PACED · 11 MODULES · 5 REAL PROJECTS · CERTIFICATE</div>
-        <div className="lp-switch" role="tablist" aria-label="Choose your goal">
-          <button role="tab" aria-selected={k === "idea"} onClick={() => setK("idea")}>Launch my idea</button>
-          <button role="tab" aria-selected={k === "pro"} onClick={() => setK("pro")}>Get certified</button>
-        </div>
-        <h1>{c.h}</h1>
-        <p className="lp-lede">{c.p}</p>
+        <h1>Learn to build real apps with AI.</h1>
+        <p className="lp-lede">
+          Short, guided lessons take you from zero to a live app with logins and payments. No coding background needed.
+          Your first page goes live in under an hour.
+        </p>
         <div className="lp-ctas">
-          <Link className="lp-btn lp-btn-white" href="/learn?enroll=1">Enroll now <span aria-hidden="true">→</span></Link>
-          <Link className="lp-btn lp-btn-glass" href="/learn">Try Module 0 free</Link>
+          <Link className="lp-btn lp-btn-white" href="/learn">Start the free lesson <span aria-hidden="true">→</span></Link>
+          <Link className="lp-btn lp-btn-glass" href="/learn?enroll=1">Enroll for {SITE.foundingPrice}</Link>
         </div>
         <ul className="lp-trust">
-          <li>Your first live page in under an hour</li>
-          <li>No experience needed</li>
+          <li>Free lesson, no card, no account needed to start</li>
+          <li>11 modules, 5 real projects, a certificate</li>
           <li>{SITE.refundShort}</li>
         </ul>
+        <figure className="lp-hero-shot">
+          <Image src="/lessons/m04-budget-tracker.png" alt="A budget tracker app with income, spending by category and a transaction list" width={1800} height={1334} priority sizes="(max-width: 800px) 100vw, 760px" />
+          <figcaption>Project 1: a budget tracker you build and put online in Module 4.</figcaption>
+        </figure>
       </div>
     </section>
   );
