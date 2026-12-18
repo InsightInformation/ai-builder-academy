@@ -19,7 +19,11 @@ export default function EmailStart({ go, label = "Send me the free lesson" }: { 
     if (!client) return router.push(go);
     setBusy(true);
     const { error } = await client.auth.signInWithOtp({ email: email.trim(), options: { emailRedirectTo: `${window.location.origin}/learn` } });
-    if (error) { setBusy(false); return setErr(error.message); }
+    if (error) {
+      // Bad address: let them fix it. Anything else (e.g. email rate limit): never block the lesson.
+      if (/invalid|valid email/i.test(error.message)) { setBusy(false); return setErr("That email doesn't look right. Check it and try again."); }
+      return router.push(go);
+    }
     try { if (!localStorage.getItem("aiba_su")) { localStorage.setItem("aiba_su", "1"); trackSignup(); } } catch {}
     router.push(`${go}&sent=1`);
   }
