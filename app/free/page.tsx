@@ -24,7 +24,7 @@ export default async function Free({ searchParams }: { searchParams: Promise<{ p
   const GO = p && /^[a-z0-9-]{1,24}$/.test(p) ? `${BASE}&utm_content=${p}` : BASE;
   return (
     <main className="stpage">
-      <section className="st-hero">
+      <section className="st-hero fr-hero">
         <div className="st-top">
           <LogoMark size={30} />
           <span>AI Builder Academy</span>
@@ -37,7 +37,11 @@ export default async function Free({ searchParams }: { searchParams: Promise<{ p
           <li>Read on your phone now</li>
           <li>Build on a laptop later</li>
         </ul>
-        <a className="st-more" href="#why">What is this?</a>
+        <figure className="fr-shot">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/lessons/m04-budget-tracker.png" alt="A budget tracker app built in the course" width={900} height={562} />
+          <figcaption>Project 1: a budget tracker you build and put online in Module 4.</figcaption>
+        </figure>
       </section>
 
       <section className="st-worth" id="why">
@@ -79,14 +83,40 @@ export default async function Free({ searchParams }: { searchParams: Promise<{ p
           <li><b>Learn the build loop</b>The four steps behind every app made with AI.</li>
           <li><b>Publish a real web page</b>Your first page live on the internet, in under an hour.</li>
         </ol>
-        <EmailStart go={GO} label="Start my free lesson" />
       </section>
 
       <section className="st-block st-price">
-        <h2>If you love it, keep going.</h2>
-        <p>The full academy is 11 modules, 5 real projects and a certificate of completion you can share.</p>
-        <div className="st-amount"><s>{SITE.regularPrice}</s><b>{SITE.foundingPrice}</b><span>one time, founding price for the first {SITE.foundingSeats} students</span></div>
+        <h2>If you love it, keep going at your pace.</h2>
+        <div className="fr-plans">
+          <div className="fr-plan">
+            <b>Free</b><span>Module 0</span>
+            <p>Your first page live online, and the build loop every project uses.</p>
+          </div>
+          <div className="fr-plan fr-plan-main">
+            <b>{SITE.starterPrice}</b><span>Starter, one time</span>
+            <p>Modules 1 and 2: how software works and your own AI build setup. Counts toward the full course.</p>
+          </div>
+          <div className="fr-plan">
+            <b>{SITE.foundingPrice}</b><span>Full course, one time</span>
+            <p>All 11 modules, 5 projects, your own capstone and a certificate. <s>{SITE.regularPrice}</s> after the first {SITE.foundingSeats} students.</p>
+          </div>
+        </div>
         <p className="st-small">{SITE.refundShort}. Under 18? It works with GitHub Copilot instead. <Link href="/">See everything</Link></p>
+      </section>
+
+      <section className="st-block fr-faq">
+        <h2>Questions people ask first</h2>
+        <details><summary>I&apos;ve never written code. Is this for me?</summary><p>Yes. The course assumes no coding background. You learn to describe what you want, have AI write the code, then test and fix it, one short step at a time.</p></details>
+        <details><summary>What do I need?</summary><p>A phone is enough to start the free lesson. To build the projects you&apos;ll want a Mac or Windows computer. Module 2 walks you through setting up every tool, step by step.</p></details>
+        <details><summary>Is the first module really free?</summary><p>Yes. No card. Your email just saves your progress and gets you a sign-in link.</p></details>
+        <details><summary>What if I get stuck?</summary><p>Every lesson has an AI tutor that knows what you&apos;re working on, and you can email us any time.</p></details>
+        <details><summary>What if it isn&apos;t for me?</summary><p>{SITE.refundShort}. One click to unsubscribe from emails.</p></details>
+      </section>
+
+      <section className="st-block fr-final">
+        <h2>Start your first lesson now.</h2>
+        <p>About 10 minutes. Free.</p>
+        <EmailStart go={GO} label="Start my free lesson" />
       </section>
 
     </main>

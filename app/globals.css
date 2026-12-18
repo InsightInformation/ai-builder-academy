@@ -906,3 +906,21 @@ body{min-height:100vh;min-height:100dvh}
 .es-form .st-go { border: 0; cursor: pointer; width: 100%; text-align: center; }
 .es-err { color: #b00020; margin: 0; font-size: 14px; }
 .es-note { margin: 0; font-size: 13px; opacity: .75; }
+
+/* /free: hero shot, plans, FAQ */
+.fr-shot { margin: 28px 0 0; }
+.fr-shot img { width: 100%; height: auto; border-radius: 14px; border: 1px solid rgba(0,0,0,.08); box-shadow: 0 18px 40px -18px rgba(20,20,40,.35); display: block; }
+.fr-shot figcaption { font-size: 13px; opacity: .7; margin-top: 8px; }
+.fr-plans { display: grid; gap: 12px; margin: 18px 0 14px; }
+@media (min-width: 760px) { .fr-plans { grid-template-columns: repeat(3, 1fr); } }
+.fr-plan { border: 1px solid rgba(0,0,0,.12); border-radius: 14px; padding: 18px; background: #fff; }
+.fr-plan b { display: block; font-size: 30px; letter-spacing: -.02em; }
+.fr-plan span { font-size: 14px; opacity: .7; }
+.fr-plan p { margin: 10px 0 0; font-size: 15px; line-height: 1.5; }
+.fr-plan-main { border: 2px solid #0c0d10; }
+.fr-faq details { border-top: 1px solid rgba(0,0,0,.1); padding: 14px 0; }
+.fr-faq details:last-child { border-bottom: 1px solid rgba(0,0,0,.1); }
+.fr-faq summary { cursor: pointer; font-weight: 600; font-size: 17px; }
+.fr-faq details p { margin: 10px 0 0; line-height: 1.55; }
+.fr-final { text-align: left; padding-bottom: 64px; }
+.fr-hero { min-height: 0; justify-content: flex-start; padding-top: 84px; }
