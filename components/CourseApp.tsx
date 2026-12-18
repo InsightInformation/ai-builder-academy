@@ -149,6 +149,8 @@ export default function CourseApp() {
         ans: { ...(g?.ans || {}), ...(acct?.ans || {}) },
         seen: { ...(g?.seen || {}), ...(acct?.seen || {}) },
       }));
+      // Nothing done yet (new sign-up from an ad or the email link): open lesson 1 right away, not the dashboard.
+      if (!Object.keys({ ...(g?.done || {}), ...(acct?.done || {}) }).length) setProg((p) => ({ ...p, cur: "m0c0p0", seen: { ...(p.seen || {}), m0c0p0: true } }));
       try { localStorage.removeItem(GUEST_KEY); } catch {}
       const meta = s.session.user.user_metadata || {};
       // New account (created in the last 15 minutes): count a sign-up once per browser.
