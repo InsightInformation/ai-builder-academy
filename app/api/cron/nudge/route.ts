@@ -5,6 +5,7 @@ import { freeSequence, render, starterSequence } from "@/lib/emails";
 import { SITE } from "@/lib/config";
 import { unsubSig } from "@/lib/unsub";
 import { buyPath } from "@/lib/buy";
+import Stripe from "stripe";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -35,6 +36,24 @@ export async function GET(req: Request) {
 
   const now = Date.now();
   let sent = 0;
+
+  // Abandoned checkout: started paying in the last 2 days, didn't finish, hasn't bought since. One reminder per person, ever.
+  const carts = new Map<string, "starter" | "full">();
+  const key = process.env.STRIPE_SECRET_KEY?.trim();
+  if (key) {
+    try {
+      const list = await new Stripe(key).checkout.sessions.list({ created: { gte: Math.floor((now - 2 * DAY) / 1000) }, limit: 100 });
+      const paidUsers = new Set(list.data.filter((x) => x.payment_status === "paid").map((x) => x.client_reference_id));
+      for (const x of list.data) {
+        const plan = x.metadata?.plan;
+        const old = now - x.created * 1000 > 3 * 3600e3;
+        if (!x.client_reference_id || paidUsers.has(x.client_reference_id) || x.payment_status === "paid" || !old) continue;
+        if (plan === "starter" || plan === "full" || plan === "upgrade") carts.set(x.client_reference_id, plan === "starter" ? "starter" : "full");
+      }
+    } catch (e) {
+      console.error("cart check failed:", (e as Error).message);
+    }
+  }
   for (const u of users) {
     // Unconfirmed = asked for the free lesson by email (on /free or the save-progress form) but hasn't opened the link yet.
     // They still get the sales follow-ups below, which carry an unsubscribe link; idle nudges stay confirmed-only.
@@ -45,6 +64,30 @@ export async function GET(req: Request) {
     const firstName = String(u.user_metadata?.full_name || u.user_metadata?.name || "").split(" ")[0];
     const e = enrolled.get(u.id);
     const tier = e?.paid ? "full" : e?.tier === "starter" ? "starter" : "free";
+    const cart = carts.get(u.id);
+    const cartDue = cart && !u.user_metadata?.cart_nudged && !(cart === "starter" ? tier !== "free" : tier === "full");
+    if (cartDue) {
+      const label = cart === "starter" ? `Starter (${SITE.starterPrice})` : "the full course";
+      const mail = {
+        subject: "Your checkout is still open",
+        lines: [
+          firstName ? `Hi ${firstName},` : "Hi,",
+          `You started checking out for ${label} but didn't finish. No problem: the button below takes you straight back to it.`,
+          `${SITE.refundShort}, so you can try it with no risk. If something went wrong at checkout, just reply and we'll sort it out.`,
+        ],
+        cta: { label: "Finish checkout", path: buyPath(u.id, cart) },
+      };
+      const { text, html } = render(mail, SITE_URL, unsubUrl);
+      const { error } = await resend.emails.send({
+        from: `${SITE.name} <noreply@aibuilderacademy.app>`, replyTo: SITE.contactEmail, to: u.email, subject: mail.subject, text, html,
+        headers: { "List-Unsubscribe": `<${unsubUrl}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" },
+      });
+      if (!error) {
+        sent++;
+        await db.auth.admin.updateUserById(u.id, { user_metadata: { ...u.user_metadata, cart_nudged: true } });
+      }
+      continue;
+    }
     // Sales follow-ups first (at most one email per person per day).
     const ageDays = Math.floor((now - new Date(u.created_at).getTime()) / DAY);
     const doneKeys = Object.keys((row?.data as Prog)?.done ?? {});
