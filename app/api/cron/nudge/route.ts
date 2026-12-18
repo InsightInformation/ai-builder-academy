@@ -35,7 +35,9 @@ export async function GET(req: Request) {
   const now = Date.now();
   let sent = 0;
   for (const u of users) {
-    if (!u.email || !u.email_confirmed_at || certified.has(u.id) || u.user_metadata?.no_emails) continue;
+    // Unconfirmed = asked for the free lesson by email (on /free or the save-progress form) but hasn't opened the link yet.
+    // They still get the sales follow-ups below, which carry an unsubscribe link; idle nudges stay confirmed-only.
+    if (!u.email || certified.has(u.id) || u.user_metadata?.no_emails) continue;
     if (isAdmin(u)) continue;
     const row = byUser.get(u.id);
     const unsubUrl = `${SITE_URL}/api/unsubscribe?u=${u.id}&s=${unsubSig(u.id)}`;
@@ -60,6 +62,7 @@ export async function GET(req: Request) {
       if (!error) sent++;
       continue;
     }
+    if (!u.email_confirmed_at) continue;
     const last = new Date(row?.updated_at ?? u.created_at).getTime();
     const idle = Math.floor((now - last) / DAY);
     const started = !!row && Object.keys((row.data as Prog)?.done ?? {}).length > 0;
