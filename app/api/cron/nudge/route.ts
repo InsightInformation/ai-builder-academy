@@ -4,6 +4,7 @@ import { admin, isAdmin, M } from "@/lib/server";
 import { freeSequence, render, starterSequence } from "@/lib/emails";
 import { SITE } from "@/lib/config";
 import { unsubSig } from "@/lib/unsub";
+import { buyPath } from "@/lib/buy";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -54,6 +55,9 @@ export async function GET(req: Request) {
           ? starterSequence(Math.floor((now - new Date(e.created_at).getTime()) / DAY), firstName)
           : null;
     if (seq) {
+      // Buy buttons become one-click signed links straight to Stripe (no sign-in step).
+      const p = seq.cta.path;
+      if (p.startsWith("/learn?enroll=")) seq.cta = { ...seq.cta, path: buyPath(u.id, p.includes("starter") ? "starter" : "full") };
       const { text, html } = render(seq, SITE_URL, unsubUrl);
       const { error } = await resend.emails.send({
         from: `${SITE.name} <noreply@aibuilderacademy.app>`, replyTo: SITE.contactEmail, to: u.email, subject: seq.subject, text, html,
