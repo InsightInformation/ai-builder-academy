@@ -14,6 +14,7 @@ import { storedRef } from "@/components/RefCapture";
 
 const storedGift = () => { try { return localStorage.getItem("aiba_gift"); } catch { return null; } };
 import Tutor from "@/components/Tutor";
+import SaveEmail from "@/components/SaveEmail";
 import { trackCheckout, trackPurchase, trackSignup } from "@/lib/track";
 import { splitLesson } from "@/lib/steps";
 
@@ -151,7 +152,7 @@ export default function CourseApp() {
       // New account (created in the last 15 minutes): count a sign-up once per browser.
       try {
         const created = new Date(s.session.user.created_at).getTime();
-        if (Date.now() - created < 9e5 && !localStorage.getItem("aiba_su")) { localStorage.setItem("aiba_su", "1"); trackSignup(); }
+        if (Date.now() - created < 864e5 && !localStorage.getItem("aiba_su")) { localStorage.setItem("aiba_su", "1"); trackSignup(); }
       } catch {}
       setFirstName(String(meta.full_name || meta.name || "").split(" ")[0]);
       loadedProg.current = true;
@@ -261,12 +262,7 @@ export default function CourseApp() {
   );
 
   // Shown to preview visitors wherever an account is needed.
-  const saveCard = (why: string) => (
-    <div className="savecard">
-      <div><strong>{why}</strong><div className="small">Free, takes 30 seconds. Everything you&apos;ve done so far comes with you.</div></div>
-      <Link className="btn red" href="/login">Create free account</Link>
-    </div>
-  );
+  const saveCard = (why: string) => <SaveEmail why={why} />;
 
   const go = (id: string) => {
     setMsg("");
