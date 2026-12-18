@@ -64,6 +64,7 @@ export default function CourseApp() {
   const [step, setStep] = useState(0);
   const [tutorAsk, setTutorAsk] = useState(0);
   const loadedProg = useRef(false);
+  const [sent, setSent] = useState(false);
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const load = useCallback(async () => {
@@ -99,6 +100,7 @@ export default function CourseApp() {
       } catch {}
       if (!s.session) {
         const q0 = new URLSearchParams(window.location.search);
+        if (q0.get("sent")) setSent(true);
         const e = q0.get("enroll");
         // Buying or joining a class needs an account first; everyone else can try Module 0 right away.
         if (e || q0.get("class") || q0.get("gift")) return router.replace(e === "starter" ? "/login?next=starter" : e ? "/login?next=enroll" : "/login");
@@ -330,7 +332,8 @@ export default function CourseApp() {
       <div className="dash">
         <h1 style={{ fontSize: "clamp(28px,4vw,42px)" }}>{started ? `Welcome back${firstName ? `, ${firstName}` : ""}.` : `Welcome${firstName ? `, ${firstName}` : ""}. Let's build.`}</h1>
         <p style={{ color: "var(--mute)", marginTop: 0 }}>{complete ? "You've completed every module. Your certificate is ready." : started ? "Pick up right where you left off." : "Start with Module 0 and you'll publish a real web page in under an hour."}</p>
-        {guest && <div className="banner guest"><strong>You&apos;re trying Module 0 free, no account needed.</strong> Your progress is saved on this device. <Link href="/login">Create a free account</Link> to keep it everywhere and take the Module 0 test.</div>}
+        {guest && sent && <div className="banner pass"><strong>You&apos;re in.</strong> Start reading below. We also emailed you a link: tap it later to save your progress on any device.</div>}
+        {guest && !sent && <div className="banner guest"><strong>You&apos;re trying Module 0 free, no account needed.</strong> Your progress is saved on this device. <Link href="/login">Create a free account</Link> to keep it everywhere and take the Module 0 test.</div>}
         {!guest && !prog.plan && !complete && <StudyPlan onSave={(plan) => setProg((s) => ({ ...s, plan }))} />}
         {joined && <div className="banner pass"><strong>You&apos;re in your class.</strong> Modules 1–10, all project files and your certificate path are now yours. Each module opens as soon as you pass the test before it.</div>}
         {welcome && <div className="banner pass"><strong>{starter ? "You're in." : "You're enrolled."}</strong> {starter ? "Modules 1 and 2 are now yours. Each module opens as soon as you pass the test before it." : "Modules 1–10, all project files and your certificate path are now yours. Each module opens as soon as you pass the test before it."} A receipt is on its way to your email.</div>}

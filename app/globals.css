@@ -899,3 +899,10 @@ body{min-height:100vh;min-height:100dvh}
 .saveemail { flex-direction: column; align-items: stretch; gap: 10px; }
 .saveemail-row { display: flex; gap: 8px; flex-wrap: wrap; }
 .saveemail-row input { flex: 1 1 200px; min-width: 0; padding: 12px 14px; border: 1px solid #ccd; border-radius: 10px; font: inherit; }
+
+/* /free ad landing: email-first form */
+.es-form { display: flex; flex-direction: column; gap: 10px; max-width: 420px; margin: 18px 0 6px; }
+.es-form input { padding: 15px 16px; border-radius: 12px; border: 1px solid rgba(0,0,0,.18); font: inherit; font-size: 17px; }
+.es-form .st-go { border: 0; cursor: pointer; width: 100%; text-align: center; }
+.es-err { color: #b00020; margin: 0; font-size: 14px; }
+.es-note { margin: 0; font-size: 13px; opacity: .75; }
