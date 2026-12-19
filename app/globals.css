@@ -937,3 +937,11 @@ body{min-height:100vh;min-height:100dvh}
 .tb-list { padding-left: 20px; line-height: 1.6; }
 .tb-compare { margin-top: 14px; padding: 16px 18px; border-radius: 14px; background: #f3f4ff; }
 .tb-compare p { margin: 4px 0; }
+/* /startup */
+.sk-list { display: grid; gap: 12px; margin-top: 16px; }
+@media (min-width: 760px) { .sk-list { grid-template-columns: 1fr 1fr; } }
+.sk-item { border-left: 3px solid #8fa6ff; padding: 6px 0 6px 16px; }
+.sk-item b { font-size: 19px; }
+.sk-item p { margin: 6px 0 0; line-height: 1.5; opacity: .85; }
+.sk-cost p { line-height: 1.6; font-size: 17px; }
+.sk-fine { font-size: 13px; opacity: .6; margin-top: 18px; }
