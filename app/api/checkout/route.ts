@@ -50,7 +50,6 @@ export async function POST(req: Request) {
     customer_email: user.email,
     success_url: `${site}/learn?enrolled=${plan}&sid={CHECKOUT_SESSION_ID}`,
     cancel_url: `${site}/learn`,
-    custom_text: { submit: { message: `30-day money-back guarantee, no questions asked. Policy: ${site}/refunds` } },
   });
     return NextResponse.json({ url: session.url });
   } catch (e) {

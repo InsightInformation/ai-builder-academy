@@ -31,7 +31,6 @@ export async function GET(req: Request) {
       customer_email: user.email,
       success_url: `${site}/paid?plan=upgrade&sid={CHECKOUT_SESSION_ID}`,
       cancel_url: `${site}/paid?plan=starter&sid=${sid}`,
-      custom_text: { submit: { message: `30-day money-back guarantee, no questions asked. Policy: ${site}/refunds` } },
     });
     return NextResponse.redirect(up.url!, 303);
   } catch (e) {

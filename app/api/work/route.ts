@@ -44,7 +44,6 @@ export async function POST(req: Request) {
       customer_email: user.email,
       success_url: `${site}/work?sid={CHECKOUT_SESSION_ID}`,
       cancel_url: `${site}/work`,
-      custom_text: { submit: { message: `Full refund within ${SITE.refundDays} days, no questions asked. Policy: ${site}/refunds` } },
     });
     return NextResponse.json({ url: session.url });
   } catch (e) {

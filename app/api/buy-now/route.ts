@@ -21,12 +21,11 @@ export async function GET(req: Request) {
       metadata: { plan: "full", guest: "1" },
       success_url: `${site}/paid?plan=full&sid={CHECKOUT_SESSION_ID}`,
       cancel_url: `${site}${back}`,
-      custom_text: { submit: { message: `30-day money-back guarantee, no questions asked. Policy: ${site}/refunds` } },
     });
     return NextResponse.redirect(session.url!, 303);
   } catch (e) {
     const err = e as Stripe.errors.StripeError;
     console.error("buy-now failed:", err.message);
-    return NextResponse.redirect(`${site}${back}?bn=${encodeURIComponent((err.code || err.type || "error") + ":" + String(err.message || "").slice(0, 120))}`, 303);
+    return NextResponse.redirect(`${site}${back}?bn=${encodeURIComponent(err.code || "error")}`, 303);
   }
 }
