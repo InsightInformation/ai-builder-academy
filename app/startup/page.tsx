@@ -36,6 +36,7 @@ export default function Startup() {
           This is the toolkit to do it: from idea, to working app, to launched business with paying customers in mind.
         </p>
         <EmailStart go={GO} />
+        <p className="bn-or">Ready now? <a className="bn-buy" href="/api/buy-now?from=/startup">Get the full course for {saleActive() ? SALE.full : SITE.foundingPrice} →</a></p>
         <ul className="st-ticks"><li>First lesson free</li><li>No coding background</li><li>30-day money-back guarantee</li></ul>
       </section>
 

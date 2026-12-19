@@ -1,3 +1,4 @@
+import { findUser } from "@/lib/support";
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
 import { Resend } from "resend";
@@ -46,6 +47,22 @@ export async function POST(req: Request) {
       if (s.payment_status === "paid") await recordReferral(db, s);
       return NextResponse.json({ received: true });
     }
+    // Guest "Buy now" checkout: no account yet. Find the account for the email they paid with, or create it,
+    // so signing in later with that email opens the full course.
+    if (!s.client_reference_id && s.metadata?.guest === "1" && (s.payment_status === "paid" || s.payment_status === "no_payment_required")) {
+      const email = (s.customer_details?.email ?? s.customer_email ?? "").toLowerCase().trim();
+      if (!email) return NextResponse.json({ error: "No email on guest checkout" }, { status: 500 });
+      let uid = (await findUser(email))?.id;
+      if (!uid) {
+        const { data, error: ce } = await db.auth.admin.createUser({ email, email_confirm: true });
+        if (ce || !data.user) { console.error("guest account not created:", ce?.message); return NextResponse.json({ error: "Could not create account" }, { status: 500 }); }
+        uid = data.user.id;
+      }
+      const { error: ee } = await db.from("enrollments").upsert({ user_id: uid, paid: true, tier: "full", stripe_session_id: s.id });
+      if (ee) return NextResponse.json({ error: "Could not save enrollment" }, { status: 500 });
+      await recordReferral(db, s);
+      return NextResponse.json({ received: true });
+    }
     // "no_payment_required" = a 100%-off promotion code, which should still unlock the course.
     if (s.client_reference_id && (s.payment_status === "paid" || s.payment_status === "no_payment_required")) {
       const plan = s.metadata?.plan ?? "full";
@@ -89,7 +106,9 @@ export async function POST(req: Request) {
       }
       if (data[0]?.id) await db.from("referrals").update({ status: "refunded" }).eq("session_id", data[0].id).eq("status", "pending");
       if (data[0]?.metadata?.plan === "job") return NextResponse.json({ received: true }); // mini-course: Stripe is the record
-      const userId = data[0]?.client_reference_id;
+      // Guest "Buy now" purchases have no client_reference_id: the enrollment row is keyed by this session.
+      const guestRow = !data[0]?.client_reference_id && data[0]?.id ? (await db.from("enrollments").select("user_id").eq("stripe_session_id", data[0].id).maybeSingle()).data : null;
+      const userId = data[0]?.client_reference_id ?? guestRow?.user_id;
       if (data[0]?.id) await db.from("referrals").update({ status: "refunded" }).eq("session_id", data[0].id).eq("status", "pending");
       const plan = data[0]?.metadata?.plan ?? "full";
       // Refunding the $77 upgrade puts them back on Starter; refunding $20 or $97 removes paid access.

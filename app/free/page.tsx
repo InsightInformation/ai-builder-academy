@@ -34,6 +34,7 @@ export default async function Free({ searchParams }: { searchParams: Promise<{ p
                 <h1>Learn to build real apps with&nbsp;AI.</h1>
         <p className="st-sub">Get the first lesson free. It takes about 10 minutes, and by the end of the module your first page is live online. No coding experience needed.</p>
         <EmailStart go={GO} />
+        <p className="bn-or">Ready now? <a className="bn-buy" href="/api/buy-now?from=/free">Get the full course for {saleActive() ? SALE.full : SITE.foundingPrice} →</a></p>
         <ul className="st-ticks">
           <li>Free first module</li>
           <li>Read on your phone now</li>

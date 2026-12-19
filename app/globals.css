@@ -945,3 +945,5 @@ body{min-height:100vh;min-height:100dvh}
 .sk-item p { margin: 6px 0 0; line-height: 1.5; opacity: .85; }
 .sk-cost p { line-height: 1.6; font-size: 17px; }
 .sk-fine { font-size: 13px; opacity: .6; margin-top: 18px; }
+.bn-or { margin: 14px 0 0; font-size: 15px; }
+.bn-buy { font-weight: 700; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
