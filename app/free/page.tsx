@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import LogoMark from "@/components/LogoMark";
 import { SITE } from "@/lib/config";
 import EmailStart from "@/components/EmailStart";
+import TrustBlock from "@/components/TrustBlock";
+import { SALE, saleActive } from "@/lib/sale";
 
 // Ad landing page: one email field, then straight into the first free lesson.
 export const metadata: Metadata = {
@@ -98,11 +100,13 @@ export default async function Free({ searchParams }: { searchParams: Promise<{ p
           </div>
           <div className="fr-plan">
             <b>{SITE.foundingPrice}</b><span>Full course, one time</span>
-            <p>All 11 modules, 5 projects, your own capstone and a certificate. <s>{SITE.regularPrice}</s> after the first {SITE.foundingSeats} students.</p>
+            <p>All 11 modules, 5 projects, your own capstone and a certificate. {saleActive() ? <>New Year price until {SALE.endsLabel}, then <s>{SITE.normalPrice}</s>.</> : <><s>{SITE.regularPrice}</s> after the first {SITE.foundingSeats} students.</>}</p>
           </div>
         </div>
         <p className="st-small">{SITE.refundShort}. Under 18? It works with GitHub Copilot instead. <Link href="/">See everything</Link></p>
       </section>
+
+      <TrustBlock />
 
       <section className="st-block fr-faq">
         <h2>Questions people ask first</h2>

@@ -70,7 +70,7 @@ export default function ReferBox() {
           <li>Goes all the way: your first live web page, then logins, a database and real payments with Stripe.</li>
           <li>Short lessons with a quick check on every page, so you actually learn it.</li>
           <li>Module 0 is free. The full course is $97 right now (founding price), and there&apos;s a $20 starter option.</li>
-          <li>14-day refund if you&apos;ve done under 25% of it.</li>
+          <li>30-day money-back guarantee, no questions asked.</li>
           <li>There&apos;s also a $15 mini-course for using AI at your job (no coding).</li>
           <li>Please don&apos;t promise income or results.</li>
         </ul>

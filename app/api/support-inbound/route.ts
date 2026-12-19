@@ -101,7 +101,7 @@ export async function POST(req: Request) {
       const user = await findUser(sender.email);
       const pct = user ? await progressPct(user.id) : 0;
       const certified = user ? await hasCertificate(user.id) : false;
-      if (pct >= SITE.refundMaxPct || certified) {
+      if (pct >= SITE.refundMaxPct) { // no progress limit since the 30-day guarantee (refundMaxPct 101)
         await replyTo(sender.email, subject, mail.message_id, `${hi}Thanks for reaching out. Our refund policy covers requests made within ${SITE.refundDays} days of purchase while less than ${SITE.refundMaxPct}% of the course is complete${certified ? ", and before the certificate is earned" : ""}. Your account shows ${pct}% complete${certified ? " and a certificate issued" : ""}, so this purchase isn't eligible for a refund. The full policy is at ${SITE_URL}/refunds.\n\nIf something in the course isn't working or you're stuck, reply and tell us what's happening. We'll fix it or help you get unstuck, and if we can't fix a real problem with the course, we'll refund you.`);
         await notifyOwner(`Refund declined automatically (${pct}% complete)`, `${sender.email} asked for a refund within ${SITE.refundDays} days but is ${pct}% through the course${certified ? " and certified" : ""}. The assistant explained the policy and offered help. No action needed.\n\nTheir message:\n${body}`);
         return NextResponse.json(await done({ status: "refund-over-progress" }));

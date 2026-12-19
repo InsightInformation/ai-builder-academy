@@ -6,24 +6,19 @@ export const metadata = { title: "Refund policy" };
 export default function Refunds() {
   return (
     <Legal title="Refund policy">
-      <h2>Who can get a refund</h2>
-      <p>You can get a full refund for a purchase if <strong>both</strong> of these are true:</p>
-      <ul>
-        <li>You ask within <strong>{SITE.refundDays} days</strong> of that purchase, and</li>
-        <li>You&apos;ve completed <strong>less than {SITE.refundMaxPct}%</strong> of the course, as shown on the progress meter in your account.</li>
-      </ul>
+      <h2>30-day money-back guarantee</h2>
       <p>
-        That gives you time to try the lessons and decide if the course fits you. Once you&apos;ve completed {SITE.refundMaxPct}% or more,
-        you&apos;ve received a substantial part of what you paid for, so the purchase is final. If you earn the certificate, the purchase is also final.
+        If the course isn&apos;t right for you, ask within <strong>{SITE.refundDays} days</strong> of your purchase and we&apos;ll refund you in full.
+        No questions asked, however much of the course you&apos;ve done.
       </p>
 
       <p>
-        <strong>AI for Your Job ($15 mini-course):</strong> full refund within 14 days of purchase, for any reason, however much of it you&apos;ve read.
+        <strong>AI for Your Job ($15 mini-course):</strong> full refund within 30 days of purchase, for any reason, however much of it you&apos;ve read.
       </p>
       <h2>How to request one</h2>
       <ul>
         <li>Email <strong>{SITE.contactEmail}</strong> from the email address you bought with and ask for a refund.</li>
-        <li>We check your purchase date and course progress, then confirm by email. Approved refunds are usually processed within 1–2 business days.</li>
+        <li>We check your purchase date, then confirm by email. Approved refunds are usually processed within 1–2 business days.</li>
         <li>Refunds go back to your original payment method. Your bank may take 5–10 business days to show it.</li>
         <li>After a refund, access to what that purchase unlocked ends. Your free account and Module 0 stay available.</li>
         <li>Refunding the {SITE.upgradePrice} upgrade returns you to the Starter plan.</li>

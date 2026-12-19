@@ -1,6 +1,7 @@
 import { SITE } from "@/lib/config";
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
+import { lineItem } from "@/lib/sale";
 import { getTier, userFrom } from "@/lib/server";
 import { referrerOf } from "@/lib/referral";
 import { findGift, validGift } from "@/lib/gift";
@@ -43,13 +44,13 @@ export async function POST(req: Request) {
     const session = await stripe.checkout.sessions.create({
     ...(promo ? { discounts: [{ promotion_code: promo.id }] } : { allow_promotion_codes: true }),
     mode: "payment",
-    line_items: [{ price, quantity: 1 }],
+    line_items: [lineItem(plan, price)],
     client_reference_id: user.id, // the webhook uses this to unlock the right account
     metadata: { plan, ...refMeta },
     customer_email: user.email,
     success_url: `${site}/learn?enrolled=${plan}&sid={CHECKOUT_SESSION_ID}`,
     cancel_url: `${site}/learn`,
-    custom_text: { submit: { message: `Full refund within ${SITE.refundDays} days if you've completed less than ${SITE.refundMaxPct}% of the course. Policy: ${site}/refunds` } },
+    custom_text: { submit: { message: `30-day money-back guarantee, no questions asked. Policy: ${site}/refunds` } },
   });
     return NextResponse.json({ url: session.url });
   } catch (e) {

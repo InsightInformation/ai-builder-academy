@@ -24,7 +24,7 @@ export default function About() {
         <li><strong>Try it free.</strong> Module 0 is free, and you can start it without an account. You publish a real web page in under an hour, so you can judge the teaching before you buy.</li>
         <li><strong>See exactly what&apos;s inside.</strong> The full curriculum, all 11 modules, is listed on the <Link href="/#curriculum">homepage</Link>.</li>
         <li><strong>Secure checkout.</strong> Payments run through Stripe. We never see or store your card number.</li>
-        <li><strong>A clear refund policy.</strong> Full refund within {SITE.refundDays} days if you&apos;ve completed less than {SITE.refundMaxPct}% of the course. <Link href="/refunds">Read the policy</Link>.</li>
+        <li><strong>A clear refund policy.</strong> 30-day money-back guarantee, no questions asked. <Link href="/refunds">Read the policy</Link>.</li>
         <li><strong>Real support.</strong> Email {SITE.contactEmail} and a real person replies.</li>
         <li><strong>Verifiable certificates.</strong> Every certificate has a unique ID and its own public verification link, so anyone can confirm it&apos;s real.</li>
       </ul>

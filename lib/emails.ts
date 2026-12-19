@@ -65,7 +65,7 @@ export function freeSequence(day: number, first: string, startedM0: boolean): Ma
         lines: [
           hi(first),
           "The most common worry we hear: \"I've never coded.\" The course assumes that. You learn to describe what you want, have AI write the code, then test and fix it. The skill is directing the AI, and that's what each lesson practices.",
-          `If it isn't for you, you can get a full refund within ${SITE.refundDays} days as long as you've completed less than ${SITE.refundMaxPct}% of the course.`,
+          `If it isn't for you, there's a 30-day money-back guarantee, no questions asked.`,
           "Questions? Just reply to this email.",
         ],
         cta: { label: `Start with Starter (${SITE.starterPrice})`, path: "/learn?enroll=starter" },

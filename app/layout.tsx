@@ -1,3 +1,4 @@
+import SaleBanner from "@/components/SaleBanner";
 import JsonLd from "@/components/JsonLd";
 import RefCapture from "@/components/RefCapture";
 import type { Metadata } from "next";
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           email: "hello@aibuilderacademy.app",
           sameAs: ["https://www.youtube.com/@aibuilderacademyapp", "https://www.instagram.com/aibuilderacademy", "https://www.facebook.com/profile.php?id=1553406144513127"],
         }} />
+        <SaleBanner />
         <RefCapture />
         <AuthRedirect />
         {children}

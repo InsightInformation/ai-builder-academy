@@ -43,7 +43,7 @@ export async function GET(req: Request) {
     const pct = user ? await progressPct(user.id) : 0;
     const certified = user ? await hasCertificate(user.id) : false;
     const days = Math.floor((Date.now() - cs.created * 1000) / 864e5);
-    const ok = pct < SITE.refundMaxPct && !certified && days <= SITE.refundDays;
+    const ok = days <= SITE.refundDays; // 30-day guarantee, no progress limit
     const status = `<p style="padding:10px 12px;border-radius:8px;background:${ok ? "#ecf8f2" : "#fff4ec"};font-size:14px">Progress now: <b>${pct}%</b> (limit ${SITE.refundMaxPct}%) · Bought ${days} day${days === 1 ? "" : "s"} ago (limit ${SITE.refundDays})${certified ? " · <b>Certificate issued</b>" : ""}<br>${ok ? "Within policy." : "<b>Outside policy now.</b> You can still approve if you choose to."}</p>`;
     return page("Approve this refund?", `<p><b>${who}</b><br>${what}</p>${status}
 <p style="color:#5d6672;font-size:14px">This refunds the full amount in Stripe, removes their access, and emails them a confirmation.</p>

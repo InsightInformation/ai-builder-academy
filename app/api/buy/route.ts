@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
+import { lineItem } from "@/lib/sale";
 import { SITE } from "@/lib/config";
 import { admin, getTier } from "@/lib/server";
 import { buyOk, type BuyPlan } from "@/lib/buy";
@@ -28,13 +29,13 @@ export async function GET(req: Request) {
     const session = await new Stripe(key).checkout.sessions.create({
       allow_promotion_codes: true,
       mode: "payment",
-      line_items: [{ price, quantity: 1 }],
+      line_items: [lineItem(plan, price)],
       client_reference_id: user.id, // the webhook unlocks this account
       metadata: { plan, via: "email" },
       customer_email: user.email,
       success_url: `${site}/paid?plan=${plan}&sid={CHECKOUT_SESSION_ID}`,
       cancel_url: `${site}/free`,
-      custom_text: { submit: { message: `Full refund within ${SITE.refundDays} days if you've completed less than ${SITE.refundMaxPct}% of the course. Policy: ${site}/refunds` } },
+      custom_text: { submit: { message: `30-day money-back guarantee, no questions asked. Policy: ${site}/refunds` } },
     });
     return NextResponse.redirect(session.url!, 303);
   } catch (e) {

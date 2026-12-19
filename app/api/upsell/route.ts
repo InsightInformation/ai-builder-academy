@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
+import { lineItem } from "@/lib/sale";
 import { SITE } from "@/lib/config";
 import { admin, getTier } from "@/lib/server";
 
@@ -24,13 +25,13 @@ export async function GET(req: Request) {
     const up = await stripe.checkout.sessions.create({
       mode: "payment",
       allow_promotion_codes: true,
-      line_items: [{ price, quantity: 1 }],
+      line_items: [lineItem("upgrade", price)],
       client_reference_id: uid,
       metadata: { plan: "upgrade", via: "upsell" },
       customer_email: user.email,
       success_url: `${site}/paid?plan=upgrade&sid={CHECKOUT_SESSION_ID}`,
       cancel_url: `${site}/paid?plan=starter&sid=${sid}`,
-      custom_text: { submit: { message: `Full refund within ${SITE.refundDays} days if you've completed less than ${SITE.refundMaxPct}% of the course. Policy: ${site}/refunds` } },
+      custom_text: { submit: { message: `30-day money-back guarantee, no questions asked. Policy: ${site}/refunds` } },
     });
     return NextResponse.redirect(up.url!, 303);
   } catch (e) {

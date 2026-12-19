@@ -924,3 +924,16 @@ body{min-height:100vh;min-height:100dvh}
 .fr-faq details p { margin: 10px 0 0; line-height: 1.55; }
 .fr-final { text-align: left; padding-bottom: 64px; }
 .fr-hero { min-height: 0; justify-content: flex-start; padding-top: 84px; }
+
+/* New Year sale strip */
+.salebar { display: flex; gap: 12px; align-items: center; justify-content: center; flex-wrap: wrap; padding: 10px 16px; background: #0c0d10; color: #fff; font-size: 14px; line-height: 1.4; text-align: center; }
+.salebar a { color: #9fe3c4; font-weight: 600; white-space: nowrap; }
+/* Trust block */
+.tb-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 16px 0; }
+@media (min-width: 760px) { .tb-grid { grid-template-columns: repeat(4, 1fr); } }
+.tb-fact { border: 1px solid rgba(0,0,0,.12); border-radius: 14px; padding: 16px; background: #fff; }
+.tb-fact b { display: block; font-size: 34px; letter-spacing: -.02em; }
+.tb-fact span { font-size: 14px; line-height: 1.4; opacity: .8; }
+.tb-list { padding-left: 20px; line-height: 1.6; }
+.tb-compare { margin-top: 14px; padding: 16px 18px; border-radius: 14px; background: #f3f4ff; }
+.tb-compare p { margin: 4px 0; }

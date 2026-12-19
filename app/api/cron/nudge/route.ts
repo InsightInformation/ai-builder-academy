@@ -5,6 +5,7 @@ import { freeSequence, render, starterSequence } from "@/lib/emails";
 import { SITE } from "@/lib/config";
 import { unsubSig } from "@/lib/unsub";
 import { buyPath } from "@/lib/buy";
+import { SALE, saleActive } from "@/lib/sale";
 import Stripe from "stripe";
 
 export const dynamic = "force-dynamic";
@@ -101,6 +102,8 @@ export async function GET(req: Request) {
       // Buy buttons become one-click signed links straight to Stripe (no sign-in step).
       const p = seq.cta.path;
       if (p.startsWith("/learn?enroll=")) seq.cta = { ...seq.cta, path: buyPath(u.id, p.includes("starter") ? "starter" : "full") };
+      // New Year launch sale: add one honest line to every sales email while it runs.
+      if (p.startsWith("/learn?enroll=") && saleActive()) seq.lines = [...seq.lines, `New Year launch: the full course is ${SALE.full} (normally $97) until ${SALE.endsLabel}, with a 30-day money-back guarantee, no questions asked.`];
       const { text, html } = render(seq, SITE_URL, unsubUrl);
       const { error } = await resend.emails.send({
         from: `${SITE.name} <noreply@aibuilderacademy.app>`, replyTo: SITE.contactEmail, to: u.email, subject: seq.subject, text, html,
