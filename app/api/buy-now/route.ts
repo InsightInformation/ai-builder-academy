@@ -12,7 +12,7 @@ export async function GET(req: Request) {
   const site = process.env.NEXT_PUBLIC_SITE_URL || new URL(req.url).origin;
   const from = new URL(req.url).searchParams.get("from") || "";
   const back = /^\/[a-z0-9-]{1,20}$/.test(from) ? from : "/free";
-  if (!key || !price?.startsWith("price_")) return NextResponse.redirect(`${site}${back}`, 303);
+  if (!key || !price?.startsWith("price_")) return NextResponse.redirect(`${site}${back}?bn=config`, 303);
   try {
     const session = await new Stripe(key).checkout.sessions.create({
       mode: "payment",
@@ -25,7 +25,8 @@ export async function GET(req: Request) {
     });
     return NextResponse.redirect(session.url!, 303);
   } catch (e) {
-    console.error("buy-now failed:", (e as Error).message);
-    return NextResponse.redirect(`${site}${back}`, 303);
+    const err = e as Stripe.errors.StripeError;
+    console.error("buy-now failed:", err.message);
+    return NextResponse.redirect(`${site}${back}?bn=${encodeURIComponent(err.code || err.param || "error")}`, 303);
   }
 }
