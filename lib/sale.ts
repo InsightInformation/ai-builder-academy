@@ -19,7 +19,7 @@ export function lineItem(plan: "starter" | "upgrade" | "full", priceId: string) 
       price_data: {
         currency: "usd",
         unit_amount: plan === "full" ? SALE.fullCents : SALE.upgradeCents,
-        product_data: { name: plan === "full" ? "AI Builder Academy: full course (New Year launch price)" : "AI Builder Academy: upgrade to the full course (New Year launch price)" },
+        product_data: { tax_code: "txcd_20060358", name: plan === "full" ? "AI Builder Academy: full course (New Year launch price)" : "AI Builder Academy: upgrade to the full course (New Year launch price)" },
       },
     };
   }

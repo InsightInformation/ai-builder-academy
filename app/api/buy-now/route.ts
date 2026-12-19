@@ -26,6 +26,6 @@ export async function GET(req: Request) {
   } catch (e) {
     const err = e as Stripe.errors.StripeError;
     console.error("buy-now failed:", err.message);
-    return NextResponse.redirect(`${site}${back}?bn=${encodeURIComponent(String(err.message || "error").slice(0, 220))}`, 303);
+    return NextResponse.redirect(`${site}${back}?bn=${encodeURIComponent(err.code || "error")}`, 303);
   }
 }

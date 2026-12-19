@@ -37,7 +37,7 @@ export async function POST(req: Request) {
     const session = await new Stripe(key).checkout.sessions.create({
       mode: "payment",
       allow_promotion_codes: true,
-      line_items: [{ quantity: 1, price_data: { currency: "usd", unit_amount: JOB_PRICE_CENTS, product_data: { name: "AI for Your Job (mini-course)" } } }],
+      line_items: [{ quantity: 1, price_data: { currency: "usd", unit_amount: JOB_PRICE_CENTS, product_data: { tax_code: "txcd_20060358", name: "AI for Your Job (mini-course)" } } }],
       client_reference_id: user.id,
       metadata: { plan: "job", ...refMeta },
       payment_intent_data: { metadata: { job_user: user.id, plan: "job" } },
