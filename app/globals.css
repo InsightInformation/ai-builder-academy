@@ -965,3 +965,5 @@ body{min-height:100vh;min-height:100dvh}
 .rvf .rvf-stars button.on { color: #f5a623; }
 .rvf .rvf-check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; }
 .rvf .rvf-check input { margin-top: 4px; }
+.rvf input[inputmode=email] { width: 100%; font: inherit; padding: 12px; border-radius: 10px; border: 1px solid rgba(0,0,0,.2); }
+.rvf-tips { margin: 6px 0 0; padding-left: 18px; line-height: 1.6; opacity: .8; }

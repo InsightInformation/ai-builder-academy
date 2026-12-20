@@ -14,6 +14,17 @@ export default function Review() {
   const [knows, setKnows] = useState(false);
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
+  const [email, setEmail] = useState("");
+  const [sent, setSent] = useState(false);
+
+  async function sendLink(e: React.FormEvent) {
+    e.preventDefault(); setErr("");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) return setErr("Enter a valid email.");
+    setBusy(true);
+    const { error } = (await sb()?.auth.signInWithOtp({ email: email.trim(), options: { emailRedirectTo: `${window.location.origin}/review` } })) ?? { error: new Error("Sign-in is unavailable right now.") };
+    setBusy(false);
+    if (error) setErr(error.message); else setSent(true);
+  }
 
   useEffect(() => {
     (async () => {
@@ -45,10 +56,17 @@ export default function Review() {
         <h1>How's the course going?</h1>
         {state === "loading" && <p>Loading…</p>}
         {state === "signin" && (
-          <>
-            <p>Sign in with the email you use for the course, and you'll come right back here.</p>
-            <Link className="btn" href="/login?mode=login&next=/review">Sign in to leave a review</Link>
-          </>
+          sent ? (
+            <p><b>Check your email.</b> Tap the link we just sent and you'll land right back here to write your review.</p>
+          ) : (
+            <form onSubmit={sendLink}>
+              <p>Enter the email you used for the course. We'll send a one-tap link that brings you back here. No password needed.</p>
+              <p className="small">Haven't tried it yet? <Link href="/free">Take the free first lesson</Link> (about 10 minutes), then come back.</p>
+              <input type="text" inputMode="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" />
+              {err && <p className="err">{err}</p>}
+              <button className="btn" disabled={busy} style={{ marginTop: 12 }}>{busy ? "Sending…" : "Send my link"}</button>
+            </form>
+          )
         )}
         {state === "done" && (
           <>
@@ -59,6 +77,11 @@ export default function Review() {
         {state === "form" && (
           <form onSubmit={submit}>
             <p>An honest review helps other people decide if this course is right for them. Good or bad, we want to hear it.</p>
+            <ul className="small rvf-tips">
+              <li>What did you build or learn?</li>
+              <li>What surprised you, or what clicked?</li>
+              <li>Who would you recommend it to?</li>
+            </ul>
             <label>Your rating</label>
             <div className="rvf-stars" role="radiogroup" aria-label="Rating">
               {[1, 2, 3, 4, 5].map((n) => (
@@ -68,7 +91,7 @@ export default function Review() {
             </div>
             <label htmlFor="rv-body">What would you tell a friend about it?</label>
             <textarea id="rv-body" value={body} onChange={(e) => setBody(e.target.value)} maxLength={1200}
-              placeholder="What did you build or learn? What did you like, and what could be better?" />
+              placeholder="e.g. I had never coded before and built my first web page in the first lesson. The AI tutor explained things when I got stuck…" />
             <label htmlFor="rv-name">Name to show</label>
             <input id="rv-name" type="text" value={name} maxLength={40} onChange={(e) => setName(e.target.value)} placeholder="e.g. Jordan M." />
             <label className="rvf-check"><input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
