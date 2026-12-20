@@ -31,7 +31,7 @@ export async function POST(req: Request) {
   const db = admin();
   const [pct, tier] = user ? await Promise.all([progressPct(user.id), getTier(user)]) : [0, "free" as const];
   const row = {
-    rating, body, display_name, consent: !!b?.consent, knows_founder: !!b?.knowsFounder,
+    rating, body, display_name, consent: !!b?.consent,
     progress_pct: pct, purchased: tier !== "free", status: "pending", updated_at: new Date().toISOString(),
     user_id: user?.id ?? null, email: user ? (user.email ?? email) : email,
   };

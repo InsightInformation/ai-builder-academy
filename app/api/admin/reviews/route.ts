@@ -13,6 +13,10 @@ export async function POST(req: Request) {
   const user = await userFrom(req);
   if (!user || !isAdmin(user)) return NextResponse.json({ error: "Admins only." }, { status: 403 });
   const b = await req.json().catch(() => ({}));
+  if (typeof b?.id === "string" && typeof b?.knowsFounder === "boolean") {
+    const { error } = await admin().from("reviews").update({ knows_founder: b.knowsFounder }).eq("id", b.id);
+    return error ? NextResponse.json({ error: "Couldn't update." }, { status: 500 }) : NextResponse.json({ ok: true });
+  }
   const status = b?.status;
   if (typeof b?.id !== "string" || !["approved", "hidden", "pending"].includes(status)) return NextResponse.json({ error: "Bad request." }, { status: 400 });
   // Only reviews the student agreed to share can be published.

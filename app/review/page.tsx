@@ -15,7 +15,6 @@ export default function Review() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [consent, setConsent] = useState(true);
-  const [knows, setKnows] = useState(false);
   const [trap, setTrap] = useState("");
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
@@ -29,7 +28,7 @@ export default function Review() {
         if (full) { const [f, l] = full.split(/\s+/); setName(l ? `${f} ${l[0]}.` : f); }
         try {
           const r = await api<{ review: { rating: number; body: string; display_name: string; consent: boolean; knows_founder: boolean } | null }>("/api/review");
-          if (r.review) { setRating(r.review.rating); setBody(r.review.body); setName(r.review.display_name); setConsent(r.review.consent); setKnows(r.review.knows_founder); }
+          if (r.review) { setRating(r.review.rating); setBody(r.review.body); setName(r.review.display_name); setConsent(r.review.consent); }
         } catch {}
       }
       setReady(true);
@@ -42,7 +41,7 @@ export default function Review() {
     if (!signedIn && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim())) return setErr("Enter your email.");
     setBusy(true);
     try {
-      await api("/api/review", { rating, body, displayName: name, consent, knowsFounder: knows, email: signedIn ? undefined : email.trim(), website: trap });
+      await api("/api/review", { rating, body, displayName: name, consent, email: signedIn ? undefined : email.trim(), website: trap });
       setDone(true);
     } catch (x) { setErr((x as Error).message); }
     setBusy(false);
@@ -89,8 +88,6 @@ export default function Review() {
               style={{ position: "absolute", left: "-9999px", width: 1, height: 1 }} name="website" />
             <label className="rvf-check"><input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
               <span>AI Builder Academy can show my review and this name on its website and ads.</span></label>
-            <label className="rvf-check"><input type="checkbox" checked={knows} onChange={(e) => setKnows(e.target.checked)} />
-              <span>I know the founder personally (we'll note that next to your review).</span></label>
             {err && <p className="err">{err}</p>}
             <button className="btn" disabled={busy} style={{ marginTop: 18 }}>{busy ? "Sending…" : "Submit review"}</button>
             <p className="small" style={{ marginTop: 14 }}>Haven't tried it yet? <Link href="/free">Take the free first lesson</Link> first (about 10 minutes).</p>

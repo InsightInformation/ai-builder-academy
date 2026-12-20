@@ -10,6 +10,7 @@ export default function AdminReviews() {
   const [err, setErr] = useState("");
   const load = () => api<{ reviews: R[] }>("/api/admin/reviews").then((r) => setList(r.reviews)).catch((e) => setErr(e.message));
   useEffect(() => { load(); }, []);
+  const tag = async (id: string, knowsFounder: boolean) => { try { await api("/api/admin/reviews", { id, knowsFounder }); load(); } catch (e) { setErr((e as Error).message); } };
   const set = async (id: string, status: string) => { try { await api("/api/admin/reviews", { id, status }); load(); } catch (e) { setErr((e as Error).message); } };
   if (err) return <p className="err">{err}</p>;
   if (!list) return <p className="small">Loading…</p>;
@@ -26,7 +27,8 @@ export default function AdminReviews() {
           <td>{r.user_id ? <>{r.purchased ? "paid" : "free"} · {r.progress_pct}%</> : "no account"}{r.email && <><br /><span className="small">{r.email}</span></>}</td>
           <td style={{ whiteSpace: "nowrap" }}>
             {r.status !== "approved" && r.consent && <button className="btn" onClick={() => set(r.id, "approved")}>Approve</button>}{" "}
-            {r.status !== "hidden" && <button className="btn ghost" onClick={() => set(r.id, "hidden")}>Hide</button>}
+            {r.status !== "hidden" && <button className="btn ghost" onClick={() => set(r.id, "hidden")}>Hide</button>}{" "}
+            <button className="btn ghost" title="Tap for friends and family: shows 'Knows the founder' on the review" onClick={() => tag(r.id, !r.knows_founder)}>{r.knows_founder ? "Untag" : "Knows me"}</button>
           </td>
         </tr>
       ))}</tbody>
