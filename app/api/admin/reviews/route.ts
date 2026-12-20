@@ -4,7 +4,7 @@ import { admin, isAdmin, userFrom } from "@/lib/server";
 export async function GET(req: Request) {
   const user = await userFrom(req);
   if (!user || !isAdmin(user)) return NextResponse.json({ error: "Admins only." }, { status: 403 });
-  const { data, error } = await admin().from("reviews").select("id,rating,body,display_name,consent,knows_founder,progress_pct,purchased,status,created_at").order("created_at", { ascending: false }).limit(200);
+  const { data, error } = await admin().from("reviews").select("id,email,user_id,rating,body,display_name,consent,knows_founder,progress_pct,purchased,status,created_at").order("created_at", { ascending: false }).limit(200);
   if (error) return NextResponse.json({ error: "Run supabase/migration-reviews.sql in Supabase first." }, { status: 500 });
   return NextResponse.json({ reviews: data });
 }

@@ -17,7 +17,7 @@ export default function ReviewsBlock({ title = "What students say" }: { title?: 
           <figure key={r.id} className="rv-card">
             <div className="rv-stars" aria-label={`${r.rating} out of 5 stars`}>{"★".repeat(r.rating)}<span>{"★".repeat(5 - r.rating)}</span></div>
             <blockquote>{r.body}</blockquote>
-            <figcaption><b>{r.name}</b><span>{r.purchased ? "Verified student" : "Took the free module"}{r.knowsFounder ? " · Knows the founder" : ""}</span></figcaption>
+            <figcaption><b>{r.name}</b><span>{r.purchased ? "Verified student" : r.progress > 0 ? "Took the free module" : "Reviewer"}{r.knowsFounder ? " · Knows the founder" : ""}</span></figcaption>
           </figure>
         ))}
       </div>

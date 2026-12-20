@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { api } from "@/lib/client";
 
-type R = { id: string; rating: number; body: string; display_name: string; consent: boolean; knows_founder: boolean; progress_pct: number; purchased: boolean; status: string; created_at: string };
+type R = { id: string; email: string | null; user_id: string | null; rating: number; body: string; display_name: string; consent: boolean; knows_founder: boolean; progress_pct: number; purchased: boolean; status: string; created_at: string };
 
 // Approve or hide student reviews. Only reviews the student agreed to share can be approved.
 export default function AdminReviews() {
@@ -23,7 +23,7 @@ export default function AdminReviews() {
           <td>{"★".repeat(r.rating)}</td>
           <td style={{ maxWidth: 380 }}>{r.body}</td>
           <td>{r.display_name}{r.knows_founder && <><br /><span className="small">knows founder</span></>}</td>
-          <td>{r.purchased ? "paid" : "free"} · {r.progress_pct}%</td>
+          <td>{r.user_id ? <>{r.purchased ? "paid" : "free"} · {r.progress_pct}%</> : "no account"}{r.email && <><br /><span className="small">{r.email}</span></>}</td>
           <td style={{ whiteSpace: "nowrap" }}>
             {r.status !== "approved" && r.consent && <button className="btn" onClick={() => set(r.id, "approved")}>Approve</button>}{" "}
             {r.status !== "hidden" && <button className="btn ghost" onClick={() => set(r.id, "hidden")}>Hide</button>}
