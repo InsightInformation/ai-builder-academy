@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import LogoMark from "@/components/LogoMark";
 import EmailStart from "@/components/EmailStart";
 import TrustBlock from "@/components/TrustBlock";
+import ReviewsBlock from "@/components/ReviewsBlock";
 import { SITE } from "@/lib/config";
 import { SALE, saleActive } from "@/lib/sale";
 
@@ -54,6 +55,8 @@ export default function Startup() {
         <p>Hiring a developer to build even a simple app can cost thousands. A coding bootcamp averages about $14,000 (Course Report). Now one person with the right tools can build it.</p>
         <p><strong>This course: {price}{saleActive() ? `, New Year price until ${SALE.endsLabel}` : ""}.</strong> Self-paced, with an AI tutor in every lesson.</p>
       </section>
+
+      <ReviewsBlock />
 
       <TrustBlock />
 

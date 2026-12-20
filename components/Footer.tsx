@@ -16,6 +16,7 @@ export default function Footer() {
           <Link href="/refunds">Refund policy</Link>
           <Link href="/work">AI for Your Job ($15)</Link>
           <Link href="/refer">Earn 25% sharing</Link>
+          <Link href="/review">Leave a review</Link>
           <Link href="/terms">Terms</Link>
           <Link href="/privacy">Privacy</Link>
           <a href="https://www.youtube.com/@aibuilderacademyapp" target="_blank" rel="noopener">YouTube</a>

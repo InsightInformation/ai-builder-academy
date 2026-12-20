@@ -4,6 +4,7 @@ import LogoMark from "@/components/LogoMark";
 import { SITE } from "@/lib/config";
 import EmailStart from "@/components/EmailStart";
 import TrustBlock from "@/components/TrustBlock";
+import ReviewsBlock from "@/components/ReviewsBlock";
 import { SALE, saleActive } from "@/lib/sale";
 
 // Ad landing page: one email field, then straight into the first free lesson.
@@ -106,6 +107,8 @@ export default async function Free({ searchParams }: { searchParams: Promise<{ p
         </div>
         <p className="st-small">{SITE.refundShort}. Under 18? It works with GitHub Copilot instead. <Link href="/">See everything</Link></p>
       </section>
+
+      <ReviewsBlock />
 
       <TrustBlock />
 

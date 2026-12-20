@@ -947,3 +947,21 @@ body{min-height:100vh;min-height:100dvh}
 .sk-fine { font-size: 13px; opacity: .6; margin-top: 18px; }
 .bn-or { margin: 14px 0 0; font-size: 15px; }
 .bn-buy { font-weight: 700; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+/* reviews */
+.rv-sum { margin: 6px 0 16px; font-size: 16px; }
+.rv-stars { color: #f5a623; letter-spacing: 2px; }
+.rv-stars span { color: rgba(0,0,0,.15); }
+.rv-grid { display: grid; gap: 12px; }
+@media (min-width: 760px) { .rv-grid { grid-template-columns: 1fr 1fr; } }
+.rv-card { margin: 0; border: 1px solid rgba(0,0,0,.12); border-radius: 14px; padding: 16px 18px; background: #fff; }
+.rv-card blockquote { margin: 8px 0 12px; line-height: 1.55; }
+.rv-card figcaption { display: flex; flex-direction: column; font-size: 14px; gap: 2px; }
+.rv-card figcaption span { opacity: .65; }
+.rvf { max-width: 560px; }
+.rvf label { display: block; font-weight: 600; margin: 18px 0 6px; }
+.rvf textarea, .rvf input[type=text] { width: 100%; font: inherit; padding: 12px; border-radius: 10px; border: 1px solid rgba(0,0,0,.2); }
+.rvf textarea { min-height: 140px; }
+.rvf .rvf-stars button { font-size: 34px; background: none; border: 0; cursor: pointer; color: rgba(0,0,0,.2); padding: 0 4px; }
+.rvf .rvf-stars button.on { color: #f5a623; }
+.rvf .rvf-check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; }
+.rvf .rvf-check input { margin-top: 4px; }

@@ -8,6 +8,7 @@ import AdminSchools from "@/components/AdminSchools";
 import AdminFlags from "@/components/AdminFlags";
 import AdminInvoices from "@/components/AdminInvoices";
 import AdminCreators from "@/components/AdminCreators";
+import AdminReviews from "@/components/AdminReviews";
 
 type Stats = {
   students: number; enrolled: number; certificates: number; conversion: number;
@@ -53,6 +54,8 @@ export default function Admin() {
               ))}</tbody>
             </table></div>
             <p className="small">A low pass rate or many attempts on one module usually means a lesson needs clearer explanation.</p>
+            <h2 style={{ fontSize: 22, marginTop: 30 }}>Student reviews</h2>
+            <AdminReviews />
             <h2 style={{ fontSize: 22, marginTop: 30 }}>Creator partners</h2>
             <AdminCreators />
             <h2 style={{ fontSize: 22, marginTop: 30 }}>Referral payouts</h2>
