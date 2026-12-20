@@ -5,6 +5,7 @@ import { SITE } from "@/lib/config";
 import EmailStart from "@/components/EmailStart";
 import TrustBlock from "@/components/TrustBlock";
 import ReviewsBlock from "@/components/ReviewsBlock";
+import TrustStrip from "@/components/TrustStrip";
 import { SALE, saleActive } from "@/lib/sale";
 
 // Ad landing page: one email field, then straight into the first free lesson.
@@ -36,6 +37,7 @@ export default async function Free({ searchParams }: { searchParams: Promise<{ p
         <p className="st-sub">Get the first lesson free. It takes about 10 minutes, and by the end of the module your first page is live online. No coding experience needed.</p>
         <EmailStart go={GO} />
         <p className="bn-or">Ready now? <a className="bn-buy" href="/api/buy-now?from=/free">Get the full course for {saleActive() ? SALE.full : SITE.foundingPrice} →</a></p>
+        <TrustStrip />
         <ul className="st-ticks">
           <li>Free first module</li>
           <li>Read on your phone now</li>

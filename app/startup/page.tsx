@@ -3,6 +3,7 @@ import LogoMark from "@/components/LogoMark";
 import EmailStart from "@/components/EmailStart";
 import TrustBlock from "@/components/TrustBlock";
 import ReviewsBlock from "@/components/ReviewsBlock";
+import TrustStrip from "@/components/TrustStrip";
 import { SITE } from "@/lib/config";
 import { SALE, saleActive } from "@/lib/sale";
 
@@ -38,6 +39,7 @@ export default function Startup() {
         </p>
         <EmailStart go={GO} />
         <p className="bn-or">Ready now? <a className="bn-buy" href="/api/buy-now?from=/startup">Get the full course for {saleActive() ? SALE.full : SITE.foundingPrice} →</a></p>
+        <TrustStrip />
         <ul className="st-ticks"><li>First lesson free</li><li>No coding background</li><li>30-day money-back guarantee</li></ul>
       </section>
 
