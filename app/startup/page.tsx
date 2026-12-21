@@ -4,11 +4,15 @@ import EmailStart from "@/components/EmailStart";
 import TrustBlock from "@/components/TrustBlock";
 import ReviewsBlock from "@/components/ReviewsBlock";
 import TrustStrip from "@/components/TrustStrip";
+import OfferCard from "@/components/OfferCard";
+import ReviewTicker from "@/components/ReviewTicker";
 import { SITE } from "@/lib/config";
 import { SALE, saleActive } from "@/lib/sale";
 
 // Ad landing page for the "startup toolkit" angle: build and launch your own product.
 // Capability claims only (what you'll be able to do). No income or earnings promises.
+export const revalidate = 300;
+
 export const metadata: Metadata = {
   title: "Build and launch your own business with AI",
   description: "The startup toolkit for people with an idea and no coding background: build the product with AI, take payments, launch it and find your first users.",
@@ -37,8 +41,9 @@ export default function Startup() {
           The people starting businesses now aren&apos;t waiting for a developer or a big budget. They build the product themselves with AI.
           This is the toolkit to do it: from idea, to working app, to launched business with paying customers in mind.
         </p>
+        <OfferCard from="/startup" />
+        <p className="offer-or">Not ready? Start the first lesson free:</p>
         <EmailStart go={GO} />
-        <p className="bn-or">Ready now? <a className="bn-buy" href="/api/buy-now?from=/startup">Get the full course for {saleActive() ? SALE.full : SITE.foundingPrice} →</a></p>
         <TrustStrip />
         <ul className="st-ticks"><li>First lesson free</li><li>No coding background</li><li>30-day money-back guarantee</li></ul>
       </section>
@@ -68,6 +73,7 @@ export default function Startup() {
         <EmailStart go={GO} />
         <p className="sk-fine">We teach the skills and the process. What you build and how it does is up to you, and results vary.</p>
       </section>
+      <ReviewTicker />
     </main>
   );
 }

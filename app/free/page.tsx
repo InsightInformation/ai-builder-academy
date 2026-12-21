@@ -6,9 +6,13 @@ import EmailStart from "@/components/EmailStart";
 import TrustBlock from "@/components/TrustBlock";
 import ReviewsBlock from "@/components/ReviewsBlock";
 import TrustStrip from "@/components/TrustStrip";
+import OfferCard from "@/components/OfferCard";
+import ReviewTicker from "@/components/ReviewTicker";
 import { SALE, saleActive } from "@/lib/sale";
 
 // Ad landing page: one email field, then straight into the first free lesson.
+export const revalidate = 300;
+
 export const metadata: Metadata = {
   title: "Your free AI app-building lesson",
   description: "Learn to build real apps with AI. Start the first lesson free, no account needed.",
@@ -35,8 +39,9 @@ export default async function Free({ searchParams }: { searchParams: Promise<{ p
         </div>
                 <h1>Learn to build real apps with&nbsp;AI.</h1>
         <p className="st-sub">Get the first lesson free. It takes about 10 minutes, and by the end of the module your first page is live online. No coding experience needed.</p>
+        <OfferCard from="/free" />
+        <p className="offer-or">Not ready? Start the first lesson free:</p>
         <EmailStart go={GO} />
-        <p className="bn-or">Ready now? <a className="bn-buy" href="/api/buy-now?from=/free">Get the full course for {saleActive() ? SALE.full : SITE.foundingPrice} →</a></p>
         <TrustStrip />
         <ul className="st-ticks">
           <li>Free first module</li>
@@ -129,6 +134,7 @@ export default async function Free({ searchParams }: { searchParams: Promise<{ p
         <EmailStart go={GO} label="Start my free lesson" />
       </section>
 
+      <ReviewTicker />
     </main>
   );
 }
