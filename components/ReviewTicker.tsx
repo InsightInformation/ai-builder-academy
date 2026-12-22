@@ -1,7 +1,10 @@
 "use client";
 import { useEffect, useState } from "react";
 
-type R = { id: string; rating: number; body: string; name: string; purchased: boolean; progress: number; knowsFounder: boolean };
+type R = { id: string; rating: number; body: string; name: string; purchased: boolean; progress: number; knowsFounder: boolean; date: string };
+
+const who = (r: R) => [r.purchased ? "Verified student" : r.progress > 0 ? "Took the free module" : "", r.knowsFounder ? "Knows the founder" : ""].filter(Boolean).join(" · ");
+const when = (d: string) => new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric" });
 
 function short(text: string, max = 110) {
   const t = text.replace(/\s+/g, " ").trim();
@@ -33,7 +36,8 @@ export default function ReviewTicker() {
       <div className="rcar-head">
         <span className="rcar-stars" aria-hidden>★★★★★</span>
         <b>{d.avg.toFixed(1)}</b>
-        <span>from {d.count} student review{d.count === 1 ? "" : "s"}</span>
+        <span className="rcar-sum">{d.count} real review{d.count === 1 ? "" : "s"}, unedited</span>
+        <a className="rcar-all" href="#reviews">Read all</a>
         <button className="rcar-x" onClick={() => setClosed(true)} aria-label="Hide reviews">×</button>
       </div>
       <div className="rcar-viewport">
@@ -42,12 +46,11 @@ export default function ReviewTicker() {
             <figure className="rcar-card" key={`${r.id}-${i}`} aria-hidden={i >= reviews.length}>
               <div className="rcar-who">
                 <span className="rcar-av" aria-hidden>{initials(r.name)}</span>
-                <div>
-                  <b>{r.name}</b>
+                <div className="rcar-id">
+                  <b>{r.name} <time>{when(r.date)}</time></b>
                   <span className="rcar-meta">
                     <span className="rcar-stars" aria-label={`${r.rating} out of 5 stars`}>{"★".repeat(r.rating)}</span>
-                    {r.purchased ? " · Verified student" : ""}
-                    {r.knowsFounder ? " · Knows the founder" : ""}
+                    {who(r) ? <> {who(r)}</> : null}
                   </span>
                 </div>
               </div>

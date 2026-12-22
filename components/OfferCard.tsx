@@ -39,7 +39,10 @@ export default async function OfferCard({ from }: { from: string }) {
         <figure className="offer-rv">
           <div className="rv-stars" aria-label={`Average ${avg.toFixed(1)} out of 5 stars`}>{"★".repeat(Math.round(avg))}</div>
           <blockquote>&ldquo;{firstSentences(pick.body)}&rdquo;</blockquote>
-          <figcaption>{pick.name}{reviews.length > 1 ? ` · ${avg.toFixed(1)} from ${reviews.length} student reviews` : ""}</figcaption>
+          <figcaption>
+            {pick.name}{pick.purchased ? " · Verified student" : pick.progress > 0 ? " · Took the free module" : ""}
+            {reviews.length > 1 ? <><br /><a href="#reviews">Read all {reviews.length} real reviews ({avg.toFixed(1)} average)</a></> : null}
+          </figcaption>
         </figure>
       )}
     </div>

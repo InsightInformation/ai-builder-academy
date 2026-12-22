@@ -9,7 +9,7 @@ export default function ReviewsBlock({ title = "What students say" }: { title?: 
   useEffect(() => { fetch("/api/reviews").then((r) => r.json()).then(setD).catch(() => {}); }, []);
   if (!d || !d.count) return null;
   return (
-    <section className="st-block rv">
+    <section className="st-block rv" id="reviews">
       <h2>{title}</h2>
       <p className="rv-sum"><span className="rv-stars">{"★".repeat(Math.round(d.avg))}</span> {d.avg.toFixed(1)} from {d.count} student review{d.count === 1 ? "" : "s"}</p>
       <div className="rv-grid">
