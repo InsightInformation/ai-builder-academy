@@ -14,14 +14,24 @@ export async function GET(req: Request) {
   const back = /^\/[a-z0-9-]{1,20}$/.test(from) ? from : "/free";
   if (!key || !price?.startsWith("price_")) return NextResponse.redirect(`${site}${back}?bn=config`, 303);
   try {
-    const session = await new Stripe(key).checkout.sessions.create({
-      mode: "payment",
+    const stripe = new Stripe(key);
+    const base = {
+      mode: "payment" as const,
       allow_promotion_codes: true,
       line_items: [lineItem("full", price)],
       metadata: { plan: "full", guest: "1" },
       success_url: `${site}/paid?plan=full&sid={CHECKOUT_SESSION_ID}`,
       cancel_url: `${site}${back}`,
-    });
+    };
+    // Abandoned guest checkouts expire after 3 hours and keep a recovery link, so the daily cron can send one reminder.
+    // If Stripe (Managed Payments) refuses these options, fall back to the plain session so buying never breaks.
+    let session: Stripe.Checkout.Session;
+    try {
+      session = await stripe.checkout.sessions.create({ ...base, expires_at: Math.floor(Date.now() / 1000) + 3 * 3600, after_expiration: { recovery: { enabled: true } } });
+    } catch (e) {
+      console.error("buy-now recovery options refused, using plain session:", (e as Error).message);
+      session = await stripe.checkout.sessions.create(base);
+    }
     return NextResponse.redirect(session.url!, 303);
   } catch (e) {
     const err = e as Stripe.errors.StripeError;

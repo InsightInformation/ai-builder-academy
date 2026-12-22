@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { admin, isAdmin, M } from "@/lib/server";
-import { freeSequence, render, starterSequence } from "@/lib/emails";
+import { deadlineMail, freeSequence, guestCartMail, render, starterSequence } from "@/lib/emails";
 import { SITE } from "@/lib/config";
 import { unsubSig } from "@/lib/unsub";
 import { buyPath } from "@/lib/buy";
@@ -40,10 +40,18 @@ export async function GET(req: Request) {
 
   // Abandoned checkout: started paying in the last 2 days, didn't finish, hasn't bought since. One reminder per person, ever.
   const carts = new Map<string, "starter" | "full">();
+  const guestCarts = new Map<string, string>(); // email -> link back to checkout
   const key = process.env.STRIPE_SECRET_KEY?.trim();
   if (key) {
     try {
       const list = await new Stripe(key).checkout.sessions.list({ created: { gte: Math.floor((now - 2 * DAY) / 1000) }, limit: 100 });
+      const paidEmails = new Set(list.data.filter((x) => x.payment_status === "paid").map((x) => (x.customer_details?.email || "").toLowerCase()).filter(Boolean));
+      for (const x of list.data) {
+        const em = (x.customer_details?.email || "").toLowerCase();
+        if (x.client_reference_id || x.metadata?.guest !== "1" || x.payment_status === "paid" || !em || paidEmails.has(em)) continue;
+        if (now - x.created * 1000 < 3 * 3600e3) continue;
+        guestCarts.set(em, x.after_expiration?.recovery?.url || `${SITE_URL}/api/buy-now?from=/startup`);
+      }
       const paidUsers = new Set(list.data.filter((x) => x.payment_status === "paid").map((x) => x.client_reference_id));
       for (const x of list.data) {
         const plan = x.metadata?.plan;
@@ -55,6 +63,30 @@ export async function GET(req: Request) {
       console.error("cart check failed:", (e as Error).message);
     }
   }
+  // Guest checkouts (from the ad pages): one reminder per email, ever. Skipped if that email already bought.
+  if (guestCarts.size) {
+    const { data: done } = await db.from("guest_cart_nudges").select("email");
+    const already = new Set((done ?? []).map((r) => r.email));
+    const buyerEmails = new Set(users.filter((u) => enrolled.get(u.id)?.paid).map((u) => (u.email || "").toLowerCase()));
+    for (const [em, url] of guestCarts) {
+      if (already.has(em) || buyerEmails.has(em)) continue;
+      const mail = guestCartMail();
+      const optOut = `mailto:${SITE.contactEmail}?subject=unsubscribe`;
+      const r = render(mail, SITE_URL, optOut);
+      const text = r.text.replace(`${SITE_URL}${mail.cta.path}`, url);
+      const html = r.html.replace(`${SITE_URL}${mail.cta.path}`, url).replace("You're getting this because you have an AI Builder Academy account.", "You're getting this because you started a checkout with this email.");
+      const { error } = await resend.emails.send({
+        from: `${SITE.name} <noreply@aibuilderacademy.app>`, replyTo: SITE.contactEmail, to: em, subject: mail.subject, text, html,
+        headers: { "List-Unsubscribe": `<${optOut}>` },
+      });
+      if (!error) { sent++; await db.from("guest_cart_nudges").insert({ email: em }); }
+    }
+  }
+
+  // New Year sale deadline: Dec 28 and Dec 31 (Eastern), one email each to everyone who hasn't bought the full course.
+  const etDay = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", month: "2-digit", day: "2-digit" }).format(new Date(now));
+  const deadline: "d28" | "d31" | null = saleActive(now) ? (etDay === "12/28" ? "d28" : etDay === "12/31" ? "d31" : null) : null;
+
   for (const u of users) {
     // Unconfirmed = asked for the free lesson by email (on /free or the save-progress form) but hasn't opened the link yet.
     // They still get the sales follow-ups below, which carry an unsubscribe link; idle nudges stay confirmed-only.
@@ -86,6 +118,23 @@ export async function GET(req: Request) {
       if (!error) {
         sent++;
         await db.auth.admin.updateUserById(u.id, { user_metadata: { ...u.user_metadata, cart_nudged: true } });
+      }
+      continue;
+    }
+    // Sale deadline day: this replaces the normal follow-up (still one email per person per day).
+    // Brand-new sign-ups (under 2 days) are mid-welcome-emails, so they skip the Dec 28 reminder; everyone gets the last-day one.
+    const newbie = now - new Date(u.created_at).getTime() < 2 * DAY;
+    if (deadline && tier !== "full" && !u.user_metadata?.[`sale_${deadline}`] && !(deadline === "d28" && newbie)) {
+      const mail = deadlineMail(deadline, firstName);
+      mail.cta = { ...mail.cta, path: buyPath(u.id, "full") };
+      const { text, html } = render(mail, SITE_URL, unsubUrl);
+      const { error } = await resend.emails.send({
+        from: `${SITE.name} <noreply@aibuilderacademy.app>`, replyTo: SITE.contactEmail, to: u.email, subject: mail.subject, text, html,
+        headers: { "List-Unsubscribe": `<${unsubUrl}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" },
+      });
+      if (!error) {
+        sent++;
+        await db.auth.admin.updateUserById(u.id, { user_metadata: { ...u.user_metadata, [`sale_${deadline}`]: true } });
       }
       continue;
     }

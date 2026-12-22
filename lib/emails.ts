@@ -119,3 +119,41 @@ export function render(mail: Mail, siteUrl: string, unsub: string) {
     .join("")}<p><a href="${url}" style="display:inline-block;background:#0c0d10;color:#fff;padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:600">${esc(mail.cta.label)}</a></p><p>— AI Builder Academy</p><p style="font-size:12px;color:#5d6672">You're getting this because you have an AI Builder Academy account. <a href="${unsub}" style="color:#5d6672">Unsubscribe</a>.${SITE.mailingAddress ? `<br>AI Builder Academy · ${esc(SITE.mailingAddress)}` : ""}</p></div>`;
   return { text, html };
 }
+
+// New Year sale deadline emails (Dec 28 and Dec 31), one each, to everyone who hasn't bought the full course.
+export function deadlineMail(kind: "d28" | "d31", first: string): Mail {
+  return kind === "d28"
+    ? {
+        subject: "3 days left at $47",
+        lines: [
+          hi(first),
+          "Quick heads up: the New Year price ends Dec 31 at midnight Eastern. The full course is $47 until then, and $97 after.",
+          "That's all 11 modules, 5 real projects you build and put online, an AI tutor in every lesson, and a certificate anyone can verify.",
+          "30-day money-back guarantee, no questions asked.",
+        ],
+        cta: { label: "Get the full course for $47", path: "/learn?enroll=1" },
+      }
+    : {
+        subject: "Last day: $47 ends tonight",
+        lines: [
+          hi(first),
+          "Today's the last day to get AI Builder Academy for $47. At midnight Eastern it goes back to $97.",
+          "If you've been thinking about it, this is the lowest it will be. And if it's not for you, you get your money back within 30 days, no questions asked.",
+        ],
+        cta: { label: "Get it for $47 before midnight", path: "/learn?enroll=1" },
+      };
+}
+
+// Someone started the guest checkout from an ad page, typed their email, and didn't finish. Sent once, ever.
+export function guestCartMail(): Mail {
+  return {
+    subject: "Your checkout is still open",
+    lines: [
+      "Hi,",
+      "You started checking out for AI Builder Academy but didn't finish. No problem: the button below takes you straight back.",
+      "The New Year price is $47 until Dec 31 (normally $97), with a 30-day money-back guarantee, no questions asked.",
+      "If something went wrong at checkout, just reply to this email and we'll sort it out.",
+    ],
+    cta: { label: "Finish checkout", path: "/api/buy-now?from=/startup" },
+  };
+}
