@@ -61,6 +61,8 @@ export async function POST(req: Request) {
       const { error: ee } = await db.from("enrollments").upsert({ user_id: uid, paid: true, tier: "full", stripe_session_id: s.id });
       if (ee) return NextResponse.json({ error: "Could not save enrollment" }, { status: 500 });
       await recordReferral(db, s);
+      // Guest buyers have never signed in: email them a one-click way into the course they just bought.
+      try { await emailWelcome(db, email, s.customer_details?.name ?? ""); } catch (e) { console.error("welcome email not sent:", (e as Error).message); }
       return NextResponse.json({ received: true });
     }
     // "no_payment_required" = a 100%-off promotion code, which should still unlock the course.
@@ -153,4 +155,39 @@ async function emailGift(s: Stripe.Checkout.Session, code: string) {
   const text = `Thank you for giving AI Builder Academy.\n\nGift code: ${code}\n\nForward this email, or share this link with the person you're giving it to:\n${link}\n\nThey create a free account and the full course unlocks at no charge. The code works once and never expires.\n\nRefunds: within ${SITE.refundDays} days if the code hasn't been used. Just reply to this email.\n\n— AI Builder Academy`;
   const html = `<div style="font:15px/1.6 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#0c0d10;max-width:560px"><p>Thank you for giving AI Builder Academy.</p><div style="border:1px solid #e3e5e8;border-radius:14px;padding:22px;text-align:center;margin:18px 0"><div style="font-size:13px;color:#5d6672;letter-spacing:.05em">GIFT CODE</div><div style="font:600 26px ui-monospace,Menlo,monospace;letter-spacing:.06em;margin:6px 0 14px">${code}</div><a href="${link}" style="display:inline-block;background:#0c0d10;color:#fff;padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:600">Redeem the gift</a></div><p>Forward this email or share the button link with the person you're giving it to. They create a free account and the full course unlocks at no charge. The code works once and never expires.</p><p style="font-size:13px;color:#5d6672">Refunds: within ${SITE.refundDays} days if the code hasn't been used. Just reply to this email.</p><p>— AI Builder Academy</p></div>`;
   await new Resend(process.env.RESEND_API_KEY).emails.send({ from: `${SITE.name} <noreply@aibuilderacademy.app>`, replyTo: SITE.contactEmail, to, subject: "Your AI Builder Academy gift code", text, html });
+}
+
+// Welcome email for guest "Buy now" buyers, with a one-click sign-in link (falls back to the login page).
+async function emailWelcome(db: ReturnType<typeof admin>, email: string, name: string) {
+  const site = "https://www.aibuilderacademy.app";
+  let link = `${site}/login`;
+  const { data } = await db.auth.admin.generateLink({ type: "magiclink", email, options: { redirectTo: `${site}/learn` } });
+  if (data?.properties?.action_link) link = data.properties.action_link;
+  const first = name.trim().split(/\s+/)[0] || "";
+  const esc = (x: string) => x.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+  const text = `Hey${first ? ` ${first}` : ""},
+
+Thank you for joining AI Builder Academy! Your full course is unlocked: all 11 modules, 5 projects, the AI tutor in every lesson, and your certificate path.
+
+Start here (one click signs you in): ${link}
+
+That link works once and expires in about an hour. Any time after that, sign in at ${site}/login with this email address (${email}) and we'll email you a fresh link.
+
+Tip: start with Module 0. In about an hour you'll have your first page live on the internet.
+
+Have a specific project in mind? Reply and tell us what you want to build, and we'll make you a personalized lesson for it, included with your course.
+
+Stuck or something not working? Just reply to this email.
+
+AI Builder Academy`;
+  const html = `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.55;color:#111">
+<p>Hey${first ? ` ${esc(first)}` : ""},</p>
+<p>Thank you for joining AI Builder Academy! Your full course is unlocked: all 11 modules, 5 projects, the AI tutor in every lesson, and your certificate path.</p>
+<p><a href="${esc(link)}" style="display:inline-block;background:#1f8a5b;color:#fff;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:bold">Start my course</a></p>
+<p style="color:#555;font-size:13px">That button works once and expires in about an hour. Any time after that, sign in at <a href="${site}/login">${site.replace("https://", "")}/login</a> with this email address (${esc(email)}) and we'll email you a fresh link.</p>
+<p><b>Tip:</b> start with Module 0. In about an hour you'll have your first page live on the internet.</p>
+<p>Have a specific project in mind? Reply and tell us what you want to build, and we'll make you a personalized lesson for it, included with your course.</p>
+<p>Stuck or something not working? Just reply to this email.</p>
+<p>AI Builder Academy</p></div>`;
+  await new Resend(process.env.RESEND_API_KEY).emails.send({ from: `${SITE.name} <noreply@aibuilderacademy.app>`, replyTo: SITE.contactEmail, to: email, subject: "You're in: start your AI Builder Academy course", text, html });
 }
