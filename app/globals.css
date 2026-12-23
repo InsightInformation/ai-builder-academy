@@ -1017,3 +1017,12 @@ body{min-height:100vh;min-height:100dvh}
 .rcar-id { min-width: 0; flex: 1; }
 .rcar-id b time { font-weight: 400; font-size: 12px; color: #64748b; margin-left: 4px; }
 .rcar-meta { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Personalized lessons */
+.mine{margin:22px 0 6px}
+.mine h2{margin:0 0 2px;font-size:22px}
+.mine .small{margin:0 0 10px}
+.mine .mcard{width:100%;text-align:left;border-color:rgba(31,138,91,.45)}
+.minecheck{margin:24px 0;padding:14px 16px;border:1px solid var(--line,#e5e7eb);border-radius:12px}
+.minecheck summary{cursor:pointer}
+.minecheck li.ok{font-weight:700;color:#1f8a5b}

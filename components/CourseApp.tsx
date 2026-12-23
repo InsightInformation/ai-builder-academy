@@ -58,6 +58,7 @@ export default function CourseApp() {
   const [msg, setMsg] = useState("");
   const [welcome, setWelcome] = useState(false);
   const [joined, setJoined] = useState(false);
+  const [mine, setMine] = useState<{ t: string; s: string; pg: PublicModule["ch"][number]["pg"] }[]>([]);
   // A wrong knowledge-check answer locks the options briefly, then reshuffles them.
   const [miss, setMiss] = useState<{ id: string; n: number; locked: boolean } | null>(null);
   const [guest, setGuest] = useState(false);
@@ -193,6 +194,11 @@ export default function CourseApp() {
       if (client && s.session) await client.from("progress").upsert({ user_id: s.session.user.id, data: prog, updated_at: new Date().toISOString() });
     }, 700);
   }, [prog, guest]);
+
+  useEffect(() => {
+    if (!data?.enrolled || guest) return;
+    api<{ lessons: typeof mine }>("/api/custom").then((r) => setMine(r.lessons || [])).catch(() => {});
+  }, [data?.enrolled, guest]);
 
   const pages = useMemo(() => {
     const out: { id: string; mi: number; ci: number; pi: number }[] = [];
@@ -362,6 +368,19 @@ export default function CourseApp() {
             <button className="btn ghost" disabled={busy} onClick={() => enroll("full")}>{buying === "full" ? "Opening checkout…" : `Upgrade for ${SITE.upgradePrice}`}</button>
           </div>
         ) : offer("dash")}
+        {mine.length > 0 && (
+          <div className="mine">
+            <h2>Made for you</h2>
+            <p className="small">Lessons built around your own project.</p>
+            {mine.map((l, li) => (
+              <button key={li} className="mcard" onClick={() => go(`x${li}p0`)}>
+                <div className="mtop"><span className="small">Personal lesson</span><span className="chip go">{l.pg.length} parts</span></div>
+                <h3>{l.t}</h3>
+                <p>{l.s}</p>
+              </button>
+            ))}
+          </div>
+        )}
         <div className="mgrid">
           {C.map((m, i) => {
             const mp = pages.filter((p) => p.mi === i);
@@ -381,6 +400,33 @@ export default function CourseApp() {
         {data.enrolled && <p className="small" style={{ marginTop: 18 }}>Need the starter code, checklists or prompt templates? <Link href="/resources">Open resources</Link></p>}
       </div>
     );
+  } else if (cur.startsWith("x")) {
+    const [li, pi] = cur.slice(1).split("p").map(Number);
+    const l = mine[li];
+    const pg = l?.pg[pi];
+    if (!pg) {
+      main = <div className="lockcard"><h2>Loading your lesson…</h2><p>If this doesn&apos;t load, go back to <button className="linkbtn" onClick={() => go("home")}>Course home</button>.</p></div>;
+    } else {
+      const fixT = (h: string) => h.replace(/<table>/g, '<div class="tw"><table>').replace(/<\/table>/g, "</table></div>");
+      main = (
+        <>
+          <div className="crumbs">Made for you · {l.t} · Part {pi + 1} of {l.pg.length}</div>
+          <h1 style={{ fontSize: "clamp(28px,4vw,42px)" }}>{pg.t}</h1>
+          <div className="body" dangerouslySetInnerHTML={{ __html: fixT(pg.b) }} />
+          {pg.q?.q && (
+            <details className="minecheck">
+              <summary><strong>Check yourself:</strong> {pg.q.q}</summary>
+              <ol>{pg.q.o.map((o, i) => <li key={i} className={i === pg.q.a ? "ok" : ""}>{o}</li>)}</ol>
+              <p>{pg.q.w}</p>
+            </details>
+          )}
+          <div className="stepnav">
+            {pi > 0 ? <button className="btn ghost" onClick={() => go(`x${li}p${pi - 1}`)}>Back</button> : <button className="btn ghost" onClick={() => go("home")}>Course home</button>}
+            {pi + 1 < l.pg.length ? <button className="btn red" onClick={() => go(`x${li}p${pi + 1}`)}>Next part</button> : <button className="btn red" onClick={() => go("home")}>Done</button>}
+          </div>
+        </>
+      );
+    }
   } else if (cur.startsWith("t")) {
     const mi = Number(cur.slice(1));
     const m = C[mi];
@@ -583,6 +629,14 @@ export default function CourseApp() {
       <div className="learn">
         <aside className={`nav ${navOpen ? "open" : ""}`} aria-label="Course modules">
           <button className="pg homebtn" aria-current={cur === "home"} onClick={() => go("home")}>Course home</button>
+          {mine.map((l, li) => (
+            <details key={`x${li}`} open={cur.startsWith(`x${li}p`)}>
+              <summary><span className="st cur">★</span><span>{l.t}</span><span className="lock">For you</span></summary>
+              {l.pg.map((pg, pi) => (
+                <button key={pi} className="pg" aria-current={cur === `x${li}p${pi}`} onClick={() => go(`x${li}p${pi}`)}>{pg.t}</button>
+              ))}
+            </details>
+          ))}
           {C.map((m, i) => {
             const open = cur.startsWith(`m${i}c`) || cur === `t${i}`;
             return (
