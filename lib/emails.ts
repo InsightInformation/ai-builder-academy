@@ -129,6 +129,7 @@ export function deadlineMail(kind: "d28" | "d31", first: string): Mail {
           hi(first),
           "Quick heads up: the New Year price ends Dec 31 at midnight Eastern. The full course is $47 until then, and $97 after.",
           "That's all 11 modules, 5 real projects you build and put online, an AI tutor in every lesson, and a certificate anyone can verify.",
+          "New: it also includes a personalized lesson built around your own project. Tell us what you want to build and we'll make it for you.",
           "30-day money-back guarantee, no questions asked.",
         ],
         cta: { label: "Get the full course for $47", path: "/learn?enroll=1" },
@@ -138,6 +139,7 @@ export function deadlineMail(kind: "d28" | "d31", first: string): Mail {
         lines: [
           hi(first),
           "Today's the last day to get AI Builder Academy for $47. At midnight Eastern it goes back to $97.",
+          "Your $47 includes a personalized lesson built around your own project. Just tell us what you want to build.",
           "If you've been thinking about it, this is the lowest it will be. And if it's not for you, you get your money back within 30 days, no questions asked.",
         ],
         cta: { label: "Get it for $47 before midnight", path: "/learn?enroll=1" },
@@ -154,6 +156,6 @@ export function guestCartMail(): Mail {
       "The New Year price is $47 until Dec 31 (normally $97), with a 30-day money-back guarantee, no questions asked.",
       "If something went wrong at checkout, just reply to this email and we'll sort it out.",
     ],
-    cta: { label: "Finish checkout", path: "/api/buy-now?from=/startup" },
+    cta: { label: "Finish checkout", path: "/api/buy-now?from=email-cart" },
   };
 }

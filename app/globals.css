@@ -1026,3 +1026,4 @@ body{min-height:100vh;min-height:100dvh}
 .minecheck{margin:24px 0;padding:14px 16px;border:1px solid var(--line,#e5e7eb);border-radius:12px}
 .minecheck summary{cursor:pointer}
 .minecheck li.ok{font-weight:700;color:#1f8a5b}
+.offer-perk{margin:6px 0 12px;font-size:14px;line-height:1.45;color:#1f6f4a;background:rgba(31,138,91,.08);border-radius:8px;padding:8px 10px}

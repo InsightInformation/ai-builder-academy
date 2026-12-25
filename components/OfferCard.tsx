@@ -33,6 +33,7 @@ export default async function OfferCard({ from }: { from: string }) {
         {sale && <s>{SITE.normalPrice}</s>}
         <span>full course, lifetime access</span>
       </p>
+      <p className="offer-perk">Includes a personalized lesson built around your own project. Tell us what you want to build and we&apos;ll make it for you.</p>
       <a className="offer-btn" href={`/api/buy-now?from=${from}`}>Get the full course for {sale ? SALE.full : SITE.foundingPrice}</a>
       <p className="offer-guar">30-day money-back guarantee, no questions asked.</p>
       {pick && (

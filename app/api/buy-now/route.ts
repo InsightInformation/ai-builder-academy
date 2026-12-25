@@ -12,6 +12,8 @@ export async function GET(req: Request) {
   const site = process.env.NEXT_PUBLIC_SITE_URL || new URL(req.url).origin;
   const from = new URL(req.url).searchParams.get("from") || "";
   const back = /^\/[a-z0-9-]{1,20}$/.test(from) ? from : "/free";
+  // Which link the buyer came from (page path or an email tag like "email-perk"), so each sale can be traced.
+  const src = /^[a-z0-9/-]{1,40}$/.test(from) ? from : "none";
   if (!key || !price?.startsWith("price_")) return NextResponse.redirect(`${site}${back}?bn=config`, 303);
   try {
     const stripe = new Stripe(key);
@@ -19,7 +21,7 @@ export async function GET(req: Request) {
       mode: "payment" as const,
       allow_promotion_codes: true,
       line_items: [lineItem("full", price)],
-      metadata: { plan: "full", guest: "1" },
+      metadata: { plan: "full", guest: "1", from: src },
       success_url: `${site}/paid?plan=full&sid={CHECKOUT_SESSION_ID}`,
       cancel_url: `${site}${back}`,
     };
