@@ -10,15 +10,16 @@ import { WORTH, WORTH_NOTE } from "@/lib/worth";
 
 // Short, confident ad landing page shared by /startup and /free.
 // Capability and market-price claims only: no promise of what any buyer will earn.
-export default function ConfidentLanding({ h1, sub, from, go }: { h1: React.ReactNode; sub: string; from: string; go: string }) {
-  const price = saleActive() ? SALE.full : SITE.foundingPrice;
+export default function ConfidentLanding({ h1, sub, from, go, regional }: { h1: React.ReactNode; sub: string; from: string; go: string; regional?: { name: string; price: string } }) {
+  const sale = !regional && saleActive();
+  const price = regional ? regional.price : sale ? SALE.full : SITE.foundingPrice;
   return (
     <main className="stpage">
       <section className="st-hero fr-hero">
         <div className="st-top"><LogoMark size={30} /><span>AI Builder Academy</span></div>
         <h1>{h1}</h1>
         <p className="st-sub">{sub}</p>
-        <OfferCard from={from} />
+        <OfferCard from={from} regional={regional} />
         <p className="offer-or">Or start the first lesson free:</p>
         <EmailStart go={go} />
         <ul className="st-ticks"><li>Build your first app in 5 minutes</li><li>No coding experience needed</li><li>30-day money-back guarantee</li></ul>
@@ -49,7 +50,7 @@ export default function ConfidentLanding({ h1, sub, from, go }: { h1: React.Reac
           {WORTH.map(([n, t, src, href]) => (
             <div key={t}><b>{n}</b><span>{t}</span><a href={href} target="_blank" rel="noopener noreferrer">Source: {src}</a></div>
           ))}
-          <div className="st-worth-you"><b>{price}</b><span>to learn it yourself{saleActive() ? `, until ${SALE.endsLabel}` : ""}. One time, lifetime access.</span></div>
+          <div className="st-worth-you"><b>{price}</b><span>to learn it yourself{sale ? `, until ${SALE.endsLabel}` : ""}. One time, lifetime access.</span></div>
         </div>
         <p>{WORTH_NOTE}</p>
       </section>
@@ -65,13 +66,13 @@ export default function ConfidentLanding({ h1, sub, from, go }: { h1: React.Reac
       <section className="st-block fr-faq">
         <h2>Quick answers</h2>
         <details><summary>I&apos;ve never coded. Can I really do this?</summary><p>Yes. That&apos;s exactly who it&apos;s for. You describe what you want, AI writes the code, and each short lesson shows you how to check it and fix it.</p></details>
-        <details><summary>What do I need?</summary><p>Your phone is enough to start today. To build the projects you&apos;ll use a Mac or Windows computer, and the course walks you through every tool.</p></details>
+        <details><summary>What do I need?</summary><p>Your phone is enough to start today. To build the projects you&apos;ll use a Mac or Windows computer, and the course walks you through every tool. From Module 2 you can use a paid AI tool (Claude, about $20 a month) or a free one (GitHub Copilot Free); the course shows both.</p></details>
         <details><summary>What if I get stuck?</summary><p>Every lesson has an AI tutor that knows what you&apos;re working on, and you can email us any time.</p></details>
       </section>
 
       <section className="st-block">
         <h2>You can do this. Start today.</h2>
-        <OfferCard from={from} />
+        <OfferCard from={from} regional={regional} />
         <p className="offer-or">Or start the first lesson free:</p>
         <EmailStart go={go} label="Start my free lesson" />
         <p className="sk-fine">We teach the skills and the process. What you build and how it does is up to you, and results vary.</p>

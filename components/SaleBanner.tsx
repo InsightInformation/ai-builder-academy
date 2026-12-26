@@ -9,7 +9,7 @@ export default function SaleBanner() {
   const path = usePathname() || "";
   const [on, setOn] = useState(false);
   useEffect(() => setOn(saleActive()), []);
-  if (!on || /^\/(admin|learn|paid|login)/.test(path)) return null;
+  if (!on || /^\/(admin|learn|paid|login|global)/.test(path)) return null;
   return (
     <div className="salebar">
       <span><strong>{SALE.name}:</strong> the full course is {SALE.full} (normally $97) until {SALE.endsLabel}. 30-day money-back guarantee.</span>
