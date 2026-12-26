@@ -20,7 +20,9 @@ export default async function Global() {
   return (
     <ConfidentLanding
       h1={<>Build your own app. Even if you&apos;ve never&nbsp;coded.</>}
-      sub="You tell AI what to build. We show you exactly how, step by step, until your product is live and taking payments."
+      sub={regional
+        ? `You tell AI what to build. We show you exactly how, step by step, until your product is live and taking payments, right from ${regional.name}. Sell to customers anywhere in the world.`
+        : "You tell AI what to build. We show you exactly how, step by step, until your product is live and taking payments."}
       from="/global"
       go="/learn?start=1&utm_source=ads&utm_medium=global"
       regional={regional}
