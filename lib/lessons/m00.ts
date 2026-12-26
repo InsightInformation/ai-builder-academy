@@ -11,54 +11,51 @@ const m00: Module = {
         {
           t: "Welcome: what you'll build",
           b: join(
-            lead("Over the next six weeks you'll go from never having written code to launching your own software on the internet. You won't memorize a programming language. You'll learn to direct AI the way a lead engineer directs a team: clear plans, small tasks, careful checks."),
-            goals([
-              "Know exactly what you'll build and what you'll be able to do by the end",
-              "Understand how lessons, knowledge checks and unit tests fit together",
-              "Set up your workspace and schedule so you actually finish",
-            ]),
-            h("What you'll have by the end"),
-            table(
-              ["Module", "You'll ship", "Skill it proves"],
-              [
-                ["0", "A live landing page", "Publishing to the internet"],
-                ["4", "A personal tool (budget tracker)", "Planning and building a complete app"],
-                ["5", "A bookings app with user accounts", "Databases, logins and data privacy"],
-                ["7", "An app that takes payments", "Stripe checkout and secure payment unlocks"],
-                ["8", "An AI-powered tool with a daily job", "Using AI inside your own product"],
-                ["10", "Your capstone product", "Taking your own idea from spec to launch"],
-              ],
-            ),
-            p("You'll also earn a <b>certificate of completion</b> with a unique ID anyone can verify online, and a <b>repeatable method</b> you can use on every idea you have from now on."),
-            h("How every module works"),
+            lead("You're about to learn the skill behind every app people pay for: telling AI exactly what to build. No coding background needed. You're in control the whole way, and you'll see it work in the next 5 minutes."),
+            h("Your first win: build an app in 5 minutes"),
             steps([
-              "<b>Read</b> the lesson pages. Each shows exactly what to click and type, with screenshots.",
-              "<b>Do</b> the \"Do it now\" exercise on each page. Reading without doing is how people stall.",
-              "<b>Answer</b> the knowledge check at the bottom. You must answer it correctly to move on. If you pick a wrong answer, you'll see an explanation, then you can try again.",
-              "<b>Pass</b> the module's 10-question unit test with 80% or higher. If you miss, review and retake it after a 5-minute break.",
+              "Open a free AI chat in a new tab: <a href=\"https://claude.ai\" target=\"_blank\" rel=\"noopener\">claude.ai</a> or <a href=\"https://chatgpt.com\" target=\"_blank\" rel=\"noopener\">chatgpt.com</a>. A free account is all you need. Under 18? Use ChatGPT (ages 13+, with a parent\u2019s OK).",
+              "Copy the prompt below, paste it in, and send it.",
+              "Watch it build your app. (In ChatGPT, if you only see code, say \"open this in canvas and run it\".)",
+              "Change it: send \"make it dark blue\" or \"add a streak counter\" and watch it update.",
             ]),
-            img("m00-course-reader.png", "The course reader: lessons on the left, the knowledge check in the lesson, your progress on the right."),
-            h("What you need"),
+            code(`Build me a simple habit tracker app I can use right here.
+- I can add a habit, like "Read 10 pages".
+- Each habit has a checkbox for today and a streak count.
+- Make it clean and modern, all on one page.
+Make it work, not just look like it works.`, "Copy this prompt"),
+            note("You just built an app by describing it. That's the whole skill. This course takes you from that to real products: your own app, live on the internet, with user accounts and payments, the kind of thing businesses pay developers to build."),
+            h("Where this takes you"),
             table(
-              ["Need", "Details"],
+              ["Step", "What you'll have"],
               [
-                ["A computer", "Mac or Windows laptop or desktop. Chromebooks and tablets won't work from Module 2 on."],
-                ["About 5 hours a week", "Two or three focused sessions. Short daily sessions beat one long weekend session."],
-                ["An AI coding tool", "We use Claude Code, which needs a paid Claude plan (about the cost of a streaming subscription). Under 18? You use Claude through GitHub Copilot instead. Module 2 covers setup for both."],
-                ["Free accounts", "GitHub, Vercel, Supabase and Stripe all have free tiers. You'll create each one when a lesson needs it."],
+                ["Today", "Your first page live on the internet"],
+                ["Module 4", "Your own working app"],
+                ["Module 7", "An app that takes real payments"],
+                ["Module 10", "Your own product, launched and ready to sell"],
               ],
             ),
-            exercise("set yourself up to finish", [
-              "Fill in your study plan on the course home page (your days, your time, and what you'll do if something gets in the way), then tap Add to calendar.",
-              "Create a folder on your desktop called <code>ai-builder</code>. Every project in this course lives inside it.",
-              "Write one sentence describing an idea you'd like to build by the end of the course. It can change later.",
+            p("Plus a <b>certificate</b> anyone can verify, and an <b>AI tutor</b> in every lesson whenever you get stuck."),
+            h("How it works"),
+            ul([
+              "Short lessons. Each one shows you exactly what to click and type.",
+              "Do the quick \"Do it now\" step on each page. That's where the skill sticks.",
+              "Answer one question to move on. Pass a short quiz at the end of each module.",
+            ]),
+            h("All you need"),
+            ul([
+              "A Mac or Windows computer (a phone is fine for today).",
+              "About 5 hours a week. Short, steady sessions win.",
+              "From Module 2 you'll use Claude Code, which needs a paid Claude plan (about the cost of a streaming subscription). Under 18? Module 2 shows you a free option.",
+            ]),
+            exercise("lock in your start", [
+              "Build the habit tracker above if you haven't yet.",
+              "Write one sentence about something you'd love to build and sell. It can change later.",
+              "Set your study days on the course home page.",
             ], "5 min"),
-            checklist(["Your study plan is saved and in your calendar", "The <code>ai-builder</code> folder exists on your desktop", "Your one-sentence idea is written down"]),
-            note("You don't need to understand everything the first time. Each idea comes back several times, and it makes more sense every time you use it."),
             takeaways([
-              "You'll ship five live apps and a capstone built on your own idea.",
-              "Each lesson: read, do the exercise, answer the check correctly.",
-              "Each module ends with a 10-question unit test at 80%.",
+              "You just built an app by describing it. That's the skill.",
+              "Next: put your first real page live on the internet, today.",
             ]),
           ),
           q: { q: "You miss a unit test with 70%. What happens next?", o: ["The next module unlocks anyway, since 70% is close", "You review, then retake the test after a short break", "You must restart the whole module from the first lesson", "You can never retake a unit test once you fail it"], a: 1, w: "80% unlocks the next module. After a miss you review the lessons and can retake the test 5 minutes later." },
