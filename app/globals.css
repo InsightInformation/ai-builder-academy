@@ -1027,3 +1027,8 @@ body{min-height:100vh;min-height:100dvh}
 .minecheck summary{cursor:pointer}
 .minecheck li.ok{font-weight:700;color:#1f8a5b}
 .offer-perk{margin:6px 0 12px;font-size:14px;line-height:1.45;color:#1f6f4a;background:rgba(31,138,91,.08);border-radius:8px;padding:8px 10px}
+/* Offer box inside a content section: keep its own colors and sizes */
+.st-block .offer p{margin:0 0 12px;font-size:15px}
+.st-block .offer .offer-flag{color:#fff;font-size:13px;margin:0 0 10px}
+.st-block .offer .offer-price{color:var(--st-ink,#0c0d10)}
+.st-block .offer .offer-perk{color:#1f6f4a;font-size:14px}
