@@ -10,30 +10,39 @@ export function freeSequence(day: number, first: string, startedM0: boolean): Ma
   switch (day) {
     case 0:
       return {
-        subject: "Welcome: your first lesson is ready",
+        subject: "Build your first app in the next 5 minutes",
         lines: [
           hi(first),
-          "Thanks for joining AI Builder Academy. Your free first module is ready whenever you are.",
-          startedM0
-            ? "You've already started, nice. Keep going: by the end of Module 0 you'll have a real web page live on the internet."
-            : "Module 0 takes about an hour. You'll describe a web page to AI, get the code, and publish it live, step by step. No coding experience needed.",
+          "Welcome to AI Builder Academy. Let's start with a win.",
+          "Open lesson 1, copy one prompt into a free AI chat, and watch it build you a working app. It takes about 5 minutes, and you don't need any coding experience.",
+          "That's the skill behind every app people pay for: telling AI exactly what to build. The course takes you from there to your own product, live on the internet, with accounts and payments.",
           "Stuck anywhere? Every lesson has an AI tutor, and you can reply to this email to reach us.",
-          `P.S. When you're ready for more, Starter is ${SITE.starterPrice} one time and unlocks Modules 1 and 2: how software works, and your own AI build setup. It counts toward the full course if you upgrade.`,
         ],
-        cta: { label: startedM0 ? "Continue Module 0" : "Start Module 0", path: "/learn" },
+        cta: { label: "Build my first app", path: "/learn?start=1" },
       };
     case 1:
-      return {
-        subject: "The difference between playing with AI and building with it",
-        lines: [
-          hi(first),
-          "Most people try an AI app builder, get something that looks right, and get stuck the moment it breaks or needs a login, a database or a payment.",
-          "The gap isn't coding. It's knowing what to ask for, how the pieces fit, and how to check what the AI gave you. That's exactly what Modules 1 and 2 teach.",
-          `Starter is ${SITE.starterPrice}, one time. By the end of Module 2 you'll understand how apps work under the hood and have the same AI setup used for every project in the course.`,
-          `${SITE.refundShort}.`,
-        ],
-        cta: { label: `Get Starter for ${SITE.starterPrice}`, path: "/learn?enroll=starter" },
-      };
+      return startedM0
+        ? {
+            subject: "Nice start. Here's what comes next",
+            lines: [
+              hi(first),
+              "You've started, which puts you ahead of most people who only think about building something.",
+              "Next up: put your first real page live on the internet. It's the rest of Module 0, and it's free.",
+              "After that, the full course takes you step by step to your own app with accounts and payments, the kind of product people pay for. There's an AI tutor in every lesson, so you're never stuck for long.",
+              `${SITE.refundShort}.`,
+            ],
+            cta: { label: "Keep going", path: "/learn" },
+          }
+        : {
+            subject: "Did you build it yet?",
+            lines: [
+              hi(first),
+              "Quick nudge: your 5-minute app is waiting in lesson 1.",
+              "Copy one prompt, paste it into a free AI chat, and you'll have a working habit tracker app. Then change it with one sentence and watch it update.",
+              "Once you've seen that work, the rest of the course makes sense: it turns that skill into real products you can put online and sell.",
+            ],
+            cta: { label: "Build my first app (5 min)", path: "/learn?start=1" },
+          };
     case 3:
       return {
         subject: startedM0 ? "What comes after your first page" : "Your first live page takes about an hour",
