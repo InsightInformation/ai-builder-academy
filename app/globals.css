@@ -1076,3 +1076,12 @@ body{min-height:100vh;min-height:100dvh}
 .sc-can li::before{content:"";position:absolute;left:14px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;background:#0f7a3d url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
 .sc-home{background:#fafaf8;color:#0c0d10}
 @media(min-width:900px){.sc-clips{grid-template-columns:repeat(3,minmax(0,1fr));width:min(1100px,92vw);position:relative;left:50%;transform:translateX(-50%)}.sc-screens{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;width:min(1100px,92vw);position:relative;left:50%;transform:translateX(-50%);margin:0;padding:4px 0 10px}}
+/* In-course buy offer for free/guest learners (CourseApp winOffer) */
+.winoffer{margin:22px 0;padding:22px 22px 20px;border-radius:16px;background:linear-gradient(160deg,#0c0d10,#1a1d2e);color:#f2f4f7;box-shadow:0 18px 40px -22px rgba(40,50,110,.6)}
+.winoffer .wo-kicker{font-size:13px;font-weight:600;color:#4cd48a;margin-bottom:6px}
+.winoffer h2{font-size:26px;line-height:1.15;margin:0 0 8px;color:#fff}
+.winoffer p{color:#c3c9d3;margin:0 0 12px;line-height:1.55}
+.wo-list{margin:0 0 16px;padding-left:20px;color:#e6e9ee;line-height:1.7}
+.wo-row{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.wo-row .small{color:#9aa4b0}
+.winoffer .btn,.winoffer .btn.red{background:#4cd48a;color:#0c0d10;border-color:#4cd48a;font-weight:700}

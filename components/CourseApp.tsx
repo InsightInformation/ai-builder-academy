@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { SALE, saleActive } from "@/lib/sale";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Header from "@/components/Header";
@@ -271,6 +272,27 @@ export default function CourseApp() {
     </div>
   );
 
+  // Free and guest learners: the buy offer at the moments they feel progress (first lesson done, end of Module 0).
+  // Guests buy without an account: Stripe takes the email and the webhook sends their login link.
+  const winOffer = (where: "win" | "end") => tier !== "free" ? null : (
+    <div className={`winoffer at-${where}`}>
+      <div className="wo-kicker">{where === "win" ? "You just built your first app" : "That's Module 0 done"}</div>
+      <h2>{where === "win" ? "Now build the real thing." : "Keep the momentum going."}</h2>
+      <p>The full course takes you from this first win to your own live app with logins, a database, real payments and AI features, step by step.</p>
+      <ul className="wo-list">
+        <li>All 11 modules and 5 real projects</li>
+        <li>An AI tutor on every lesson, plus a lesson built around your idea</li>
+        <li>Lifetime access and your certificate</li>
+      </ul>
+      <div className="wo-row">
+        {guest
+          ? <a className="btn red" href={`/api/buy-now?from=course-${where}`}>Unlock the full course for {SITE.foundingPrice}</a>
+          : <button className="btn red" disabled={busy} onClick={() => enroll("full")}>{buying === "full" ? "Opening checkout…" : `Unlock the full course for ${SITE.foundingPrice}`}</button>}
+        <span className="small">{saleActive() ? `${SALE.name} price until ${SALE.endsLabel}, then $97. ` : ""}{SITE.refundShort}.</span>
+      </div>
+    </div>
+  );
+
   // Shown to preview visitors wherever an account is needed.
   const saveCard = (why: string) => <SaveEmail why={why} />;
 
@@ -448,7 +470,8 @@ export default function CourseApp() {
         <>
           <div className="crumbs">Module {mi} · {m.t}</div>
           <h1 style={{ fontSize: "clamp(28px,4vw,42px)" }}>Module {mi} unit test</h1>
-          {saveCard("Create your free account to take the test")}
+          {winOffer("end")}
+          {saveCard("Or create your free account to take the test")}
           <p className="small">Tests are graded and saved on your account, so you can earn your certificate later.</p>
         </>
       );
@@ -629,6 +652,8 @@ export default function CourseApp() {
             </div>
           )}
           {atWrap && !solved && <p className="small">Answer the question correctly to continue.</p>}
+          {atWrap && solved && k === 0 && winOffer("win")}
+          {atWrap && solved && guest && last && P.mi === 0 && k !== 0 && winOffer("end")}
           {guest && atWrap && solved && saveCard("Nice work. Save your progress so you don't lose it")}
           <Tutor lesson={P.id} title={p.t} guest={guest} openSignal={tutorAsk} />
         </>
