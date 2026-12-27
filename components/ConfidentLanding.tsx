@@ -4,6 +4,7 @@ import ReviewsBlock from "@/components/ReviewsBlock";
 import TrustStrip from "@/components/TrustStrip";
 import OfferCard from "@/components/OfferCard";
 import ReviewTicker from "@/components/ReviewTicker";
+import Showcase from "@/components/Showcase";
 import { SITE } from "@/lib/config";
 import { SALE, saleActive } from "@/lib/sale";
 import { WORTH, WORTH_NOTE } from "@/lib/worth";
@@ -24,6 +25,8 @@ export default function ConfidentLanding({ h1, sub, from, go, regional }: { h1: 
         <EmailStart go={go} />
         <ul className="st-ticks"><li>Build your first app in 5 minutes</li><li>No coding experience needed</li><li>30-day money-back guarantee</li></ul>
       </section>
+
+      <Showcase />
 
       <section className="st-block">
         <h2>It&apos;s simpler than you think.</h2>

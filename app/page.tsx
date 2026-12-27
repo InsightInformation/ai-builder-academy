@@ -6,9 +6,9 @@ import Certificate from "@/components/Certificate";
 import Footer from "@/components/Footer";
 import Faq from "@/components/Faq";
 import { QA } from "@/lib/faq";
-import { PROOF } from "@/lib/proof";
 import { WORTH } from "@/lib/worth";
 import StickyCta from "@/components/StickyCta";
+import Showcase from "@/components/Showcase";
 import M from "@/lib/content";
 import { SITE } from "@/lib/config";
 
@@ -199,21 +199,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="lp-section">
-        <div className="lp-wrap">
-          <div className="lp-eyebrow dark">&gt; WHO BUILT THIS</div>
-          <h2 className="lp-h2">Taught by someone who ships.<br /><span className="lp-mute">These are live products, built with AI.</span></h2>
-          <p className="lp-body">The method in this course is the one used to build each of these. You learn the same steps, in the same order.</p>
-          <div className="lp-proof" role="list">
-            {PROOF.map((x) => (
-              <figure key={x.name} role="listitem">
-                <img src={x.img} alt={`Screenshot of ${x.name}`} loading="lazy" />
-                <figcaption><b>{x.name}</b><span>{x.what}</span></figcaption>
-              </figure>
-            ))}
-          </div>
-        </div>
-      </section>
+      <div className="sc-home"><Showcase /></div>
 
       <section className="lp-section" id="pricing">
         <div className="lp-wrap">
