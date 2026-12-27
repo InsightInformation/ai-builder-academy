@@ -1032,3 +1032,9 @@ body{min-height:100vh;min-height:100dvh}
 .st-block .offer .offer-flag{color:#fff;font-size:13px;margin:0 0 10px}
 .st-block .offer .offer-price{color:var(--st-ink,#0c0d10)}
 .st-block .offer .offer-perk{color:#1f6f4a;font-size:14px}
+
+/* welcome video on the course home */
+.welcome-vid{margin:18px 0 22px;padding:0}
+.welcome-vid video{display:block;width:100%;aspect-ratio:16/9;border-radius:16px;background:#0b0d10;box-shadow:0 12px 32px rgba(0,0,0,.14)}
+.welcome-cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:14px}
+.welcome-cta .small{color:var(--mute)}

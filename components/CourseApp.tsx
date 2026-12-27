@@ -340,6 +340,19 @@ export default function CourseApp() {
       <div className="dash">
         <h1 style={{ fontSize: "clamp(28px,4vw,42px)" }}>{started ? `Welcome back${firstName ? `, ${firstName}` : ""}.` : `Welcome${firstName ? `, ${firstName}` : ""}. Let's build.`}</h1>
         <p style={{ color: "var(--mute)", marginTop: 0 }}>{complete ? "You've completed every module. Your certificate is ready." : started ? "Pick up right where you left off." : "Start with Module 0 and you'll publish a real web page in under an hour."}</p>
+        <figure className="welcome-vid">
+          <video controls playsInline preload="metadata" poster="/videos/welcome.jpg" aria-label="Welcome to AI Builder Academy">
+            <source src="/videos/welcome.mp4" type="video/mp4" />
+          </video>
+          {tier !== "full" && (
+            <div className="welcome-cta">
+              {guest
+                ? <a className="btn red" href="/api/buy-now?from=welcome-video">Unlock the full course</a>
+                : <button className="btn red" disabled={busy} onClick={() => enroll("full")}>{buying === "full" ? "Opening checkout…" : starter ? `Upgrade for ${SITE.upgradePrice}` : "Unlock the full course"}</button>}
+              <span className="small">All 11 modules · a lesson built around your idea · 30-day money-back guarantee</span>
+            </div>
+          )}
+        </figure>
         {guest && sent && <div className="banner pass"><strong>You&apos;re in.</strong> Start reading below. We also emailed you a link: tap it later to save your progress on any device.</div>}
         {guest && !sent && <div className="banner guest"><strong>You&apos;re trying Module 0 free, no account needed.</strong> Your progress is saved on this device. <Link href="/login">Create a free account</Link> to keep it everywhere and take the Module 0 test.</div>}
         {!guest && !prog.plan && !complete && <StudyPlan onSave={(plan) => setProg((s) => ({ ...s, plan }))} />}
