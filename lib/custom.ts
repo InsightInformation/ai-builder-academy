@@ -1,9 +1,10 @@
 import type { Page } from "./types";
+import PRO_LESSONS from "./pro-lessons";
 import { checklist, code, exercise, flow, goals, h, join, lead, mistakes, note, p, steps, table, takeaways, tip, ul, warn } from "./h";
 
 // Personalized lessons, made for one student's project. Full-course students only.
 // A student gets one when a row in the custom_lessons table links their user id to a key below.
-export type CustomLesson = { t: string; s: string; pg: Page[] };
+export type CustomLesson = { t: string; s: string; pg: Page[]; pro?: boolean };
 
 const CUSTOM: Record<string, CustomLesson> = {
   "voice-agent": {
@@ -135,5 +136,7 @@ The agent should answer from the data and never invent tasks.`, "Prompt"),
     ],
   },
 };
+
+Object.assign(CUSTOM, PRO_LESSONS);
 
 export default CUSTOM;

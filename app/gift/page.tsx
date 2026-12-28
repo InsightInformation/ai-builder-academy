@@ -40,7 +40,7 @@ export default async function Gift({ searchParams }: { searchParams: Promise<{ s
       </ol>
       <h2>What they get</h2>
       <ul>
-        <li>All 11 modules, from a first live web page to launching their own product</li>
+        <li>All 12 modules, from a first live web page to launching their own product</li>
         <li>Five hands-on projects plus a capstone built around their own idea</li>
         <li>An AI tutor in every lesson, unit tests, and a verifiable certificate of completion</li>
         <li>Lifetime access, including future updates</li>

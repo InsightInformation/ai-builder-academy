@@ -62,7 +62,7 @@ export function freeSequence(day: number, first: string, startedM0: boolean): Ma
         lines: [
           hi(first),
           "Here's the path the full academy takes you through, one short lesson at a time:",
-          "• A personal tool you use yourself\n• An app with accounts and a database\n• Payments, so you can charge for what you build\n• AI features and automations\n• Security, cost and quality checks\n• A capstone: your own idea, launched",
+          "• A personal tool you use yourself\n• An app with accounts and a database\n• Payments, so you can charge for what you build\n• AI features and automations\n• Security, cost and quality checks\n• A capstone: your own idea, launched\n• The business side: offers, clients, pricing and repeat work",
           "Every step is written out, there's an AI tutor inside each lesson, and a unit test after each module so you know you've got it.",
           `The easiest way in is Starter: ${SITE.starterPrice} for Modules 1 and 2. If you like it, upgrade later and the ${SITE.starterPrice} counts toward the full price.`,
         ],
@@ -85,7 +85,7 @@ export function freeSequence(day: number, first: string, startedM0: boolean): Ma
         lines: [
           hi(first),
           `The full academy is ${SITE.foundingPrice} for the first ${SITE.foundingSeats} students. After that it goes to ${SITE.regularPrice}.`,
-          `That's all 11 modules, five projects plus your own capstone, the AI tutor, unit tests and a verifiable certificate, with lifetime access. Or start smaller with Starter for ${SITE.starterPrice}.`,
+          `That's all 12 modules, five projects plus your own capstone, the AI tutor, unit tests and a verifiable certificate, with lifetime access. Or start smaller with Starter for ${SITE.starterPrice}.`,
           "This is the last email in this series. Your free Module 0 stays yours either way.",
         ],
         cta: { label: `Enroll for ${SITE.foundingPrice}`, path: "/learn?enroll=1" },
@@ -137,7 +137,7 @@ export function deadlineMail(kind: "d28" | "d31", first: string): Mail {
         lines: [
           hi(first),
           "Quick heads up: the New Year price ends Dec 31 at midnight Eastern. The full course is $47 until then, and $97 after.",
-          "That's all 11 modules, 5 real projects you build and put online, an AI tutor in every lesson, and a certificate anyone can verify.",
+          "That's all 12 modules, 5 real projects you build and put online, an AI tutor in every lesson, and a certificate anyone can verify.",
           "New: it also includes a personalized lesson built around your own project. Tell us what you want to build and we'll make it for you.",
           "30-day money-back guarantee, no questions asked.",
         ],

@@ -20,7 +20,7 @@ export default async function Free({ searchParams }: { searchParams: Promise<{ p
   return (
     <ConfidentLanding
       h1={<>Build your first app in the next 5&nbsp;minutes.</>}
-      sub="No coding experience needed. You tell AI what to build, and we show you exactly how to turn it into a real product people can pay for."
+      sub="No coding experience needed. Then keep going: the course shows you how to build websites, apps and live payments, and turn them into a business."
       from="/free"
       go={go}
     />

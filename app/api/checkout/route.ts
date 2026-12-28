@@ -2,6 +2,8 @@ import { SITE } from "@/lib/config";
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
 import { lineItem } from "@/lib/sale";
+import { admin } from "@/lib/server";
+import { isPro, proLineItem } from "@/lib/pro";
 import { getTier, userFrom } from "@/lib/server";
 import { referrerOf } from "@/lib/referral";
 import { findGift, validGift } from "@/lib/gift";
@@ -11,9 +13,10 @@ export async function POST(req: Request) {
   const user = await userFrom(req);
   if (!user) return NextResponse.json({ error: "Create a free account first." }, { status: 401 });
   const body = await req.json().catch(() => ({}));
-  const want = body?.plan === "starter" ? "starter" : "full";
+  const want = body?.plan === "starter" ? "starter" : body?.plan === "pro" ? "pro" : "full";
 
   const tier = await getTier(user);
+  if (want === "pro") return proCheckout(req, user, tier, body);
   if (tier === "full" || (want === "starter" && tier === "starter")) return NextResponse.json({ url: "/learn" });
 
   // Which Stripe price to charge, and what the webhook should grant.
@@ -55,6 +58,33 @@ export async function POST(req: Request) {
   } catch (e) {
     // Shows in Vercel → Logs. Common causes: price from the other mode (live vs sandbox), or a typo in the price ID.
     console.error(`checkout (${plan}) failed:`, (e as Error).message);
+    return NextResponse.json({ error: "Checkout couldn't start. Please try again in a minute." }, { status: 500 });
+  }
+}
+
+// Pro: $197, or the difference for students who already own Starter or the full course.
+async function proCheckout(req: Request, user: { id: string; email?: string }, tier: "free" | "starter" | "full", body: Record<string, unknown>) {
+  if (tier === "full" && (await isPro(admin(), user.id))) return NextResponse.json({ url: "/learn" });
+  const key = process.env.STRIPE_SECRET_KEY?.trim();
+  if (!key) return NextResponse.json({ error: "Payments are not set up yet." }, { status: 500 });
+  const ref = typeof body?.ref === "string" ? body.ref.toLowerCase() : "";
+  const referrer = ref ? await referrerOf(ref).catch(() => null) : null;
+  const refMeta: Record<string, string> = referrer && referrer.user_id !== user.id ? { ref } : {};
+  const site = process.env.NEXT_PUBLIC_SITE_URL || new URL(req.url).origin;
+  try {
+    const session = await new Stripe(key).checkout.sessions.create({
+      allow_promotion_codes: true,
+      mode: "payment",
+      line_items: [proLineItem(tier)],
+      client_reference_id: user.id,
+      metadata: { plan: "pro", had: tier, ...refMeta },
+      customer_email: user.email,
+      success_url: `${site}/learn?enrolled=pro&sid={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${site}/learn`,
+    });
+    return NextResponse.json({ url: session.url });
+  } catch (e) {
+    console.error("checkout (pro) failed:", (e as Error).message);
     return NextResponse.json({ error: "Checkout couldn't start. Please try again in a minute." }, { status: 500 });
   }
 }

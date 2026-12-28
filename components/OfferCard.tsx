@@ -1,6 +1,7 @@
 import { approvedReviews } from "@/lib/reviews";
 import { SITE } from "@/lib/config";
 import { SALE, saleActive } from "@/lib/sale";
+import { PRO } from "@/lib/pro";
 
 // The buy offer, shown first on ad landing pages: sale price, deadline, one real review, buy button.
 // The free lesson sits under it as the lower-commitment option.
@@ -34,9 +35,10 @@ export default async function OfferCard({ from, regional }: { from: string; regi
         {sale && <s>{SITE.normalPrice}</s>}
         <span>full course, lifetime access</span>
       </p>
-      <p className="offer-perk">Includes a personalized lesson built around your own project. Tell us what you want to build and we&apos;ll make it for you.</p>
+      <p className="offer-perk">Includes the business module and a personalized lesson built around your own project.</p>
       <a className="offer-btn" href={`/api/buy-now?from=${from}${regional ? "&r=1" : ""}`}>Get the full course for {regional ? regional.price : sale ? SALE.full : SITE.foundingPrice}</a>
       <p className="offer-guar">30-day money-back guarantee, no questions asked.</p>
+      {!regional && <p className="offer-pro"><b>Want the business toolkit too?</b> Pro adds 3 business playbooks, proposal, contract and invoice templates, and 3 starter apps to customize. <a href={`/api/buy-now?plan=pro&from=${from}`}>Get Pro for {PRO.price}</a></p>}
       {pick && (
         <figure className="offer-rv">
           <div className="rv-stars" aria-label={`Average ${avg.toFixed(1)} out of 5 stars`}>{"★".repeat(Math.round(avg))}</div>

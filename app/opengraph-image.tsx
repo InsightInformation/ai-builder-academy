@@ -14,7 +14,7 @@ export default function OG() {
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 76, fontWeight: 800, lineHeight: 1.05, maxWidth: 900 }}>Turn your idea into real software, starting from zero.</div>
-          <div style={{ fontSize: 30, color: "#55565c", marginTop: 24 }}>11 modules · 5 live projects · Verifiable certificate</div>
+          <div style={{ fontSize: 30, color: "#55565c", marginTop: 24 }}>12 modules · 5 live projects · Verifiable certificate</div>
         </div>
       </div>
     ),

@@ -52,7 +52,7 @@ export default function Home() {
         "@context": "https://schema.org",
         "@type": "Course",
         name: "AI Builder Academy",
-        description: "Learn to build and launch real software with AI, step by step. 11 modules from your first live page to a launched product. No coding background needed.",
+        description: "Learn to build and launch real software with AI, step by step. 12 modules from your first live page to a launched product. No coding background needed.",
         url: "https://www.aibuilderacademy.app",
         inLanguage: "en",
         educationalLevel: "Beginner",
@@ -161,7 +161,7 @@ export default function Home() {
         <div className="lp-wrap lp-split">
           <div className="lp-sticky">
             <div className="lp-eyebrow dark">&gt; CURRICULUM</div>
-            <h2 className="lp-h2">Eleven modules.<br /><span className="lp-mute">From idea to launched product.</span></h2>
+            <h2 className="lp-h2">Twelve modules.<br /><span className="lp-mute">From idea to a business you own.</span></h2>
             <p className="lp-body">Every module mixes short lessons with knowledge checks, then closes with a unit test. Score 80% to unlock the next one.</p>
             <Link className="lp-btn lp-btn-dark" href="/learn">Start Module 0 free <span aria-hidden="true">→</span></Link>
           </div>
@@ -224,7 +224,7 @@ export default function Home() {
               </div>
             </div>
             <ul className="lp-incl">
-              {["All 11 modules and 44 lessons", "Step-by-step instructions on every lesson", "A built-in AI tutor for when you get stuck", "Starter and finished code for 4 build projects, plus a debugging lab", "Knowledge checks and server-graded unit tests", "Verifiable certificate of completion", "Prompt templates, checklists and cheat sheets", "Lifetime access and updates"].map((x) => <li key={x}>{x}</li>)}
+              {["All 12 modules and 50 lessons", "Step-by-step instructions on every lesson", "A built-in AI tutor for when you get stuck", "Starter and finished code for 4 build projects, plus a debugging lab", "Knowledge checks and server-graded unit tests", "Verifiable certificate of completion", "Prompt templates, checklists and cheat sheets", "Lifetime access and updates"].map((x) => <li key={x}>{x}</li>)}
             </ul>
           </div>
         </div>

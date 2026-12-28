@@ -29,22 +29,20 @@ export default function ConfidentLanding({ h1, sub, from, go, regional }: { h1: 
       <Showcase />
 
       <section className="st-block">
-        <h2>It&apos;s simpler than you think.</h2>
-        <ol className="st-steps">
-          <li><b>Describe it</b>Tell AI what you want, in plain English.</li>
-          <li><b>Build it</b>Short lessons show you exactly what to do. The AI tutor jumps in whenever you&apos;re stuck.</li>
-          <li><b>Launch it</b>Put it online, take real payments, and start selling.</li>
-        </ol>
+        <h2>Your path from idea to business.</h2>
+        <ul className="st-path">
+          <li><b>Idea</b><span>Pick something people will pay for, and test it before you build.</span></li>
+          <li><b>Build</b><span>Websites and apps with logins and a database. You describe it, AI writes the code, the lessons show you how to check it.</span></li>
+          <li><b>Payments</b><span>Take real payments with Stripe: deposits, one-time sales and subscriptions.</span></li>
+          <li><b>Launch</b><span>Put it online on your own domain, secure and ready for customers.</span></li>
+          <li><b>Customers</b><span>Package an offer, find your first clients or users, price it, and run it like a business.</span></li>
+        </ul>
       </section>
 
       <section className="st-block">
-        <h2>What you&apos;ll have</h2>
-        <ol className="st-steps">
-          <li><b>Today</b>A working app you built in 5 minutes, and your first page live on the internet.</li>
-          <li><b>Next</b>Your own app, with user accounts and a database.</li>
-          <li><b>Then</b>An app that takes real payments with Stripe.</li>
-          <li><b>Finally</b>Your own product, launched and ready to sell. Plus a lesson built around your idea, and a certificate anyone can verify.</li>
-        </ol>
+        <h2>An investment in a skill you&apos;ll use for years.</h2>
+        <p>{price} once{sale ? `, until ${SALE.endsLabel}` : ""}. Lifetime access. Use what you learn to build for clients, launch your own product, or both. The new business module walks you through packaging an offer, finding clients, pricing, taking deposits and repeat work.</p>
+        <ul className="st-ticks"><li>12 modules, 5 real projects</li><li>An AI tutor on every lesson</li><li>A lesson built around your idea</li></ul>
       </section>
 
       <section className="st-worth">
@@ -70,6 +68,7 @@ export default function ConfidentLanding({ h1, sub, from, go, regional }: { h1: 
         <h2>Quick answers</h2>
         <details><summary>I&apos;ve never coded. Can I really do this?</summary><p>Yes. That&apos;s exactly who it&apos;s for. You describe what you want, AI writes the code, and each short lesson shows you how to check it and fix it.</p></details>
         <details><summary>What do I need?</summary><p>Your phone is enough to start today. To build the projects you&apos;ll use a Mac or Windows computer, and the course walks you through every tool. From Module 2 you can use a paid AI tool (Claude, about $20 a month) or a free one (GitHub Copilot Free); the course shows both.</p></details>
+        <details><summary>Will this teach me the business side?</summary><p>Yes. Module 11 covers choosing a business model, packaging an offer, finding your first clients, pricing, proposals, deposits, delivery and repeat work. Pro adds playbooks, templates and starter apps. We teach the skills; we don&apos;t promise earnings.</p></details>
         <details><summary>What if I get stuck?</summary><p>Every lesson has an AI tutor that knows what you&apos;re working on, and you can email us any time.</p></details>
       </section>
 
@@ -78,7 +77,7 @@ export default function ConfidentLanding({ h1, sub, from, go, regional }: { h1: 
         <OfferCard from={from} regional={regional} />
         <p className="offer-or">Or start the first lesson free:</p>
         <EmailStart go={go} label="Start my free lesson" />
-        <p className="sk-fine">We teach the skills and the process. What you build and how it does is up to you, and results vary.</p>
+        <p className="sk-fine">We teach skills and provide templates. Results depend on your effort and your market; we don&apos;t guarantee earnings.</p>
       </section>
       <ReviewTicker />
     </main>

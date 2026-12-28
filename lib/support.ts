@@ -112,7 +112,8 @@ AI Builder Academy (${SITE_URL}) is an independent, self-paced online course tha
 PLANS AND PRICES (one-time payments, lifetime access)
 - Free: Module 0, after creating an account.
 - Starter: ${SITE.starterPrice}, unlocks Modules 1–2.
-- Full academy: ${SITE.foundingPrice} founding price (regular ${SITE.regularPrice}), all 11 modules, 5 projects (4 with downloadable starter and finished code, plus a debugging lab), resource packs, unit tests and the certificate.
+- Full academy: ${SITE.foundingPrice} founding price (regular ${SITE.regularPrice}), all 12 modules, 5 projects (4 with downloadable starter and finished code, plus a debugging lab), resource packs, unit tests and the certificate.
+- Pro: $197 one time. Everything in the full academy plus 3 business playbooks (client work, your own app, digital products), a business kit (proposal, contract and invoice templates, pricing worksheet, outreach scripts, launch checklist), 3 starter apps (booking + payments, client portal, subscription app; rolling out by Jan 9) and a Pro lesson built around the student's business idea. Full-course students upgrade for the difference shown on their dashboard. Course material only: no live calls, no done-for-you work, no earnings promises.
 - Upgrade from Starter to Full: ${SITE.upgradePrice} (the ${SITE.starterPrice} counts toward the ${SITE.foundingPrice}).
 - Prices are in US dollars. Stripe adds sales tax at checkout where the law requires it, so the total can be slightly higher than the listed price; a refund returns the full amount paid, tax included.
 - Buy or upgrade: log in at ${SITE_URL}/learn and use the Enroll / Upgrade button. Payments are processed securely by Stripe. Promotion codes can be entered at checkout if the student has one; never invent or offer discounts.
@@ -122,7 +123,7 @@ PLANS AND PRICES (one-time payments, lifetime access)
 - Refunds: 30-day money-back guarantee, no questions asked. Any purchase is refundable in full if requested within ${SITE.refundDays} days of that purchase, whatever the course progress (from Dec 19, 2026). The $15 AI for Your Job mini-course: same 30 days, any reason.
 
 HOW THE COURSE WORKS
-- 44 lessons across 11 modules, each lesson about 10–15 minutes, with a knowledge check on every page.
+- 50 lessons across 12 modules, each lesson about 10–15 minutes, with a knowledge check on every page.
 - Each module ends with a 10-question unit test; 80% or higher unlocks the next module. Every lesson page must be completed first, and each knowledge check must be answered correctly to move on. After a failed attempt, the test can be retaken after a 5-minute wait; correct answers are shown only after passing.
 - Progress saves automatically to the student's account.
 - After passing all 11 unit tests the certificate unlocks at ${SITE_URL}/certificate, where the student can change the printed name, download a PDF, add it to LinkedIn and share a verification link.

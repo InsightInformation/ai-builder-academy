@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { SALE, saleActive } from "@/lib/sale";
+import { PRO, dollars, proUpgradeCents } from "@/lib/pro";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Header from "@/components/Header";
@@ -26,7 +27,7 @@ const readGuest = (): Progress | null => { try { const x = localStorage.getItem(
 type Results = Record<number, { best: number; passed: boolean }>;
 type Progress = { done: Record<string, true>; ans: Record<string, number>; cur: string; seen?: Record<string, true>; plan?: StudyPlanT; view?: "guided" | "full" };
 type Tier = "free" | "starter" | "full";
-type Plan = "starter" | "full";
+type Plan = "starter" | "full" | "pro";
 type CourseRes = { course: PublicModule[]; enrolled: boolean; tier: Tier; admin: boolean; results: Results; certificate: { id: string } | null };
 type Graded = { score: number; right: number; total: number; passed: boolean; wrong: boolean[]; correct: number[] | null; certificateId: string | null };
 
@@ -59,7 +60,9 @@ export default function CourseApp() {
   const [msg, setMsg] = useState("");
   const [welcome, setWelcome] = useState(false);
   const [joined, setJoined] = useState(false);
-  const [mine, setMine] = useState<{ t: string; s: string; pg: PublicModule["ch"][number]["pg"] }[]>([]);
+  const proWait = useRef(0);
+  const [isPro, setIsPro] = useState(false);
+  const [mine, setMine] = useState<{ t: string; s: string; pro?: boolean; pg: PublicModule["ch"][number]["pg"] }[]>([]);
   // A wrong knowledge-check answer locks the options briefly, then reshuffles them.
   const [miss, setMiss] = useState<{ id: string; n: number; locked: boolean } | null>(null);
   const [guest, setGuest] = useState(false);
@@ -165,7 +168,8 @@ export default function CourseApp() {
       // Back from Stripe: the webhook can take a few seconds to unlock the course.
       const bought = new URLSearchParams(window.location.search).get("enrolled");
       const gotIt = (d: CourseRes | null) => !!d && (d.tier === "full" || (bought === "starter" && d.tier === "starter"));
-      const plan = bought === "starter" ? "starter" : bought === "upgrade" ? "upgrade" : "full";
+      const plan = bought === "starter" ? "starter" : bought === "upgrade" ? "upgrade" : bought === "pro" ? "pro" : "full";
+      if (bought === "pro") proWait.current = 6;
       const sid = new URLSearchParams(window.location.search).get("sid");
       const email = s.session.user.email || null;
       if (bought && gotIt(first)) {
@@ -198,7 +202,15 @@ export default function CourseApp() {
 
   useEffect(() => {
     if (!data?.enrolled || guest) return;
-    api<{ lessons: typeof mine }>("/api/custom").then((r) => setMine(r.lessons || [])).catch(() => {});
+    // Back from a Pro checkout, the webhook may still be adding the Pro lessons: check again a few times.
+    let t: ReturnType<typeof setTimeout>;
+    const load = () => api<{ lessons: typeof mine; pro?: boolean }>("/api/custom").then((r) => {
+      setMine(r.lessons || []);
+      setIsPro(!!r.pro);
+      if (!r.pro && proWait.current-- > 0) t = setTimeout(load, 2500);
+    }).catch(() => {});
+    load();
+    return () => clearTimeout(t);
   }, [data?.enrolled, guest]);
 
   const pages = useMemo(() => {
@@ -237,7 +249,7 @@ export default function CourseApp() {
       <h2>Unlock your full potential.</h2>
       <p>The rest of the academy takes you from setup to real apps with accounts, payments and AI features, plus your certificate.</p>
       <ul className="offer-list">
-        <li>Modules 3–10: 32 more lessons and 4 real projects</li>
+        <li>Modules 3–11: 38 more lessons, 4 real projects and the business module</li>
         <li>Starter and finished code for the build projects</li>
         <li>Prompt templates, checklists and cheat sheets</li>
         <li>Your verifiable certificate of completion</li>
@@ -262,13 +274,38 @@ export default function CourseApp() {
         <div className="plan best">
           <div className="plan-name">Full academy <em>Best value</em></div>
           <div className="plan-price"><b>{SITE.foundingPrice}</b><span>one time</span></div>
-          <p>All 11 modules, 5 real projects, unit tests and your certificate.</p>
+          <p>All 12 modules, 5 real projects, unit tests and your certificate.</p>
           <button className="btn red" disabled={busy} onClick={() => enroll("full")}>{buying === "full" ? "Opening checkout…" : `Enroll for ${SITE.foundingPrice}`}</button>
           <span className="small">{SITE.refundShort}.</span>
+        </div>
+        <div className="plan pro">
+          <div className="plan-name">Pro <em>Business</em></div>
+          <div className="plan-price"><b>{PRO.price}</b><span>one time</span></div>
+          <p>Everything in the full academy, plus 3 business playbooks, the business kit and 3 ready-to-customize starter apps.</p>
+          <button className="btn ghost" disabled={busy} onClick={() => enroll("pro")}>{buying === "pro" ? "Opening checkout…" : `Go Pro for ${PRO.price}`}</button>
+          <span className="small">Starter apps rolling out by {PRO.appsBy}. {SITE.refundShort}.</span>
         </div>
       </div>
       <p className="trustrow"><span>Secure checkout by Stripe. We never see your card number.</span><span>{SITE.refundShort}. <a href="/refunds">Refund policy</a></span></p>
       <p className="small" style={{ marginTop: 12 }}>Have a class code from your teacher? <a href="/join">Enter it here</a>. Under 18? A parent or guardian can <a href="/gift?for=teen">buy it for you as a gift</a>.</p>
+    </div>
+  );
+
+  // Full-course students: the Pro upgrade (the difference in price).
+  const proOffer = () => (
+    <div className="offer at-dash prooffer">
+      <div className="offer-kicker">AI Builder Academy Pro</div>
+      <h2>The course teaches you to build it. Pro gives you the tools to sell it.</h2>
+      <ul className="offer-list">
+        <li>3 business playbooks: client work, your own app, digital products</li>
+        <li>Business kit: proposal, contract and invoice templates, pricing worksheet, outreach scripts, launch checklist</li>
+        <li>3 starter apps: booking + payments, client portal, subscription app (rolling out by {PRO.appsBy})</li>
+        <li>A Pro lesson built around your business idea</li>
+      </ul>
+      <div className="offer-row">
+        <button className="btn red" disabled={busy} onClick={() => enroll("pro")}>{buying === "pro" ? "Opening checkout…" : `Upgrade to Pro for ${dollars(proUpgradeCents("full"))}`}</button>
+        <span className="small">You only pay the difference. {SITE.refundShort}. We teach skills and give you templates; results depend on your effort and market.</span>
+      </div>
     </div>
   );
 
@@ -280,7 +317,7 @@ export default function CourseApp() {
       <h2>{where === "win" ? "Now build the real thing." : "Keep the momentum going."}</h2>
       <p>The full course takes you from this first win to your own live app with logins, a database, real payments and AI features, step by step.</p>
       <ul className="wo-list">
-        <li>All 11 modules and 5 real projects</li>
+        <li>All 12 modules and 5 real projects</li>
         <li>An AI tutor on every lesson, plus a lesson built around your idea</li>
         <li>Lifetime access and your certificate</li>
       </ul>
@@ -309,7 +346,7 @@ export default function CourseApp() {
   };
 
   async function enroll(plan: Plan = "full") {
-    if (guest) return router.push(plan === "starter" ? "/login?next=starter" : "/login?next=enroll");
+    if (guest) { if (plan === "pro") { window.location.href = "/api/buy-now?plan=pro&from=course-pro"; return; } return router.push(plan === "starter" ? "/login?next=starter" : "/login?next=enroll"); }
     setBusy(true);
     setBuying(plan);
     try {
@@ -371,15 +408,15 @@ export default function CourseApp() {
               {guest
                 ? <a className="btn red" href="/api/buy-now?from=welcome-video">Unlock the full course</a>
                 : <button className="btn red" disabled={busy} onClick={() => enroll("full")}>{buying === "full" ? "Opening checkout…" : starter ? `Upgrade for ${SITE.upgradePrice}` : "Unlock the full course"}</button>}
-              <span className="small">All 11 modules · a lesson built around your idea · 30-day money-back guarantee</span>
+              <span className="small">All 12 modules · a lesson built around your idea · 30-day money-back guarantee</span>
             </div>
           )}
         </figure>
         {guest && sent && <div className="banner pass"><strong>You&apos;re in.</strong> Start reading below. We also emailed you a link: tap it later to save your progress on any device.</div>}
         {guest && !sent && <div className="banner guest"><strong>You&apos;re trying Module 0 free, no account needed.</strong> Your progress is saved on this device. <Link href="/login">Create a free account</Link> to keep it everywhere and take the Module 0 test.</div>}
         {!guest && !prog.plan && !complete && <StudyPlan onSave={(plan) => setProg((s) => ({ ...s, plan }))} />}
-        {joined && <div className="banner pass"><strong>You&apos;re in your class.</strong> Modules 1–10, all project files and your certificate path are now yours. Each module opens as soon as you pass the test before it.</div>}
-        {welcome && <div className="banner pass"><strong>{starter ? "You're in." : "You're enrolled."}</strong> {starter ? "Modules 1 and 2 are now yours. Each module opens as soon as you pass the test before it." : "Modules 1–10, all project files and your certificate path are now yours. Each module opens as soon as you pass the test before it."} A receipt is on its way to your email.</div>}
+        {joined && <div className="banner pass"><strong>You&apos;re in your class.</strong> Modules 1–11, all project files and your certificate path are now yours. Each module opens as soon as you pass the test before it.</div>}
+        {welcome && <div className="banner pass"><strong>{starter ? "You're in." : "You're enrolled."}</strong> {starter ? "Modules 1 and 2 are now yours. Each module opens as soon as you pass the test before it." : "Modules 1–11, all project files and your certificate path are now yours. Each module opens as soon as you pass the test before it."} A receipt is on its way to your email.</div>}
         <div className="continue">
           <div>
             <div className="small">{complete ? "Finished" : started ? "Continue" : "Start here"}</div>
@@ -402,14 +439,14 @@ export default function CourseApp() {
             <div><strong>You&apos;re on Starter</strong><div className="small">Modules 0–2 are yours. Upgrade anytime for {SITE.upgradePrice} to unlock the full academy.</div></div>
             <button className="btn ghost" disabled={busy} onClick={() => enroll("full")}>{buying === "full" ? "Opening checkout…" : `Upgrade for ${SITE.upgradePrice}`}</button>
           </div>
-        ) : offer("dash")}
+        ) : tier === "full" && !isPro && !data.admin ? proOffer() : offer("dash")}
         {mine.length > 0 && (
           <div className="mine">
-            <h2>Made for you</h2>
-            <p className="small">Lessons built around your own project.</p>
+            <h2>{isPro ? "Made for you and Pro" : "Made for you"}</h2>
+            <p className="small">{isPro ? "Your Pro playbooks, business kit and starter apps, plus any lessons built around your own project." : "Lessons built around your own project."}</p>
             {mine.map((l, li) => (
               <button key={li} className="mcard" onClick={() => go(`x${li}p0`)}>
-                <div className="mtop"><span className="small">Personal lesson</span><span className="chip go">{l.pg.length} parts</span></div>
+                <div className="mtop"><span className="small">{l.pro ? "Pro" : "Personal lesson"}</span><span className="chip go">{l.pg.length} parts</span></div>
                 <h3>{l.t}</h3>
                 <p>{l.s}</p>
               </button>

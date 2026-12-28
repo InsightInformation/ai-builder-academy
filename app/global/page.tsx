@@ -19,10 +19,10 @@ export default async function Global() {
   const regional = code ? { name: REGION[code], price: REGIONAL.label } : undefined;
   return (
     <ConfidentLanding
-      h1={<>Build your own app. Even if you&apos;ve never&nbsp;coded.</>}
+      h1={<>Build a real online business with&nbsp;AI.</>}
       sub={regional
-        ? `You tell AI what to build. We show you exactly how, step by step, until your product is live and taking payments, right from ${regional.name}. Sell to customers anywhere in the world.`
-        : "You tell AI what to build. We show you exactly how, step by step, until your product is live and taking payments."}
+        ? `Websites, apps and live payments, step by step, even with no coding background. Learn the skills people pay for, right from ${regional.name}, then sell to clients or customers anywhere.`
+        : "Websites, apps and live payments, step by step, even with no coding background. Learn the skills people pay for, then use them for clients or your own product."}
       from="/global"
       go="/learn?start=1&utm_source=ads&utm_medium=global"
       regional={regional}

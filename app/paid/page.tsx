@@ -18,7 +18,7 @@ export default function Paid() {
     setSid(q.get("sid") || "");
     sb()?.auth.getSession().then(({ data }) => setSignedIn(!!data.session));
   }, []);
-  const what = plan === "starter" ? "Modules 1 and 2 are unlocked" : "The full course is unlocked";
+  const what = plan === "starter" ? "Modules 1 and 2 are unlocked" : plan === "pro" ? "Pro and the full course are unlocked" : "The full course is unlocked";
   return (
     <main className="stpage">
       <section className="st-hero">

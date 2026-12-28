@@ -29,7 +29,7 @@ export default async function Start({ searchParams }: { searchParams: Promise<{ 
           <span>AI Builder Academy</span>
         </div>
         <p className="st-kicker">You scanned it. Good instinct.</p>
-        <h1>Learn to build real apps with&nbsp;AI.</h1>
+        <h1>Build a real online business with&nbsp;AI.</h1>
         <p className="st-sub">Your first lesson is free and takes about 10 minutes. No coding experience, no account, no card.</p>
         <Link className="st-go" href={GO}>Start my free lesson</Link>
         <ul className="st-ticks">
@@ -84,7 +84,7 @@ export default async function Start({ searchParams }: { searchParams: Promise<{ 
 
       <section className="st-block st-price">
         <h2>If you love it, keep going.</h2>
-        <p>The full academy is 11 modules, 5 real projects and a certificate of completion you can share.</p>
+        <p>The full academy is 12 modules, 5 real projects and a certificate of completion you can share.</p>
         <div className="st-amount"><s>{SITE.regularPrice}</s><b>{SITE.foundingPrice}</b><span>one time, founding price for the first {SITE.foundingSeats} students</span></div>
         <p className="st-small">{SITE.refundShort}. Under 18? It works with GitHub Copilot instead. <Link href="/">See everything</Link></p>
       </section>

@@ -22,7 +22,7 @@ export default function About() {
       <p>Here is everything you can check yourself before paying anything:</p>
       <ul>
         <li><strong>Try it free.</strong> Module 0 is free, and you can start it without an account. You publish a real web page in under an hour, so you can judge the teaching before you buy.</li>
-        <li><strong>See exactly what&apos;s inside.</strong> The full curriculum, all 11 modules, is listed on the <Link href="/#curriculum">homepage</Link>.</li>
+        <li><strong>See exactly what&apos;s inside.</strong> The full curriculum, all 12 modules, is listed on the <Link href="/#curriculum">homepage</Link>.</li>
         <li><strong>Secure checkout.</strong> Payments run through Stripe. We never see or store your card number.</li>
         <li><strong>A clear refund policy.</strong> 30-day money-back guarantee, no questions asked. <Link href="/refunds">Read the policy</Link>.</li>
         <li><strong>Real support.</strong> Email {SITE.contactEmail} and a real person replies.</li>
@@ -42,7 +42,7 @@ export default function About() {
 
       <h2>What you get</h2>
       <ul>
-        <li>11 modules, from your first live page to a launched product, in short 10 to 15 minute lessons.</li>
+        <li>12 modules, from your first live page to a launched product, in short 10 to 15 minute lessons.</li>
         <li>Five hands-on projects plus a capstone built around your own idea.</li>
         <li>An AI tutor inside every lesson that answers questions about that lesson.</li>
         <li>A unit test after each module, and a certificate of completion when you pass them all at {SITE.passPct}% or higher.</li>

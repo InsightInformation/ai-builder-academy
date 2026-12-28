@@ -21,7 +21,7 @@ export default function Schools() {
 
       <h2>What students get</h2>
       <ul>
-        <li>11 modules and 44 short lessons, from a first live web page to launching a project of their own</li>
+        <li>12 modules and 50 short lessons, from a first live web page to launching a project of their own</li>
         <li>Five hands-on projects, four with downloadable starter and finished code, plus a debugging lab</li>
         <li>A knowledge check on every lesson, a graded unit test for every module, and a verifiable certificate of completion</li>
         <li>A built-in AI tutor in every lesson that explains and coaches instead of doing the work for them</li>

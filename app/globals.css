@@ -651,6 +651,7 @@ pre{background:#0f1117;border:1px solid #1f2330;border-radius:10px}
 .offer-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .offer-row .btn{min-height:50px;padding:0 24px;font-size:16px}
 .plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.plan.pro{grid-column:1/-1}
 @media(max-width:620px){.plans{grid-template-columns:minmax(0,1fr)}}
 .plan{border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
 .plan.best{background:#0c0d10;color:#fafaf8;border-color:#0c0d10}
@@ -1085,3 +1086,13 @@ body{min-height:100vh;min-height:100dvh}
 .wo-row{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 .wo-row .small{color:#9aa4b0}
 .winoffer .btn,.winoffer .btn.red{background:#4cd48a;color:#0c0d10;border-color:#4cd48a;font-weight:700}
+.plan.pro{border-color:#1f7a4d;background:linear-gradient(180deg,#f2fbf6,var(--bg))}
+.plan.pro .plan-name em{background:#1f7a4d;color:#fff}
+.prooffer{border-color:#1f7a4d}
+.prooffer h2{font-size:22px;line-height:1.25;margin:6px 0 12px}
+.offer-pro{margin-top:14px;padding-top:14px;border-top:1px solid rgba(0,0,0,.08);font-size:14px;line-height:1.45}
+.offer-pro a{font-weight:600}
+.st-path{display:grid;gap:10px;margin:14px 0 0;padding:0;list-style:none}
+.st-path li{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:start;padding:12px 14px;border:1px solid rgba(0,0,0,.08);border-radius:10px;background:#fff}
+.st-path b{font-weight:650}
+@media(max-width:520px){.st-path li{grid-template-columns:1fr;gap:2px}}

@@ -8,10 +8,10 @@ export default function Hero() {
   return (
     <section className="lp-hero">
       <div className="lp-wrap">
-        <h1>Learn to build real apps with AI.</h1>
+        <h1>Build a real online business with AI.</h1>
         <p className="lp-lede">
-          Short, guided lessons take you from zero to a live app with logins and payments. No coding background needed.
-          Your first page goes live in under an hour.
+          Websites, apps and live payments, step by step, even with no coding background.
+          Learn the skills people pay for, then use them for clients or your own product.
         </p>
         <div className="lp-ctas">
           <Link className="lp-btn lp-btn-white" href="/learn">Start the free lesson <span aria-hidden="true">→</span></Link>

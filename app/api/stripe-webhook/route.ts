@@ -1,3 +1,4 @@
+import { grantPro, revokePro } from "@/lib/pro";
 import { findUser } from "@/lib/support";
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
@@ -60,6 +61,10 @@ export async function POST(req: Request) {
       }
       const { error: ee } = await db.from("enrollments").upsert({ user_id: uid, paid: true, tier: "full", stripe_session_id: s.id });
       if (ee) return NextResponse.json({ error: "Could not save enrollment" }, { status: 500 });
+      if (s.metadata?.plan === "pro") {
+        const { error: pe } = await grantPro(db, uid);
+        if (pe) return NextResponse.json({ error: "Could not unlock Pro" }, { status: 500 });
+      }
       await recordReferral(db, s);
       // Guest buyers have never signed in: email them a one-click way into the course they just bought.
       try { await emailWelcome(db, email, s.customer_details?.name ?? ""); } catch (e) { console.error("welcome email not sent:", (e as Error).message); }
@@ -75,6 +80,11 @@ export async function POST(req: Request) {
         const { data: cur } = await db.from("enrollments").select("paid").eq("user_id", uid).maybeSingle();
         if (cur?.paid) return NextResponse.json({ received: true });
         ({ error } = await db.from("enrollments").upsert({ user_id: uid, paid: false, tier: "starter", stripe_session_id: s.id }));
+      } else if (plan === "pro") {
+        // Pro includes the full course. Keep the original enrollment's session id if they already owned it.
+        const { data: cur } = await db.from("enrollments").select("paid").eq("user_id", uid).maybeSingle();
+        ({ error } = cur?.paid ? { error: null } : await db.from("enrollments").upsert({ user_id: uid, paid: true, tier: "full", stripe_session_id: s.id }));
+        if (!error) ({ error } = await grantPro(db, uid));
       } else {
         ({ error } = await db.from("enrollments").upsert({ user_id: uid, paid: true, tier: "full", stripe_session_id: s.id }));
       }
@@ -114,7 +124,12 @@ export async function POST(req: Request) {
       if (data[0]?.id) await db.from("referrals").update({ status: "refunded" }).eq("session_id", data[0].id).eq("status", "pending");
       const plan = data[0]?.metadata?.plan ?? "full";
       // Refunding the $77 upgrade puts them back on Starter; refunding $20 or $97 removes paid access.
-      if (userId && plan === "starter") {
+      if (userId && plan === "pro") {
+        // Refunding Pro removes Pro. If they already owned the course (or Starter) before, they keep that.
+        await revokePro(db, userId);
+        const had = data[0]?.metadata?.had;
+        if (had !== "full") await db.from("enrollments").update({ paid: false, tier: had === "starter" ? "starter" : null }).eq("user_id", userId);
+      } else if (userId && plan === "starter") {
         // Only matters if they never upgraded; refunding the $20 shouldn't remove an upgrade they still own.
         await db.from("enrollments").update({ tier: null }).eq("user_id", userId).eq("paid", false);
       } else if (userId) {
@@ -167,7 +182,7 @@ async function emailWelcome(db: ReturnType<typeof admin>, email: string, name: s
   const esc = (x: string) => x.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
   const text = `Hey${first ? ` ${first}` : ""},
 
-Thank you for joining AI Builder Academy! Your full course is unlocked: all 11 modules, 5 projects, the AI tutor in every lesson, and your certificate path.
+Thank you for joining AI Builder Academy! Your full course is unlocked: all 12 modules, 5 projects, the AI tutor in every lesson, and your certificate path.
 
 Start here (one click signs you in): ${link}
 
@@ -182,7 +197,7 @@ Stuck or something not working? Just reply to this email.
 AI Builder Academy`;
   const html = `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.55;color:#111">
 <p>Hey${first ? ` ${esc(first)}` : ""},</p>
-<p>Thank you for joining AI Builder Academy! Your full course is unlocked: all 11 modules, 5 projects, the AI tutor in every lesson, and your certificate path.</p>
+<p>Thank you for joining AI Builder Academy! Your full course is unlocked: all 12 modules, 5 projects, the AI tutor in every lesson, and your certificate path.</p>
 <p><a href="${esc(link)}" style="display:inline-block;background:#1f8a5b;color:#fff;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:bold">Start my course</a></p>
 <p style="color:#555;font-size:13px">That button works once and expires in about an hour. Any time after that, sign in at <a href="${site}/login">${site.replace("https://", "")}/login</a> with this email address (${esc(email)}) and we'll email you a fresh link.</p>
 <p><b>Tip:</b> start with Module 0. In about an hour you'll have your first page live on the internet.</p>

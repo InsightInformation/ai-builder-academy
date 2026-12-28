@@ -14,8 +14,8 @@ export const metadata: Metadata = {
 export default function Startup() {
   return (
     <ConfidentLanding
-      h1={<>Build your own app. Even if you&apos;ve never&nbsp;coded.</>}
-      sub="You tell AI what to build. We show you exactly how, step by step, until your product is live and taking payments."
+      h1={<>Build a real online business with&nbsp;AI.</>}
+      sub="Websites, apps and live payments, step by step, even with no coding background. Learn the skills people pay for, then use them for clients or your own product."
       from="/startup"
       go="/learn?start=1&utm_source=ads&utm_medium=startup"
     />

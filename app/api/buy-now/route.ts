@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
 import { lineItem } from "@/lib/sale";
+import { proLineItem } from "@/lib/pro";
 import { regionOf, regionalLineItem } from "@/lib/region";
 
 export const dynamic = "force-dynamic";
@@ -12,7 +13,8 @@ export async function GET(req: Request) {
   const price = process.env.STRIPE_PRICE_ID?.trim();
   const site = process.env.NEXT_PUBLIC_SITE_URL || new URL(req.url).origin;
   const from = new URL(req.url).searchParams.get("from") || "";
-  const region = new URL(req.url).searchParams.get("r") === "1" ? regionOf(req.headers.get("x-vercel-ip-country")) : null;
+  const pro = new URL(req.url).searchParams.get("plan") === "pro";
+  const region = !pro && new URL(req.url).searchParams.get("r") === "1" ? regionOf(req.headers.get("x-vercel-ip-country")) : null;
   const back = /^\/[a-z0-9-]{1,20}$/.test(from) ? from : "/free";
   // Which link the buyer came from (page path or an email tag like "email-perk"), so each sale can be traced.
   const src = /^[a-z0-9/-]{1,40}$/.test(from) ? from : "none";
@@ -22,9 +24,9 @@ export async function GET(req: Request) {
     const base = {
       mode: "payment" as const,
       allow_promotion_codes: true,
-      line_items: [region ? regionalLineItem() : lineItem("full", price)],
-      metadata: { plan: "full", guest: "1", from: src, ...(region ? { region } : {}) },
-      success_url: `${site}/paid?plan=full&sid={CHECKOUT_SESSION_ID}`,
+      line_items: [pro ? proLineItem("free") : region ? regionalLineItem() : lineItem("full", price)],
+      metadata: { plan: pro ? "pro" : "full", guest: "1", from: src, ...(region ? { region } : {}) },
+      success_url: `${site}/paid?plan=${pro ? "pro" : "full"}&sid={CHECKOUT_SESSION_ID}`,
       cancel_url: `${site}${back}`,
     };
     // Abandoned guest checkouts expire after 3 hours and keep a recovery link, so the daily cron can send one reminder.

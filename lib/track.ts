@@ -3,7 +3,7 @@ type W = Window & { fbq?: (...a: unknown[]) => void; gtag?: (...a: unknown[]) =>
 // Public IDs (they appear in the page source anyway); env vars override them.
 const LABEL = process.env.NEXT_PUBLIC_GOOGLE_ADS_PURCHASE_LABEL || "AW-18633734244/h-lrCMyY_8sdEOTwoLVF";
 const SIGNUP_LABEL = process.env.NEXT_PUBLIC_GOOGLE_ADS_SIGNUP_LABEL || "AW-18633734244/X6nYCJiAjc0dEOTwoLVF";
-const VALUE: Record<string, number> = { starter: 20, upgrade: 77, full: 97 };
+const VALUE: Record<string, number> = { starter: 20, upgrade: 77, full: 97, pro: 197 };
 
 export function trackSignup() {
   const w = window as W;
