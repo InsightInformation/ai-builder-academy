@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "AI Builder Academy — Turn your idea into real software";
+export const alt = "AI Builder Academy — Build your business online with AI";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -13,7 +13,7 @@ export default function OG() {
           <div style={{ fontSize: 34, fontWeight: 700 }}>AI Builder Academy</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 76, fontWeight: 800, lineHeight: 1.05, maxWidth: 900 }}>Turn your idea into real software, starting from zero.</div>
+          <div style={{ fontSize: 76, fontWeight: 800, lineHeight: 1.05, maxWidth: 900 }}>Build your business online with AI, starting from zero.</div>
           <div style={{ fontSize: 30, color: "#55565c", marginTop: 24 }}>12 modules · 5 live projects · Verifiable certificate</div>
         </div>
       </div>

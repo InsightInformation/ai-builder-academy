@@ -1,5 +1,5 @@
 import type { Module } from "./types";
-import { note } from "./h";
+import { exercise, note } from "./h";
 import m00 from "./lessons/m00";
 import m01 from "./lessons/m01";
 import m02 from "./lessons/m02";
@@ -33,9 +33,44 @@ const BIZ: [string, string][] = [
   ["Turn what you can build into a business: clients, offers, pricing, payments and repeat work.", "Everything so far gave you the skills. This module shows you how to build a business with them."],
 ];
 
+const TITLES = [
+  "Start here: your business online in 60 minutes",
+  "How online businesses run",
+  "Set up your business toolkit",
+  "Plan it like a founder",
+  "Project 1: your first product, live",
+  "Customer accounts and data",
+  "Fix problems fast",
+  "Take payments and go live",
+  "AI features and automations",
+  "Protect your customers and your business",
+  "Launch your product",
+  "Build your business",
+];
+
+// Every module ends by applying what was just learned to the student's own business.
+const USE: string[][] = [
+  ["Write one sentence: what business would you love to build, and who is it for?", "Note whether you'd start it as a side hustle or your main work.", "Keep the page you published today: it's the first piece of your business online."],
+  ["List the parts your business would need: pages, accounts, data, payments.", "Mark which ones you could launch with first and which can wait."],
+  ["Create a folder for your business and put this module's setup in it.", "Write down the monthly cost of each tool so you know your running costs."],
+  ["Write a one-page spec for the first version of your business idea.", "Cut it down until you could build it in a weekend."],
+  ["Share your live project link with three people and ask what they'd use it for.", "Write down one thing a customer would pay for."],
+  ["Decide what your customers would need an account for, and what you'd save about them.", "Write a one-line privacy promise you'd show on your sign-up page."],
+  ["Write the steps you'd follow if a paying customer reported a bug.", "Decide how fast you'd reply, and put it in your notes."],
+  ["Decide how your business would charge: deposit, one-time price or subscription.", "Create a test product in Stripe with that price."],
+  ["List three tasks in your business, or a client's, that AI could do automatically.", "Pick the one that saves the most time and note what it would cost to run."],
+  ["Run this module's checklist on your own project before any customer sees it.", "Write down what you'd tell a customer if something went wrong."],
+  ["Set a launch date for your product and tell one person.", "Write the launch post you'll share."],
+  ["Send your first five outreach messages or launch posts this week.", "Book a weekly business hour on your calendar."],
+];
+
 const M: Module[] = BASE.map((m, i) => {
   const [s, why] = BIZ[i] ?? [m.s, ""];
   if (!why) return m;
+  const t = TITLES[i] ?? m.t;
+  const use = USE[i] ? exercise("use it in your business", USE[i], "10 minutes") : "";
+  const ch = m.ch.map((c, ci) => ci !== m.ch.length - 1 ? c : { ...c, pg: c.pg.map((pg, pi) => pi !== c.pg.length - 1 ? pg : { ...pg, b: pg.b + use }) });
+  m = { ...m, t, ch };
   const [c0, ...rest] = m.ch;
   const [p0, ...pages] = c0.pg;
   const cut = p0.b.indexOf("</p>") + 4; // after the lead paragraph

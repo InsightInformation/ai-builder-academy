@@ -40,8 +40,8 @@ export default function ConfidentLanding({ h1, sub, from, go, regional }: { h1: 
       </section>
 
       <section className="st-block">
-        <h2>An investment in yourself.</h2>
-        <p>Learn the skills that create real earning opportunities: websites, apps and businesses people pay for. {price} once{sale ? `, until ${SALE.endsLabel}` : ""} for a skill you&apos;ll use for years. We teach you how to build it. What you build is your opportunity: client work, your own product, or both. The new business module walks you through packaging an offer, finding clients, pricing, taking deposits and repeat work.</p>
+        <h2>An investment in your business.</h2>
+        <p>Learn the skills that create real earning opportunities: websites, apps and businesses people pay for. {price} once{sale ? `, until ${SALE.endsLabel}` : ""} for a skill you&apos;ll use for years. We teach you how to build it and what it takes to run it. What you build is your opportunity: a side hustle, your main work, or the business you&apos;ve always wanted. The new business module walks you through packaging an offer, finding clients, pricing, taking deposits and repeat work.</p>
         <ul className="st-ticks"><li>12 modules, 5 real projects</li><li>An AI tutor on every lesson</li><li>A lesson built around your idea</li></ul>
       </section>
 

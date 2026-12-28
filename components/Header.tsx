@@ -21,7 +21,7 @@ export default function Header({ pct, guest }: { pct?: number; guest?: boolean }
           <LogoMark size={34} />
           <span>
             AI Builder Academy
-            <small style={{ display: "block", font: "500 12px Geist,sans-serif", color: "var(--mute)" }}>Turn your idea into real software</small>
+            <small style={{ display: "block", font: "500 12px Geist,sans-serif", color: "var(--mute)" }}>Build your business online with AI</small>
           </span>
         </Link>
         <nav>

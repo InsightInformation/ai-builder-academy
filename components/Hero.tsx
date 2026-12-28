@@ -11,7 +11,7 @@ export default function Hero() {
         <h1>Build a real online business with AI.</h1>
         <p className="lp-lede">
           Websites, apps and live payments, step by step, even with no coding background.
-          Learn the skills people pay for, then use them for clients or your own product.
+          AI makes it possible to build a business faster than ever. Start it as a side hustle or build it into your main work. This course is your step-by-step walkthrough.
         </p>
         <div className="lp-ctas">
           <Link className="lp-btn lp-btn-white" href="/learn">Start the free lesson <span aria-hidden="true">→</span></Link>
