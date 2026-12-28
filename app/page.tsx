@@ -13,9 +13,9 @@ import M from "@/lib/content";
 import { SITE } from "@/lib/config";
 
 const STATS = [
-  ["44", "Short lessons, each with clear step-by-step instructions"],
+  ["50", "Short lessons, each with clear step-by-step instructions"],
   ["5", "Live projects you build and publish"],
-  ["11", "Unit tests, 80% to advance"],
+  ["12", "Unit tests, 80% to advance"],
   ["6", "Weeks to finish at about 5 hours a week, self-paced"],
 ];
 
@@ -235,7 +235,7 @@ export default function Home() {
           <div>
             <div className="lp-eyebrow dark">&gt; CERTIFICATE</div>
             <h2 className="lp-h2">Finish with proof<br /><span className="lp-mute">anyone can verify.</span></h2>
-            <p className="lp-body">Pass all eleven unit tests and the academy issues your certificate with a unique ID. Add it to LinkedIn or share the verification link.</p>
+            <p className="lp-body">Pass all twelve unit tests and the academy issues your certificate with a unique ID. Add it to LinkedIn or share the verification link.</p>
           </div>
           <div>
             <Certificate name="Jordan Rivera" id="AIB-0000000000" />

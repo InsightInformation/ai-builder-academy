@@ -20,11 +20,11 @@ export const metadata: Metadata = {
   other: { "facebook-domain-verification": "02tbwmxiomy98h6kwouvhw4ghychvb", "msvalidate.01": "ECB709E479D14A11B8FB05588AE99CC7" },
 };
 
-export const viewport = { themeColor: "#fafaf8", colorScheme: "light" as const };
+export const viewport = { themeColor: "#0e0f12", colorScheme: "dark" as const };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="light">
+    <html lang="en" data-theme="dark">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link

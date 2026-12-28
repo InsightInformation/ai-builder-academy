@@ -29,7 +29,8 @@ export default function ConfidentLanding({ h1, sub, from, go, regional }: { h1: 
       <Showcase />
 
       <section className="st-block">
-        <h2>Your path from idea to business.</h2>
+        <h2>An opportunity unlike anything before.</h2>
+        <p>AI has changed who gets to build a business. What used to take a team and months now takes one person who knows how to use AI. We teach you how, from idea to customers:</p>
         <ul className="st-path">
           <li><b>Idea</b><span>Pick something people will pay for, and test it before you build.</span></li>
           <li><b>Build</b><span>Websites and apps with logins and a database. You describe it, AI writes the code, the lessons show you how to check it.</span></li>
