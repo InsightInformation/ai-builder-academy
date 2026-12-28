@@ -16,7 +16,7 @@ export const SITE = {
   retakeMinutes: 5, // wait after a failed unit test
   refundDays: 30,
   refundMaxPct: 101, // no progress limit: 30-day money-back guarantee, no questions asked (from Dec 19, 2026)
-  refundShort: "30-day money-back guarantee, no questions asked",
+  refundShort: "Learn it or your money back: 30-day guarantee, no questions asked",
   legalName: "AI Builder Academy", // trade name; no LLC yet
   state: "Florida", // governing law
   updated: "December 19, 2026",

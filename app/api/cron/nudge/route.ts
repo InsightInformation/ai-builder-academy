@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { admin, isAdmin, M } from "@/lib/server";
-import { deadlineMail, freeSequence, guestCartMail, render, starterSequence } from "@/lib/emails";
+import { deadlineMail, freeSequence, guestCartMail, proOfferMail, render, starterSequence } from "@/lib/emails";
+import { PRO_KEYS, dollars, proUpgradeCents } from "@/lib/pro";
 import { SITE } from "@/lib/config";
 import { unsubSig } from "@/lib/unsub";
 import { buyPath } from "@/lib/buy";
@@ -32,6 +33,8 @@ export async function GET(req: Request) {
   const certified = new Set((certs ?? []).map((c) => c.user_id));
   const { data: enr } = await db.from("enrollments").select("user_id,paid,tier,created_at");
   const enrolled = new Map((enr ?? []).map((e) => [e.user_id, e]));
+  const { data: proRows } = await db.from("custom_lessons").select("user_id").eq("lesson", PRO_KEYS[0]);
+  const pros = new Set((proRows ?? []).map((r) => r.user_id));
   const byUser = new Map((progress ?? []).map((p) => [p.user_id, p]));
   const totalPages = M.reduce((n, m) => n + m.ch.reduce((k, c) => k + c.pg.length, 0), 0);
 
@@ -135,6 +138,20 @@ export async function GET(req: Request) {
       if (!error) {
         sent++;
         await db.auth.admin.updateUserById(u.id, { user_metadata: { ...u.user_metadata, [`sale_${deadline}`]: true } });
+      }
+      continue;
+    }
+    // Pro upgrade offer: once, to full-course students without Pro.
+    if (tier === "full" && !pros.has(u.id) && !u.user_metadata?.pro_offer) {
+      const mail = proOfferMail(firstName, dollars(proUpgradeCents("full")));
+      const { text, html } = render(mail, SITE_URL, unsubUrl);
+      const { error } = await resend.emails.send({
+        from: `${SITE.name} <noreply@aibuilderacademy.app>`, replyTo: SITE.contactEmail, to: u.email, subject: mail.subject, text, html,
+        headers: { "List-Unsubscribe": `<${unsubUrl}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" },
+      });
+      if (!error) {
+        sent++;
+        await db.auth.admin.updateUserById(u.id, { user_metadata: { ...u.user_metadata, pro_offer: true } });
       }
       continue;
     }

@@ -137,9 +137,10 @@ export function deadlineMail(kind: "d28" | "d31", first: string): Mail {
         lines: [
           hi(first),
           "Quick heads up: the New Year price ends Dec 31 at midnight Eastern. The full course is $47 until then, and $97 after.",
-          "That's all 12 modules, 5 real projects you build and put online, an AI tutor in every lesson, and a certificate anyone can verify.",
-          "New: it also includes a personalized lesson built around your own project. Tell us what you want to build and we'll make it for you.",
-          "30-day money-back guarantee, no questions asked.",
+          "It's a step-by-step walkthrough for building a business with AI: websites, apps, live payments, and the new business module on finding clients, pricing, proposals and repeat work.",
+          "Think of it as an investment in a skill you'll use for years: 12 modules, 5 real projects, an AI tutor in every lesson, and a personalized lesson built around your own idea.",
+          "Want the business toolkit too? Pro ($197) adds 3 business playbooks, proposal, contract and invoice templates, and 3 starter apps.",
+          `${SITE.refundShort}.`,
         ],
         cta: { label: "Get the full course for $47", path: "/learn?enroll=1" },
       }
@@ -148,8 +149,8 @@ export function deadlineMail(kind: "d28" | "d31", first: string): Mail {
         lines: [
           hi(first),
           "Today's the last day to get AI Builder Academy for $47. At midnight Eastern it goes back to $97.",
-          "Your $47 includes a personalized lesson built around your own project. Just tell us what you want to build.",
-          "If you've been thinking about it, this is the lowest it will be. And if it's not for you, you get your money back within 30 days, no questions asked.",
+          "Your $47 gets you the full step-by-step walkthrough for building a business with AI: websites, apps, live payments, finding clients and pricing, plus a personalized lesson built around your own idea.",
+          "If you've been thinking about it, this is the lowest it will be. And the guarantee is simple: learn it or get your money back within 30 days, no questions asked.",
         ],
         cta: { label: "Get it for $47 before midnight", path: "/learn?enroll=1" },
       };
@@ -166,5 +167,21 @@ export function guestCartMail(): Mail {
       "If something went wrong at checkout, just reply to this email and we'll sort it out.",
     ],
     cta: { label: "Finish checkout", path: "/api/buy-now?from=email-cart" },
+  };
+}
+
+// Pro upgrade offer, once, to full-course students who don't have Pro yet.
+export function proOfferMail(first: string, upgrade: string): Mail {
+  return {
+    subject: "New: AI Builder Academy Pro",
+    lines: [
+      hi(first),
+      "You already have the full course, so you've got the skills to build websites, apps and live payments. Two things are new.",
+      "First, Module 11, \"Build your business\", is now in your course at no extra cost: choosing a business model, packaging an offer, finding your first clients, pricing, deposits and repeat work.",
+      `Second, there's Pro. It adds 3 business playbooks (client work, your own app, digital products), a business kit with proposal, contract and invoice templates, a pricing worksheet and outreach scripts, 3 starter apps to customize (rolling out by Jan 9), and a Pro lesson built around your own business idea.`,
+      `Because you own the course, you only pay the difference: ${upgrade}. ${SITE.refundShort}.`,
+      "We teach skills and give you templates. Results depend on your effort and your market; we don't promise earnings.",
+    ],
+    cta: { label: `Upgrade to Pro for ${upgrade}`, path: "/learn" },
   };
 }
