@@ -179,7 +179,7 @@ export default function Home() {
       <section className="lp-section">
         <div className="lp-wrap">
           <div className="lp-eyebrow dark">&gt; WHAT THIS SKILL OPENS UP</div>
-          <h2 className="lp-h2">One skill.<br /><span className="lp-mute">Many ways to get paid.</span></h2>
+          <h2 className="lp-h2">One skill.<br /><span className="lp-mute">Many real earning opportunities.</span></h2>
           <div className="lp-ways">
             {WAYS.map(([t, d, m]) => (
               <div key={t}><span className="lp-mono">{m}</span><h3>{t}</h3><p>{d}</p></div>
