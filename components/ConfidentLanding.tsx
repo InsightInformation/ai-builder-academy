@@ -17,11 +17,11 @@ export default function ConfidentLanding({ h1, sub, from, go, regional }: { h1: 
   return (
     <main className="stpage">
       <section className="st-hero fr-hero">
-        <div className="st-top"><LogoMark size={30} /><span>AI Builder Academy</span></div>
+        <div className="st-top"><LogoMark size={30} /><span>AI Business Builder</span></div>
         <h1>{h1}</h1>
         <p className="st-sub">{sub}</p>
         <OfferCard from={from} regional={regional} />
-        <p className="offer-or">Or start the first lesson free:</p>
+        <p className="offer-or">Not sure what to build? <a href="/idea">Find your AI business free</a>, or start the first lesson free:</p>
         <EmailStart go={go} />
         <ul className="st-ticks"><li>Build your first app in 5 minutes</li><li>No coding experience needed</li><li>30-day money-back guarantee</li></ul>
       </section>

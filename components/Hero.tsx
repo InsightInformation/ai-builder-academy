@@ -14,12 +14,12 @@ export default function Hero() {
           we teach you how to use AI to build businesses, step by step, even with no coding background. Start it as a side hustle or build it into your main work.
         </p>
         <div className="lp-ctas">
-          <Link className="lp-btn lp-btn-white" href="/learn">Start the free lesson <span aria-hidden="true">→</span></Link>
-          <Link className="lp-btn lp-btn-glass" href="/learn?enroll=starter">Start for {SITE.starterPrice}</Link>
+          <Link className="lp-btn lp-btn-white" href="/idea">Find your AI business, free <span aria-hidden="true">→</span></Link>
+          <Link className="lp-btn lp-btn-glass" href="/learn">Start the free lesson</Link>
         </div>
         <ul className="lp-trust">
           <li>Free lesson, no card, no account needed to start</li>
-          <li>{SITE.starterPrice} unlocks Modules 1–2; full course {SITE.foundingPrice}</li>
+          <li>AI Business Builder: {SITE.foundingPrice} once, lifetime access</li>
           <li>{SITE.refundShort}</li>
         </ul>
         <figure className="lp-hero-shot">

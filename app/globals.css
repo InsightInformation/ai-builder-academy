@@ -1102,3 +1102,31 @@ body{min-height:100vh;min-height:100dvh}
 :root[data-theme=dark] img{color-scheme:light}
 :root[data-theme=dark] .continue{color:#f2f3f5;border:1px solid var(--line)}
 :root[data-theme=dark] .continue .small{color:#a1abb6}
+/* Find your AI business (/idea) */
+.if-hero{padding-top:28px}
+.if-hero h1{font:650 clamp(34px,7vw,52px)/1.05 Geist,system-ui,sans-serif;letter-spacing:-.03em;margin:22px 0 14px}
+.if-top{display:flex;align-items:center;gap:10px;font-weight:600}
+.if-form{display:grid;gap:16px;margin-top:8px}
+.if-form label{display:grid;gap:7px;font-weight:600;font-size:15px}
+.if-form textarea,.if-form select{font:inherit;font-weight:400;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid var(--line2);background:var(--soft);color:var(--ink);resize:vertical}
+.if-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.if-row{grid-template-columns:1fr}}
+.if-err{color:#ff8a8a;margin:0}
+.if-fine{font-size:13px;color:var(--st-mute);margin:4px 0 0;text-align:center}
+.if-results{margin-top:40px}
+.if-results h2{font:650 30px/1.15 Geist,system-ui,sans-serif;margin:0 0 16px}
+.if-ideas{display:grid;gap:14px}
+.if-idea{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--soft)}
+.if-n{font:500 12px "Geist Mono",monospace;color:var(--st-mute)}
+.if-idea h3{font:650 22px/1.2 Geist,system-ui,sans-serif;margin:6px 0 8px}
+.if-idea dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0;font-size:14px}
+.if-idea dt{color:var(--st-mute)}
+.if-idea dd{margin:0}
+.if-idea h4{margin:12px 0 6px;font-size:14px}
+.if-idea ol{margin:0;padding-left:20px;font-size:15px;line-height:1.5}
+.if-mod{font-size:13px;color:var(--st-mute);margin:10px 0 0}
+.if-plan{margin-top:26px}
+.if-plan h3,.if-cta h3{font:650 22px/1.2 Geist,system-ui,sans-serif;margin:0 0 8px}
+.if-cta{margin-top:30px;padding:22px;border-radius:18px;border:1px solid #2f9e66;background:linear-gradient(180deg,#10241a,var(--bg));display:grid;gap:12px}
+.if-cta p{margin:0;line-height:1.5}
+.if-free{text-align:center;color:var(--st-ink);font-weight:600}

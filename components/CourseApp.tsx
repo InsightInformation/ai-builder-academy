@@ -315,7 +315,7 @@ export default function CourseApp() {
     <div className={`winoffer at-${where}`}>
       <div className="wo-kicker">{where === "win" ? "You just built your first app" : "That's Module 0 done"}</div>
       <h2>{where === "win" ? "Now build the real thing." : "Keep the momentum going."}</h2>
-      <p>The full course takes you from this first win to your own live app with logins, a database, real payments and AI features, step by step.</p>
+      <p>AI Business Builder takes you from this first win to your own online business: a live app with logins, a database, real payments and AI features, step by step.</p>
       <ul className="wo-list">
         <li>All 12 modules and 5 real projects</li>
         <li>An AI tutor on every lesson, plus a lesson built around your idea</li>
