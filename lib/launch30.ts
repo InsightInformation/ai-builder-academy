@@ -1,0 +1,36 @@
+// The 30-Day Business Launch: the course as a daily path from idea to first customers.
+// About an hour a day. Each day points at the module that teaches it (m = module index).
+export type LaunchDay = { d: number; t: string; task: string; m: number | null; href?: string };
+
+export const LAUNCH_30: LaunchDay[] = [
+  { d: 1, t: "Your first page live", task: "Finish Module 0 and publish your first real web page.", m: 0 },
+  { d: 2, t: "Pick your business", task: "Use the free idea finder, choose one idea, and write one sentence: what you'll sell and who it's for.", m: null, href: "/idea" },
+  { d: 3, t: "How online businesses run", task: "Module 1: learn the parts of every website and app so you can plan and price what you build.", m: 1 },
+  { d: 4, t: "Set up your toolkit", task: "Module 2: install and set up the tools you'll build your business on.", m: 2 },
+  { d: 5, t: "Toolkit done", task: "Finish Module 2 and its test. Write down the monthly cost of each tool.", m: 2 },
+  { d: 6, t: "Plan like a founder", task: "Module 3: write the one-page spec for your business idea.", m: 3 },
+  { d: 7, t: "Cut it to version 1", task: "Trim your spec until you could build it in a weekend. Pass the Module 3 test.", m: 3 },
+  { d: 8, t: "Build your first product", task: "Module 4: start building from your spec.", m: 4 },
+  { d: 9, t: "Keep building", task: "Module 4: finish the core screens and check them yourself.", m: 4 },
+  { d: 10, t: "First product live", task: "Put it online with its own link and share it with three people.", m: 4 },
+  { d: 11, t: "Customer accounts", task: "Module 5: add sign-up and log-in.", m: 5 },
+  { d: 12, t: "Save customer data", task: "Module 5: add the database your business needs.", m: 5 },
+  { d: 13, t: "Accounts done", task: "Finish Module 5 and its test. Write your one-line privacy promise.", m: 5 },
+  { d: 14, t: "Fix problems fast", task: "Module 6: learn the fix routine you'll use when a customer reports a bug.", m: 6 },
+  { d: 15, t: "Take payments", task: "Module 7: set up Stripe and decide how you'll charge.", m: 7 },
+  { d: 16, t: "Checkout works", task: "Module 7: build checkout and test a payment end to end.", m: 7 },
+  { d: 17, t: "Go live", task: "Finish Module 7: switch to live mode safely.", m: 7 },
+  { d: 18, t: "Add an AI feature", task: "Module 8: add one AI feature that saves your customers time.", m: 8 },
+  { d: 19, t: "Automate the busy work", task: "Finish Module 8 and its test.", m: 8 },
+  { d: 20, t: "Protect your customers", task: "Module 9: run the security and quality checks.", m: 9 },
+  { d: 21, t: "Ready for customers", task: "Finish Module 9. Fix anything the checklist found.", m: 9 },
+  { d: 22, t: "Package your offer", task: "Module 11: turn what you built into one clear offer with a price.", m: 11 },
+  { d: 23, t: "Prepare your launch", task: "Module 10: set your launch date and write your launch post.", m: 10 },
+  { d: 24, t: "Launch page ready", task: "Module 10: finish your landing page and pricing.", m: 10 },
+  { d: 25, t: "Find your first customers", task: "Module 11: list 20 prospects and send your first 5 messages.", m: 11 },
+  { d: 26, t: "Price, propose, take deposits", task: "Module 11: write your proposal and create your payment link.", m: 11 },
+  { d: 27, t: "Launch day", task: "Publish your launch post and share it where your customers are.", m: 10 },
+  { d: 28, t: "Follow up", task: "Send 10 more messages and follow up on last week's.", m: 11 },
+  { d: 29, t: "Run it like a business", task: "Module 11: set up records, agreements and your weekly business hour.", m: 11 },
+  { d: 30, t: "Review and keep going", task: "Pass the Module 11 test. Write what worked and your plan for the next 30 days.", m: 11 },
+];

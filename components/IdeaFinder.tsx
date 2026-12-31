@@ -92,7 +92,7 @@ export default function IdeaFinder() {
 
           <div className="if-cta">
             <h3>Now build it, step by step.</h3>
-            <p>AI Business Builder walks you through every step of this plan: your website or app, accounts, live payments, launch, and finding your first customers. No coding background needed.</p>
+            <p>The 30-Day Business Launch walks you through every step of this plan: your website or app, accounts, live payments, launch, and finding your first customers. No coding background needed.</p>
             <a className="st-go" href="/api/buy-now?from=/idea" onClick={() => { try { trackCheckout("full"); } catch {} }}>Get the full walkthrough for {price}</a>
             <a className="if-free" href="/learn?start=1&utm_source=idea">Or start the first lesson free</a>
             <p className="if-fine">{SITE.refundShort}. Ideas are suggestions to explore, not a promise of results. Results depend on your effort and your market.</p>

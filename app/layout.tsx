@@ -9,7 +9,7 @@ import { Analytics } from "@vercel/analytics/next";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.aibuilderacademy.app";
 const DESC =
-  "A step-by-step course on building your business online with AI: websites, apps, live payments, and finding your first customers. Start it as a side hustle or build it into your main work.";
+  "The 30-Day Business Launch: a step-by-step daily plan to launch your online business with AI. Websites, apps, live payments and your first customers, even with no coding background.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),

@@ -1130,3 +1130,22 @@ body{min-height:100vh;min-height:100dvh}
 .if-cta{margin-top:30px;padding:22px;border-radius:18px;border:1px solid #2f9e66;background:linear-gradient(180deg,#10241a,var(--bg));display:grid;gap:12px}
 .if-cta p{margin:0;line-height:1.5}
 .if-free{text-align:center;color:var(--st-ink);font-weight:600}
+/* 30-Day Business Launch */
+.l30{border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:18px 0;background:var(--soft)}
+.l30-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.l30-head h2{font:650 clamp(20px,2.6vw,24px)/1.2 Geist,system-ui,sans-serif;margin:4px 0 0}
+.l30-count{font:500 14px "Geist Mono",monospace;color:var(--mute)}
+.l30-count b{font-size:26px;color:var(--ink)}
+.l30-bar{height:6px;border-radius:6px;background:var(--line);margin:12px 0;overflow:hidden}
+.l30-bar i{display:block;height:100%;background:linear-gradient(90deg,#9db4ff,#bff0dc)}
+.l30-today{margin:0 0 12px;line-height:1.5}
+.l30-list{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.l30-list li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:10px;border:1px solid var(--line)}
+.l30-list li.is-today{border-color:#9db4ff}
+.l30-list li.is-done .l30-t{text-decoration:line-through;color:var(--mute)}
+.l30-list label{display:flex;align-items:center;gap:10px;cursor:pointer;flex:1;min-width:0}
+.l30-d{font:500 12px "Geist Mono",monospace;color:var(--mute);min-width:48px}
+.l30-go{font:inherit;font-size:13px;font-weight:600;padding:5px 10px;border-radius:8px;border:1px solid var(--line2);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;white-space:nowrap}
+.l30-lock{font-size:12px;color:var(--mute);white-space:nowrap}
+.l30-all{margin-top:10px;background:none;border:0;color:var(--ink);font-weight:600;cursor:pointer;padding:0;text-decoration:underline}
+.l30-fine{margin:8px 0 0}

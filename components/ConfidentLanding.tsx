@@ -30,13 +30,12 @@ export default function ConfidentLanding({ h1, sub, from, go, regional }: { h1: 
 
       <section className="st-block">
         <h2>An opportunity unlike anything before.</h2>
-        <p>AI has changed who gets to build a business. What used to take a team and months now takes one person who knows how to use AI. We teach you how, from idea to customers:</p>
+        <p>AI has changed who gets to build a business. What used to take a team and months now takes one person who knows how to use AI. The 30-Day Business Launch walks you through it, about an hour a day:</p>
         <ul className="st-path">
-          <li><b>Idea</b><span>Pick something people will pay for, and test it before you build.</span></li>
-          <li><b>Build</b><span>Websites and apps with logins and a database. You describe it, AI writes the code, the lessons show you how to check it.</span></li>
-          <li><b>Payments</b><span>Take real payments with Stripe: deposits, one-time sales and subscriptions.</span></li>
-          <li><b>Launch</b><span>Put it online on your own domain, secure and ready for customers.</span></li>
-          <li><b>Customers</b><span>Package an offer, find your first clients or users, price it, and run it like a business.</span></li>
+          <li><b>Week 1</b><span>Pick your business, set up your tools, and plan it like a founder. Your first page goes live on Day 1.</span></li>
+          <li><b>Week 2</b><span>Build your product and put it online, with customer accounts and a database.</span></li>
+          <li><b>Week 3</b><span>Take real payments with Stripe, add AI features, and run the checks that protect your customers.</span></li>
+          <li><b>Week 4</b><span>Package your offer, launch, find your first customers, and set up your business basics.</span></li>
         </ul>
       </section>
 

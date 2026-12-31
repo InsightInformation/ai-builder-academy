@@ -8,10 +8,10 @@ export default function Hero() {
   return (
     <section className="lp-hero">
       <div className="lp-wrap">
-        <h1>Build a real online business with AI.</h1>
+        <h1>Launch your online business with AI in 30&nbsp;days.</h1>
         <p className="lp-lede">
-          Once you understand how to use AI, the potential is limitless. This opportunity is unlike anything before:
-          we teach you how to use AI to build businesses, step by step, even with no coding background. Start it as a side hustle or build it into your main work.
+          The 30-Day Business Launch: a step-by-step daily plan from your idea to your first customers, even with no coding background.
+          Once you understand how to use AI, the potential is limitless. Start it as a side hustle or build it into your main work.
         </p>
         <div className="lp-ctas">
           <Link className="lp-btn lp-btn-white" href="/idea">Find your AI business, free <span aria-hidden="true">→</span></Link>

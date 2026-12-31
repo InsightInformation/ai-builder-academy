@@ -10,6 +10,7 @@ import { api, sb } from "@/lib/client";
 import type { PublicModule } from "@/lib/types";
 import { SITE } from "@/lib/config";
 import StudyPlan, { type Plan as StudyPlanT } from "@/components/StudyPlan";
+import Launch30 from "@/components/Launch30";
 import ReviewCard from "@/components/ReviewCard";
 import InviteCard from "@/components/InviteCard";
 import { storedRef } from "@/components/RefCapture";
@@ -25,7 +26,7 @@ const GUEST_KEY = "aiba_guest_prog";
 const readGuest = (): Progress | null => { try { const x = localStorage.getItem(GUEST_KEY); return x ? JSON.parse(x) : null; } catch { return null; } };
 
 type Results = Record<number, { best: number; passed: boolean }>;
-type Progress = { done: Record<string, true>; ans: Record<string, number>; cur: string; seen?: Record<string, true>; plan?: StudyPlanT; view?: "guided" | "full" };
+type Progress = { done: Record<string, true>; ans: Record<string, number>; cur: string; seen?: Record<string, true>; plan?: StudyPlanT; view?: "guided" | "full"; l30?: Record<string, true> };
 type Tier = "free" | "starter" | "full";
 type Plan = "starter" | "full" | "pro";
 type CourseRes = { course: PublicModule[]; enrolled: boolean; tier: Tier; admin: boolean; results: Results; certificate: { id: string } | null };
@@ -398,7 +399,7 @@ export default function CourseApp() {
     main = (
       <div className="dash">
         <h1 style={{ fontSize: "clamp(28px,4vw,42px)" }}>{started ? `Welcome back${firstName ? `, ${firstName}` : ""}.` : `Welcome${firstName ? `, ${firstName}` : ""}. Let's build.`}</h1>
-        <p style={{ color: "var(--mute)", marginTop: 0 }}>{complete ? "You've completed every module. Your certificate is ready." : started ? "Pick up right where you left off." : "Start with Module 0 and you'll publish a real web page in under an hour."}</p>
+        <p style={{ color: "var(--mute)", marginTop: 0 }}>{complete ? "You've completed every module. Your certificate is ready." : started ? "Pick up right where you left off." : "Your 30-Day Business Launch starts today: Day 1 puts your first page online in under an hour."}</p>
         <figure className="welcome-vid">
           <video controls playsInline preload="metadata" poster="/videos/welcome.jpg" aria-label="Welcome to AI Builder Academy">
             <source src="/videos/welcome.mp4" type="video/mp4" />
@@ -425,6 +426,12 @@ export default function CourseApp() {
           {complete ? <Link className="btn red" href="/certificate">View certificate</Link>
             : <button className="btn red" onClick={() => go(nextStep === "done" ? "m0c0p0" : nextStep)}>{started ? "Continue" : "Start Module 0"}</button>}
         </div>
+        <Launch30
+          done={prog.l30 || {}}
+          onToggle={(d) => setProg((s) => { const l = { ...(s.l30 || {}) }; if (l[d]) delete l[d]; else l[d] = true; return { ...s, l30: l }; })}
+          onOpen={(m) => go(`m${m}c0p0`)}
+          canOpen={(m) => unlocked(m)}
+        />
         {(prog.plan || (guest && doneCount > 0)) && !complete && <StudyPlan plan={prog.plan} onSave={(plan) => setProg((s) => ({ ...s, plan }))} />}
         {!guest && <ReviewCard course={C} done={prog.done} current={nextStep} />}
         {!guest && <InviteCard />}

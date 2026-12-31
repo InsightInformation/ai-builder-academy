@@ -33,7 +33,7 @@ export default async function OfferCard({ from, regional }: { from: string; regi
       <p className="offer-price">
         <b>{regional ? regional.price : sale ? SALE.full : SITE.foundingPrice}</b>
         {sale && <s>{SITE.normalPrice}</s>}
-        <span>AI Business Builder, lifetime access</span>
+        <span>30-Day Business Launch, lifetime access</span>
       </p>
       <p className="offer-perk">An investment in yourself: the skills to build websites, apps and businesses people pay for. Includes the business module and a lesson built around your own idea.</p>
       <a className="offer-btn" href={`/api/buy-now?from=${from}${regional ? "&r=1" : ""}`}>Start building your business for {regional ? regional.price : sale ? SALE.full : SITE.foundingPrice}</a>
